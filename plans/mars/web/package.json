@@ -1,0 +1,31 @@
+{
+  "name": "@phosphoros/mars-web",
+  "version": "0.0.0",
+  "private": true,
+  "description": "pyroeis.space: the Mars plan's site, the shared site package rendering plans/mars. Deployed as the Vercel project pyroeis.",
+  "type": "module",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "next dev --port 3418",
+    "build": "next build",
+    "start": "next start --port 3418",
+    "typecheck": "next typegen && tsc --noEmit"
+  },
+  "dependencies": {
+    "@phosphoros/engine": "workspace:*",
+    "@phosphoros/figures": "workspace:*",
+    "@phosphoros/site": "workspace:*",
+    "@phosphoros/mars": "workspace:*",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "7.0.2"
+  }
+}

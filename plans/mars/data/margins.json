@@ -1,0 +1,12 @@
+{
+  "hash": "99102f5cbe688edd",
+  "inputs": [],
+  "scenarios": [
+    {
+      "id": "plan",
+      "label": "The plan",
+      "set": {},
+      "fails": []
+    }
+  ]
+}

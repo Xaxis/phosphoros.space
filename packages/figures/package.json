@@ -1,0 +1,32 @@
+{
+  "name": "@phosphoros/figures",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The figure kits every plan draws with (theme, layout kit, charts, space and structure pieces, the figure contract) and the SVG renderer. Each plan's own figures live in plans/<id>/figures/src.",
+  "exports": {
+    ".": "./src/types.ts",
+    "./types": "./src/types.ts",
+    "./theme": "./src/theme.ts",
+    "./render": "./src/render.ts",
+    "./*": "./src/*.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@phosphoros/engine": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2"
+  }
+}

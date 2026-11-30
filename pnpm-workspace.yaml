@@ -1,7 +1,7 @@
 packages:
-  - calc
-  - figures
-  - web
+  - packages/*
+  - plans/*
+  - plans/*/web
 onlyBuiltDependencies:
   - esbuild
   - sharp

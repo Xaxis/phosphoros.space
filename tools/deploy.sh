@@ -1,16 +1,18 @@
 #!/usr/bin/env bash
-# Deploys phosphoros.space to production on Vercel (project "phosphoros", team xaxis-projects) and
-# proves the live URL serves this commit. Adapted from Jokewright's tools/site/deploy.sh.
+# Deploys one plan's site to production on Vercel (team xaxis-projects) and proves the live URL
+# serves this commit. The plan's plan.ts names its Vercel project and its domain (Venus: project
+# "phosphoros", phosphoros.space). Adapted from Jokewright's tools/site/deploy.sh.
 #
-#   tools/deploy.sh               deploy HEAD, then check it
-#   tools/deploy.sh --check       only check that the live URL serves HEAD
-#   tools/deploy.sh --check SHA   only check that the live URL serves SHA
+#   tools/deploy.sh --plan ID               deploy HEAD, then check it
+#   tools/deploy.sh --plan ID --check       only check that the live URL serves HEAD
+#   tools/deploy.sh --plan ID --check SHA   only check that the live URL serves SHA
 #
 # What goes up is the committed tree at HEAD (git archive), never the working tree, so the build
 # marker names exactly what went live and nothing untracked, like .env, is uploaded. Vercel builds
-# it: pnpm installs the workspace from the root lockfile and builds web/, the project's root
-# directory, reading data/ and docs/ from the workspace. The project, its settings and its domains
-# (phosphoros.space, www redirecting to it) are set here, so they live in the repo.
+# it: pnpm installs the workspace from the root lockfile and builds plans/ID/web, the project's root
+# directory, reading the plan's data/ and docs/ and the shared packages/ from the workspace. The
+# project, its settings and its domains (the apex, www redirecting to it) are set here, so they live
+# in the repo.
 #
 # A deploy counts only when a production domain proves it:
 #   - / answers 200 with the security headers and this commit's build marker;
@@ -24,24 +26,45 @@
 set -euo pipefail
 
 team="xaxis-projects"
-project="phosphoros"
-apex="phosphoros.space"
+usage() {
+  echo "usage: tools/deploy.sh --plan ID [--check [SHA]]" >&2
+  exit 2
+}
 
+plan=""
 check_only=0
 want=""
-case "${1:-}" in
-"") ;;
---check)
-  check_only=1
-  want="${2:-}"
-  ;;
-*)
-  echo "usage: tools/deploy.sh [--check [SHA]]" >&2
-  exit 2
-  ;;
-esac
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+  --plan)
+    plan="${2:-}"
+    shift 2 || usage
+    ;;
+  --check)
+    check_only=1
+    if [[ -n "${2:-}" && "$2" != --* ]]; then
+      want="$2"
+      shift
+    fi
+    shift
+    ;;
+  *) usage ;;
+  esac
+done
+[[ -n "$plan" ]] || usage
 
 root="$(git -C "$(dirname "${BASH_SOURCE[0]}")" rev-parse --show-toplevel)"
+[[ -f "$root/plans/$plan/plan.ts" ]] || {
+  echo "deploy: no plan \"$plan\" (plans/$plan/plan.ts)" >&2
+  exit 2
+}
+# The plan's Vercel project and apex domain, from its plan.ts.
+read -r project apex < <(node --input-type=module -e \
+  "const { PLAN } = await import('$root/plans/$plan/plan.ts'); console.log(PLAN.vercel, PLAN.domain);")
+[[ -n "$project" && -n "$apex" ]] || {
+  echo "deploy: plans/$plan/plan.ts names no vercel project or domain" >&2
+  exit 2
+}
 sha="$(git -C "$root" rev-parse --short=7 "${want:-HEAD}^{commit}")" || {
   echo "deploy: $want is not a commit here" >&2
   exit 2
@@ -54,7 +77,7 @@ fail() {
 
 # shellcheck source=tools/lib/vercel.sh
 . "$root/tools/lib/vercel.sh"
-work="$(mktemp -d "${TMPDIR:-/tmp}/phosphoros-site.XXXXXX")"
+work="$(mktemp -d "${TMPDIR:-/tmp}/$plan-site.XXXXXX")"
 trap 'rm -rf "$work"' EXIT
 ph_vercel_auth "$root" "$work" || fail "no token"
 api() { ph_api "$@"; }
@@ -62,7 +85,7 @@ body() { ph_body "$@"; }
 status() { ph_status "$@"; }
 
 # --- the project and its domains ----------------------------------------------------------------
-settings='{"framework":"nextjs","rootDirectory":"web","sourceFilesOutsideRootDirectory":true,"nodeVersion":"24.x","buildCommand":null,"installCommand":null,"outputDirectory":null}'
+settings="{\"framework\":\"nextjs\",\"rootDirectory\":\"plans/$plan/web\",\"sourceFilesOutsideRootDirectory\":true,\"nodeVersion\":\"24.x\",\"buildCommand\":null,\"installCommand\":null,\"outputDirectory\":null}"
 res="$(api GET "/v9/projects/$project?slug=$team")"
 if [[ "$(status "$res")" == 404 && $check_only == 0 ]]; then
   res="$(api POST "/v11/projects?slug=$team" "{\"name\":\"$project\",\"framework\":\"nextjs\"}")"
@@ -91,7 +114,7 @@ fi
 
 # --- deploy -----------------------------------------------------------------------------------
 if [[ $check_only == 0 ]]; then
-  if [[ -n "$(git -C "$root" status --porcelain -- web calc figures data docs package.json pnpm-lock.yaml pnpm-workspace.yaml)" ]]; then
+  if [[ -n "$(git -C "$root" status --porcelain -- "plans/$plan" packages package.json pnpm-lock.yaml pnpm-workspace.yaml)" ]]; then
     echo "note: uncommitted changes are not deployed; HEAD ($sha) is"
   fi
   mkdir "$work/src"

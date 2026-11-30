@@ -1,33 +1,52 @@
-// Renders the site's raster images from their sources, in Chromium (on SwiftShader):
-//   - web/app/opengraph-image.png, the home page's 1200x630 share card, from tools/og.html with every
+// Renders a plan's site's raster images from their sources, in Chromium (on SwiftShader):
+//   - web/app/opengraph-image.png, the home page's 1200x630 share card, from web/og.html with every
 //     {id} filled from the model, so the card's numbers are the site's numbers;
-//   - web/public/og/<page>.jpg, every other page's card, from tools/og-page.html and the page's own
+//   - web/public/og/<page>.jpg, every other page's card, from web/og-page.html and the page's own
 //     title and description (tools/lib/cards.ts);
 //   - web/app/apple-icon.png (180x180) and web/app/favicon.ico (32x32), from web/app/icon.svg.
-// web/public/og/cards.json records a hash of each card's filled HTML; --check (run by pnpm lint, no
-// browser) fails when a card no longer matches its page or the model. Run it after changing a title,
-// a description or a number on a card, look at the images, and commit them.
+// The paths are in the plan's folder, plans/<id>. web/public/og/cards.json records a hash of each
+// card's filled HTML; --check (run by pnpm lint, no browser) fails when a card no longer matches its
+// page or the model. Run it after changing a title, a description or a number on a card, look at the
+// images, and commit them. With no --plan it does every plan, one process each.
 //
-//   ~/.claude/claude-core/bin/heavy node tools/assets.ts
-//   node tools/assets.ts --check
+//   ~/.claude/claude-core/bin/heavy node --import ./tools/lib/register.ts tools/assets.ts --plan venus
+//   node --import ./tools/lib/register.ts tools/assets.ts --check
+import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
-import { compute } from "@phosphoros/calc";
-import { loadContent } from "@phosphoros/calc/content";
-import { loadInputs } from "@phosphoros/calc/load";
-import { fill } from "@phosphoros/calc/template";
+import { join } from "node:path";
+import { loadContent } from "@phosphoros/engine/content";
+import { loadInputs } from "@phosphoros/engine/load";
+import { loadPlan, plansFor } from "@phosphoros/engine/plans";
+import { fill } from "@phosphoros/engine/template";
 import { chromium } from "playwright-core";
-import { cardHtml, pageCards } from "./lib/cards.ts";
 import { CHROMIUM_ARGS } from "./lib/chromium.ts";
 
-const root = resolve(import.meta.dirname, "..");
+const plans = plansFor(process.argv.slice(2), "every");
+if (plans.length > 1) {
+  // The site config is bound to one plan per process (tools/lib/register.ts), so each plan runs alone.
+  const flags = process.argv.slice(2).filter((a) => a === "--check");
+  for (const id of plans) {
+    const { status } = spawnSync(
+      process.execPath,
+      [...process.execArgv, import.meta.filename, ...flags, "--plan", id],
+      { stdio: "inherit" },
+    );
+    if (status !== 0) process.exit(status ?? 1);
+  }
+  process.exit(0);
+}
+const [id = ""] = plans;
+process.env.PHOSPHOROS_PLAN = id;
+const { cardHtml, pageCards } = await import("./lib/cards.ts");
+const plan = await loadPlan(id);
+const { root } = plan;
 const app = join(root, "web/app");
 const pub = join(root, "web/public");
-const r = compute(loadInputs());
-const card = fill(readFileSync(join(root, "tools/og.html"), "utf8"), (id) => r.get(id));
-const pageTemplate = readFileSync(join(root, "tools/og-page.html"), "utf8");
-const pages = pageCards(root, r, loadContent()).map((c) => ({
+const r = plan.compute(loadInputs(root));
+const card = fill(readFileSync(join(root, "web/og.html"), "utf8"), (q) => r.get(q));
+const pageTemplate = readFileSync(join(root, "web/og-page.html"), "utf8");
+const pages = pageCards(root, r, loadContent(root)).map((c) => ({
   ...c,
   html: cardHtml(pageTemplate, c),
 }));
@@ -50,11 +69,11 @@ if (process.argv.includes("--check")) {
   const extra = Object.keys(have).filter((f) => !(f in want));
   if (stale.length || extra.length) {
     console.error(
-      `Share cards are stale: ${[...stale, ...extra].join(", ")}. Run: ~/.claude/claude-core/bin/heavy node tools/assets.ts`,
+      `Share cards are stale in ${id}: ${[...stale, ...extra].join(", ")}. Run: ~/.claude/claude-core/bin/heavy pnpm assets --plan ${id}`,
     );
     process.exit(1);
   }
-  console.log(`Share cards are current (${Object.keys(want).length}).`);
+  console.log(`Share cards are current: ${id} (${Object.keys(want).length}).`);
   process.exit(0);
 }
 
@@ -106,6 +125,7 @@ try {
 console.log(
   JSON.stringify({
     ok: true,
+    plan: id,
     wrote: ["opengraph-image.png", "apple-icon.png", "favicon.ico", `${pages.length} page cards`],
   }),
 );

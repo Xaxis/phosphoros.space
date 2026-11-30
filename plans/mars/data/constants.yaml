@@ -1,0 +1,83 @@
+# Physical constants and measured facts. Every number here is established physics or measurement,
+# not a choice: change one only with a better measurement and a source.
+#
+# Each entry:  value (SI), unit (SI, see packages/engine/src/format.ts), label, basis, source (keys in
+# sources.yaml), optional show (display unit), sig (significant figures), note.
+# Choices the plan makes live in assumptions.yaml.
+
+stefan-boltzmann:
+  value: 5.670374419e-8
+  unit: W m-2 K-4
+  label: Stefan-Boltzmann constant
+  basis: physics
+  source:
+    - codata-2018
+  sig: 4
+sun-luminosity:
+  value: 3.828e+26
+  unit: W
+  label: The Sun's luminosity
+  basis: physics
+  source:
+    - iau-2015-nominal
+  sig: 4
+au:
+  value: 149597870700
+  unit: m
+  show: km
+  label: Astronomical unit
+  basis: physics
+  source:
+    - iau-2012-au
+  sig: 10
+earth-surface-temp:
+  value: 288
+  unit: K
+  label: Earth's mean surface temperature
+  basis: physics
+  source:
+    - nasa-earth-factsheet
+  sig: 3
+earth-sea-level-pressure:
+  value: 101325
+  unit: Pa
+  show: bar
+  label: Earth's sea-level pressure
+  basis: physics
+  source:
+    - codata-2018
+  sig: 3
+mars-orbit:
+  value: 227956000000
+  unit: m
+  show: AU
+  label: Mars orbital radius (semi-major axis)
+  basis: physics
+  source:
+    - nasa-mars-factsheet
+  sig: 6
+mars-bond-albedo:
+  value: 0.25
+  unit: "1"
+  show: "%"
+  label: Mars Bond albedo
+  basis: physics
+  source:
+    - nasa-mars-factsheet
+  sig: 3
+mars-surface-temp:
+  value: 214
+  unit: K
+  label: Mars mean surface temperature
+  basis: physics
+  source:
+    - nasa-mars-factsheet
+  sig: 3
+mars-surface-pressure:
+  value: 636
+  unit: Pa
+  label: Mars mean surface pressure
+  basis: physics
+  source:
+    - nasa-mars-factsheet
+  sig: 3

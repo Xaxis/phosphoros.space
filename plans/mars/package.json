@@ -1,0 +1,33 @@
+{
+  "name": "@phosphoros/mars",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Pyroeis, the plan to make Mars Earth-like: its config, data, model, documents, figures and tests. The site is web/.",
+  "exports": {
+    ".": "./plan.ts",
+    "./model": "./model/index.ts",
+    "./model/*": "./model/*.ts",
+    "./figures": "./figures/src/index.ts",
+    "./figures/*": "./figures/src/*.tsx"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@phosphoros/engine": "workspace:*",
+    "@phosphoros/figures": "workspace:*",
+    "@phosphoros/site": "workspace:*"
+  },
+  "peerDependencies": {
+    "react": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.0",
+    "@types/react": "^19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2"
+  }
+}

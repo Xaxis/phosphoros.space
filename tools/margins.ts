@@ -1,8 +1,8 @@
 /**
- * How far each assumption can move before the plan breaks, and what named what-ifs cost.
+ * How far each assumption of a plan can move before the plan breaks, and what named what-ifs cost.
  *
- *   node tools/margins.ts           recompute data/margins.json
- *   node tools/margins.ts --check   fail if data/margins.json was computed from other model sources
+ *   node tools/margins.ts           recompute every plan's data/margins.json (or --plan ID's)
+ *   node tools/margins.ts --check   fail if one was computed from other model sources
  *
  * For every input with a `range:` (the Explorer's sliders), this walks out from the plan's value in
  * each direction, in the Explorer's own slider scale, until a check that passes in the plan fails or
@@ -13,9 +13,10 @@
 import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { loadInputs, ROOT } from "../calc/src/load.ts";
-import { compute } from "../calc/src/model/index.ts";
-import type { Input, Registry } from "../calc/src/registry.ts";
+import { pathToFileURL } from "node:url";
+import { loadInputs } from "@phosphoros/engine/load";
+import { loadPlan, type PlanModel, plansFor, REPO } from "@phosphoros/engine/plans";
+import type { Input, Registry } from "@phosphoros/engine/registry";
 
 export interface Edge {
   /** The last value, in SI, at which the plan still holds. */
@@ -53,32 +54,38 @@ export interface Margins {
 
 export const MARGINS_FILE = "data/margins.json";
 
-/** Every file the model's numbers depend on. */
-function sources(): string[] {
+/** A what-if a plan names in its tools.ts: inputs set together, from the plan as computed. */
+export type What = { id: string; label: string; set: Record<string, number> };
+
+/** Every file a plan's numbers depend on, in the repository: its inputs, its model, the engine. */
+function sources(plan: PlanModel): string[] {
   const walk = (dir: string): string[] =>
-    readdirSync(path.join(ROOT, dir), { withFileTypes: true }).flatMap((e) =>
+    readdirSync(path.join(REPO, dir), { withFileTypes: true }).flatMap((e) =>
       e.isDirectory() ? walk(path.join(dir, e.name)) : [path.join(dir, e.name)],
     );
+  const at = path.relative(REPO, plan.root);
   return [
-    "data/constants.yaml",
-    "data/assumptions.yaml",
-    ...walk("data/spectra"),
-    ...walk("calc/src").filter((f) => f.endsWith(".ts")),
+    `${at}/data/constants.yaml`,
+    `${at}/data/assumptions.yaml`,
+    ...walk(`${at}/model`).filter((f) => f.endsWith(".ts")),
+    ...(existsSync(path.join(plan.root, "tools.ts")) ? [`${at}/tools.ts`] : []),
+    ...walk("packages/engine/spectra"),
+    ...walk("packages/engine/src").filter((f) => f.endsWith(".ts")),
     "tools/margins.ts",
   ].sort();
 }
 
-export function marginsHash(): string {
+export function marginsHash(plan: PlanModel): string {
   const h = createHash("sha256");
-  for (const f of sources())
+  for (const f of sources(plan))
     h.update(f)
       .update("\0")
-      .update(readFileSync(path.join(ROOT, f)));
+      .update(readFileSync(path.join(REPO, f)));
   return h.digest("hex").slice(0, 16);
 }
 
-export function readMargins(): Margins | undefined {
-  const file = path.join(ROOT, MARGINS_FILE);
+export function readMargins(plan: PlanModel): Margins | undefined {
+  const file = path.join(plan.root, MARGINS_FILE);
   return existsSync(file) ? (JSON.parse(readFileSync(file, "utf8")) as Margins) : undefined;
 }
 
@@ -92,8 +99,9 @@ function scale(q: Input) {
   };
 }
 
-export function computeMargins(): Margins {
-  const base = loadInputs();
+export async function computeMargins(model: PlanModel): Promise<Margins> {
+  const { compute } = model;
+  const base = loadInputs(model.root);
   const plan = compute(base);
   const passing = [...plan.checks.values()].filter((c) => c.pass).map((c) => c.id);
   const variant = (
@@ -155,45 +163,51 @@ export function computeMargins(): Margins {
     inputs.push({ id: q.id, plan: q.value, below: edge(-1), above: edge(1) });
   }
 
-  const what = (id: string, label: string, set: Record<string, number>): Scenario => {
+  // The simulated Earth-like date and its slack, for a plan whose model has a simulation.
+  const what = ({ id, label, set }: What): Scenario => {
     const x = variant(set);
     return {
       id,
       label,
       set,
-      earthLike: x.r?.get("traj-earth-like").value,
-      slack: x.r?.get("traj-slack-days").value,
+      earthLike: x.r?.derived.get("traj-earth-like")?.value,
+      slack: x.r?.derived.get("traj-slack-days")?.value,
       fails: x.fails,
       error: x.error,
     };
   };
+  const extra = path.join(model.root, "tools.ts");
+  const whats: (r: Registry) => What[] = existsSync(extra)
+    ? ((await import(pathToFileURL(extra).href)).scenarios ?? (() => []))
+    : () => [];
   const scenarios: Scenario[] = [
-    what("plan", "The plan", {}),
-    what("seed-waits", "The seeds wait for every proof experiment to pass before they launch", {
-      "foundry-seed-launch": plan.get("experiments-end").value,
-      "ceres-seed-launch": plan.get("experiments-end").value,
-    }),
+    what({ id: "plan", label: "The plan", set: {} }),
+    ...whats(plan).map(what),
   ];
-  return { hash: marginsHash(), inputs, scenarios };
+  return { hash: marginsHash(model), inputs, scenarios };
 }
 
-export function writeMargins(m: Margins): void {
-  writeFileSync(path.join(ROOT, MARGINS_FILE), `${JSON.stringify(m, null, 2)}\n`);
+export function writeMargins(plan: PlanModel, m: Margins): void {
+  writeFileSync(path.join(plan.root, MARGINS_FILE), `${JSON.stringify(m, null, 2)}\n`);
 }
 
 if (import.meta.main) {
-  if (process.argv.includes("--check")) {
-    if (readMargins()?.hash !== marginsHash()) {
-      console.error(`${MARGINS_FILE} is stale: run pnpm docs`);
-      process.exit(1);
+  for (const id of plansFor(process.argv.slice(2), "every")) {
+    const plan = await loadPlan(id);
+    const file = `plans/${id}/${MARGINS_FILE}`;
+    if (process.argv.includes("--check")) {
+      if (readMargins(plan)?.hash !== marginsHash(plan)) {
+        console.error(`${file} is stale: run pnpm docs`);
+        process.exit(1);
+      }
+      console.log(`${file} is current.`);
+    } else {
+      const t = performance.now();
+      const m = await computeMargins(plan);
+      writeMargins(plan, m);
+      console.log(
+        `${file} written: ${m.inputs.length} inputs, ${m.scenarios.length} scenarios, ${((performance.now() - t) / 1000).toFixed(1)} s.`,
+      );
     }
-    console.log(`${MARGINS_FILE} is current.`);
-  } else {
-    const t = performance.now();
-    const m = computeMargins();
-    writeMargins(m);
-    console.log(
-      `${MARGINS_FILE} written: ${m.inputs.length} inputs, ${m.scenarios.length} scenarios, ${((performance.now() - t) / 1000).toFixed(1)} s.`,
-    );
   }
 }

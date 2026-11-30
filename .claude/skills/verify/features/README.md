@@ -8,7 +8,7 @@ a recipe covers an id that no longer exists.
 ## Preconditions
 
 `pnpm install` has run. Site recipes assume the site launched per ../SKILL.md on `$PORT`.
-Never run `tools/deploy.sh` without `--check` unless you mean to deploy production, and never
+Never run `tools/deploy.sh --plan ID` without `--check` unless you mean to deploy production, and never
 dispatch GitHub Actions (none exist; the owner pays for minutes).
 
 ## Proof rules
@@ -23,13 +23,14 @@ dispatch GitHub Actions (none exist; the owner pays for minutes).
 
 ## Areas
 
-- [model](model.md): `pnpm calc` and the `@phosphoros/calc` package the site and tools import.
+- [model](model.md): `pnpm calc` and the `@phosphoros/engine` package every plan, the site and the tools import.
 - [docs](docs.md): `pnpm run docs` (ledger, bibliography, number links, generated tables) and the style check.
 - [figures](figures.md): `pnpm figures`, `tools/look.ts` and the `@phosphoros/figures` package.
+- [plans](plans.md): the plans, their packages, the shared site package, the new-plan scaffold and the Mars stub.
 - [pages](pages.md): the home page, the section pages, the technology pages, the ledger and sources.
 - [explore](explore.md): the in-browser Explorer.
 - [metadata](metadata.md): manifest, robots, sitemap, icons and the share card.
-- [deploy](deploy.md): `tools/deploy.sh`, Vercel and the domain checks.
+- [deploy](deploy.md): `tools/deploy.sh --plan ID`, Vercel and the domain checks.
 
 ## Entry contract
 
