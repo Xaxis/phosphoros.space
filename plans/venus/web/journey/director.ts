@@ -6,9 +6,11 @@
  * years go by; the star sphere turns with it (skyTurn), so the stars hold still too. A wide shot
  * keeps still against the stars, and the worlds run round their orbits under it.
  */
+import { directed, lerp3, normalize3, RAD } from "@phosphoros/site/journey/camera";
+import type { Timeline } from "@phosphoros/site/journey/timeline";
+import type { Pose, Vec3 } from "@phosphoros/site/journey/types";
 import type { World } from "@phosphoros/venus/model/places";
-import { lerp3, normalize3, out, placer, RAD, RADIUS, transfer, type Vec3 } from "./orbits.ts";
-import type { Timeline } from "./timeline.ts";
+import { out, placer, RADIUS, transfer } from "./orbits.ts";
 import type { Chapter, JourneyData } from "./types.ts";
 
 type Target =
@@ -31,20 +33,6 @@ export interface Shot {
   turn: "world" | "fixed";
   chapter: Chapter;
 }
-
-export interface Pose {
-  target: Vec3;
-  /** Unit vector from the target to the camera. */
-  dir: Vec3;
-  /** Scene units the frame must fit. */
-  frame: number;
-  /** Radians the star sphere turns about +y so a turning close-up sees still stars. */
-  skyTurn: number;
-  chapter: Chapter;
-}
-
-/** Seconds of playback a camera move takes, ending on the shot's day. */
-export const MOVE_SECONDS = 2.4;
 
 export function script(data: JourneyData): Shot[] {
   const d = (id: string) => {
@@ -287,11 +275,7 @@ export function script(data: JourneyData): Shot[] {
   return shots.sort((a, b) => a.day - b.day);
 }
 
-/**
- * The camera on a day. Between two shots it holds the earlier one, then moves to the next over the
- * MOVE_SECONDS of playback that end on that shot's day: the eye swings, and the frame grows or
- * shrinks evenly in scale.
- */
+/** The camera on a day: the script's shots, held and moved between as `directed` does. */
 export function director(data: JourneyData, timeline: Timeline) {
   const shots = script(data);
   const { at, place } = placer(data);
@@ -353,58 +337,6 @@ export function director(data: JourneyData, timeline: Timeline) {
     shots,
     targetOf,
     seedPath,
-    pose(day: number): Pose {
-      const seconds = timeline.secondsAt(day);
-      let i = 0;
-      while (i + 1 < shots.length && (shots[i + 1] as Shot).day <= day) i++;
-      const current = shots[i] as Shot;
-      const next = shots[i + 1];
-      const here = poseOf(current, day);
-      if (!next) return here;
-      const arrive = timeline.secondsAt(next.day);
-      const leave = Math.max(timeline.secondsAt(current.day), arrive - MOVE_SECONDS);
-      if (seconds <= leave) return here;
-      const u = Math.min(1, (seconds - leave) / Math.max(1e-6, arrive - leave));
-      const k = u * u * (3 - 2 * u);
-      const there = poseOf(next, day);
-      return blend(here, there, k);
-    },
+    pose: directed(shots, poseOf, timeline),
   };
-}
-
-/** Swing the direction along the great circle, move the target straight, scale the frame evenly. */
-export function blend(a: Pose, b: Pose, k: number): Pose {
-  const dot = Math.min(
-    1,
-    Math.max(-1, a.dir[0] * b.dir[0] + a.dir[1] * b.dir[1] + a.dir[2] * b.dir[2]),
-  );
-  const theta = Math.acos(dot);
-  let dir: Vec3;
-  if (theta < 1e-4) dir = lerp3(a.dir, b.dir, k);
-  else {
-    const s = Math.sin(theta);
-    const wa = Math.sin((1 - k) * theta) / s;
-    const wb = Math.sin(k * theta) / s;
-    dir = [
-      a.dir[0] * wa + b.dir[0] * wb,
-      a.dir[1] * wa + b.dir[1] * wb,
-      a.dir[2] * wa + b.dir[2] * wb,
-    ];
-  }
-  let turn = b.skyTurn - a.skyTurn;
-  turn = Math.atan2(Math.sin(turn), Math.cos(turn));
-  // The far end of a big zoom stays put for longer, so the eye is not dragged across the system.
-  const zoom = Math.log(b.frame / a.frame);
-  return {
-    target: lerp3(a.target, b.target, k),
-    dir: normalize3(dir),
-    frame: a.frame * Math.exp(zoom * k),
-    skyTurn: a.skyTurn + turn * k,
-    chapter: k < 0.5 ? a.chapter : b.chapter,
-  };
-}
-
-/** For tests: the distance from the camera to its target for a frame and field of view. */
-export function distanceFor(frame: number, fovDeg: number): number {
-  return frame / Math.tan((fovDeg / 2) * RAD);
 }

@@ -4,6 +4,7 @@
  * simulation, so the planet clears, freezes and greens when the plan says it does. Values run
  * from 0 (absent) to 1 (fully there) unless they say otherwise.
  */
+import { sample } from "@phosphoros/site/journey/format";
 import { clamp01, ramp } from "./orbits.ts";
 import type { JourneyData } from "./types.ts";
 
@@ -72,25 +73,6 @@ export interface Stage {
   crown: number;
   /** The Railheads firing. */
   firing: number;
-}
-
-/** A series' value on a day: held flat before its first point and after its last. */
-export function sample(series: [number, number][], day: number): number {
-  const first = series[0];
-  const last = series.at(-1);
-  if (!first || !last) return 0;
-  if (day <= first[0]) return first[1];
-  if (day >= last[0]) return last[1];
-  let lo = 0;
-  let hi = series.length - 1;
-  while (hi - lo > 1) {
-    const mid = (lo + hi) >> 1;
-    if ((series[mid] as [number, number])[0] <= day) lo = mid;
-    else hi = mid;
-  }
-  const [x0, y0] = series[lo] as [number, number];
-  const [x1, y1] = series[hi] as [number, number];
-  return y0 + ((y1 - y0) * (day - x0)) / (x1 - x0);
 }
 
 /** Mass as a share of the final mass, doubling every `doubling` days until `full`. */

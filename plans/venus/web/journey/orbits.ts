@@ -7,10 +7,10 @@
  * Venus is one unit across in radius. The scene's ecliptic is the x–z plane with north up (+y), and
  * longitude runs counter-clockwise seen from the north, from +x toward −z.
  */
+import { RAD } from "@phosphoros/site/journey/camera";
+import type { Vec3 } from "@phosphoros/site/journey/types";
 import { placeOf, type World } from "@phosphoros/venus/model/places";
 import type { JourneyData } from "./types.ts";
-
-export type Vec3 = [number, number, number];
 
 export const SCALE = 30;
 export const POWER = 0.75;
@@ -24,8 +24,6 @@ export const RADIUS: Record<World | "sun" | "moon", number> = {
   moon: 0.28,
   ceres: 0.42,
 };
-
-export const RAD = Math.PI / 180;
 
 /** Drawn distance from the Sun for a true distance in AU. */
 export const out = (au: number) => SCALE * au ** POWER;
@@ -89,16 +87,3 @@ export function ramp(a: number, b: number, x: number): number {
 }
 
 export const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
-
-export function lerp3(a: Vec3, b: Vec3, t: number): Vec3 {
-  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-}
-
-export function length3(a: Vec3): number {
-  return Math.hypot(a[0], a[1], a[2]);
-}
-
-export function normalize3(a: Vec3): Vec3 {
-  const l = length3(a) || 1;
-  return [a[0] / l, a[1] / l, a[2] / l];
-}

@@ -1,6 +1,6 @@
 /**
  * The dates the journey hangs on, and what its caption says on each. Words only: every date comes
- * from the model (lib/journey.ts reads them). Kept apart from the builder so the tests can check
+ * from the model (data.ts reads them). Kept apart from the builder so the tests can check
  * this list against the model without the site.
  */
 import type { Chapter } from "./types";

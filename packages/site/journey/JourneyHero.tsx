@@ -1,11 +1,11 @@
 "use client";
 import { EPOCH_MS, monthOf } from "@phosphoros/engine/time";
 /**
- * The home page's hero: the plan from 2027 to the deadline, across the inner solar system. Earth
- * launches the seeds, Mercury's Foundry builds the Lattice and the Veil, Ceres throws the ice, and
- * Venus clears, freezes and greens. The text beside it renders on the server; the 3D journey loads
- * afterwards and only where WebGL 2 works. Everywhere else, and until the first frame, the page
- * shows a still planet instead.
+ * The home page's hero: the plan from 2027 to the deadline, in the plan's scene (Venus: across the
+ * inner solar system, where Earth launches the seeds, Mercury's Foundry builds the Lattice and the
+ * Veil, Ceres throws the ice, and Venus clears, freezes and greens). The text beside it renders on
+ * the server; the 3D journey loads afterwards and only where WebGL 2 works. Everywhere else, and
+ * until the first frame, the page shows a still planet instead.
  *
  * Motion: it plays on its own unless the reader prefers reduced motion, in which case it starts
  * still on the Earth-like day. A pause button and a date slider always work; the arrow keys on the
@@ -13,8 +13,9 @@ import { EPOCH_MS, monthOf } from "@phosphoros/engine/time";
  * where the reader can turn the camera, follow any world and read the air's numbers as they change.
  */
 import { type ReactNode, useRef } from "react";
+import { JOURNEY } from "../lib/site";
 import { JourneyDialog } from "./JourneyDialog";
-import type { JourneyData } from "./types.ts";
+import type { Story } from "./types.ts";
 import { useJourney } from "./useJourney.ts";
 
 export function JourneyHero({
@@ -22,7 +23,7 @@ export function JourneyHero({
   children,
   footer,
 }: {
-  data: JourneyData;
+  data: Story;
   /** The hero's text: eyebrow, title, lead and actions. */
   children: ReactNode;
   /** Shown across the bottom of the hero. */
@@ -56,10 +57,7 @@ export function JourneyHero({
       <div className="journey-labels" ref={labelsRef} aria-hidden="true" />
       <div className="hero-inner">
         <div className="hero-text">{children}</div>
-        <figure
-          className="vision"
-          aria-label="The plan from 2027 to 2036, across the inner solar system"
-        >
+        <figure className="vision" aria-label={JOURNEY?.label}>
           <button
             type="button"
             className="vision-planet"

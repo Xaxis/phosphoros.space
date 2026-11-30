@@ -208,7 +208,9 @@
       "entry": "packages/figures/src/types.ts",
       "reach": "import from '@phosphoros/figures'",
       "area": "exports",
-      "tests": []
+      "tests": [
+        "plans/venus/web/test/journey.test.ts"
+      ]
     },
     {
       "id": "export:@phosphoros/figures/*",
@@ -240,7 +242,9 @@
       "entry": "packages/figures/src/types.ts",
       "reach": "import from '@phosphoros/figures/types'",
       "area": "exports",
-      "tests": []
+      "tests": [
+        "plans/venus/web/test/journey.test.ts"
+      ]
     },
     {
       "id": "export:@phosphoros/mars",
@@ -287,6 +291,30 @@
       "kind": "export",
       "entry": "packages/site/components/*.tsx",
       "reach": "import from '@phosphoros/site/components/*'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/site/journey/*",
+      "kind": "export",
+      "entry": "packages/site/journey/*.ts",
+      "reach": "import from '@phosphoros/site/journey/*'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/site/journey/JourneyHero",
+      "kind": "export",
+      "entry": "packages/site/journey/JourneyHero.tsx",
+      "reach": "import from '@phosphoros/site/journey/JourneyHero'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/site/journey/JourneyPanel",
+      "kind": "export",
+      "entry": "packages/site/journey/JourneyPanel.tsx",
+      "reach": "import from '@phosphoros/site/journey/JourneyPanel'",
       "area": "exports",
       "tests": []
     },

@@ -3,9 +3,9 @@ import { formatNumber } from "@phosphoros/engine/format";
 import { monthOf } from "@phosphoros/engine/time";
 /**
  * The Explorer's journey: the reader's variant told in 3D, by the same engine as the home page. Move a
- * slider and every event moves to its new date on the same canvas: the Foundry grows at the new
- * doubling time, the Lattice and the Crown take their new sizes, the seas fill to the new shares and
- * the air follows the variant's simulation. The plan's own dates stay on the slider as hollow ticks,
+ * slider and every event moves to its new date on the same canvas (Venus: the Foundry grows at the
+ * new doubling time, the Lattice and the Crown take their new sizes, the seas fill to the new shares
+ * and the air follows the variant's simulation). The plan's own dates stay on the slider as hollow ticks,
  * so the reader sees what moved. A late variant runs past the deadline to its own finish.
  *
  * The scene is a button: it opens the variant full screen, with every step, the camera and the
@@ -15,7 +15,7 @@ import { useMemo, useRef } from "react";
 import { yearOf } from "./format.ts";
 import { JourneyDialog } from "./JourneyDialog";
 import { PlayButton } from "./JourneyHero";
-import type { JourneyData } from "./types.ts";
+import type { Story } from "./types.ts";
 import { useJourney } from "./useJourney.ts";
 
 export function JourneyPanel({
@@ -25,9 +25,9 @@ export function JourneyPanel({
   stale,
 }: {
   /** The variant's story. */
-  data: JourneyData;
+  data: Story;
   /** The published plan's, for the hollow ticks. */
-  plan: JourneyData;
+  plan: Story;
   changed: boolean;
   /** The model cannot run the current sliders; this is the last variant it could. */
   stale: boolean;

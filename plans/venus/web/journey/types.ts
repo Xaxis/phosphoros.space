@@ -1,49 +1,18 @@
 /**
- * The model's view of the plan, as the journey receives it. Built by journey/data.ts from one
+ * The model's view of the plan, as the Venus journey receives it. Built by journey/data.ts from one
  * run of the model: the published one on the home page, the reader's variant in the Explorer.
  */
+import type { Story, StoryEvent } from "@phosphoros/site/journey/types";
 
 /** Where the story is: the camera's home for each stretch of it. */
 export type Chapter = "earth" | "mercury" | "ceres" | "lattice" | "venus";
 
 /** One moment the caption names, in date order. */
-export interface JourneyEvent {
-  /** Days since 2027-01-01. */
-  day: number;
-  /** The date as the site writes it, "June 2032". */
-  when: string;
-  text: string;
+export interface JourneyEvent extends StoryEvent {
   chapter: Chapter;
-  /** The technology page it links to, if any. */
-  tech?: string;
 }
 
-/** The dates the scene's stages hang on, by model id, in days since 2027-01-01. */
-export type JourneyDays = Record<string, number>;
-
-/** A reading the dialog shows beside the scene, from the model's own series. */
-export interface Readout {
-  id: string;
-  label: string;
-  /** [day, value] pairs, thinned. */
-  points: [number, number][];
-  /** How to write a value: kelvin, a pressure, a power. */
-  kind: "temperature" | "pressure" | "power" | "share";
-  /** Held flat before the first point (true) or shown as not yet started (false). */
-  holdBefore: boolean;
-}
-
-export interface JourneyData {
-  start: number;
-  end: number;
-  /** The plan's deadline. A late variant's story runs on past it, to its own last event. */
-  deadline: number;
-  /**
-   * The simulation's last day. It dates an event it never reached at its horizon, past this day:
-   * that event did not happen in this variant, and the story leaves it out.
-   */
-  simulated: number;
-  days: JourneyDays;
+export interface JourneyData extends Story {
   events: JourneyEvent[];
   /** The inputs the worlds' places are computed from (calc's PLACE_INPUTS). */
   elements: Record<string, number>;
@@ -54,7 +23,6 @@ export interface JourneyData {
   pump: [number, number][];
   /** CO₂ left in the air, in Pa: the CO₂ seas hold what has left it. */
   co2: [number, number][];
-  readouts: Readout[];
   /** Share of Venus-strength sunlight the Veil lets through once it opens. */
   dayTransmission: number;
   surfaceTemp: number;

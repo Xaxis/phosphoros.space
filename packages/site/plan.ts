@@ -58,4 +58,18 @@ export interface Plan {
   pages: { href: string; label: string }[];
   /** Where a technology works, by the key its data gives: the label on its page, and its card's words. */
   places: Record<string, { label: string; card: string }>;
+  /**
+   * The 3D journey's words, for a plan whose site shows one. Its scene is the app's module
+   * @phosphoros/plan/scene (a `Scene`, in packages/site/journey/types.ts).
+   */
+  journey?: {
+    /** What the hero's picture shows. */
+    label: string;
+    /** The dialog's readings of the model on the day shown. */
+    readings: string;
+    /** Each chapter's name, by the chapter its events give. */
+    chapters: Record<string, string>;
+    /** What the reader can follow besides the story, by the scene's follow ids. */
+    follow: { id: string; label: string }[];
+  };
 }

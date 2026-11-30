@@ -4,11 +4,11 @@ import { Footer } from "@phosphoros/site/components/Footer";
 import { Header } from "@phosphoros/site/components/Header";
 import { Markdown } from "@phosphoros/site/components/Markdown";
 import { Num, NumberCards } from "@phosphoros/site/components/Num";
+import { JourneyHero } from "@phosphoros/site/journey/JourneyHero";
 import { hasDoc, loadDoc } from "@phosphoros/site/lib/docs";
 import { model } from "@phosphoros/site/lib/model";
 import { HOME, REPO, TAGLINE } from "@phosphoros/site/lib/site";
 import { journeyData } from "../journey/data";
-import { JourneyHero } from "../journey/JourneyHero";
 
 const HERO_NUMBERS = [
   "budget-demand",

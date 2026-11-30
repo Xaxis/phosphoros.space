@@ -36,6 +36,9 @@
       ],
       "@phosphoros/plan/figures": [
         "../figures/src/index.ts"
+      ],
+      "@phosphoros/plan/scene": [
+        "./journey/scene.ts"
       ]
     }
   },

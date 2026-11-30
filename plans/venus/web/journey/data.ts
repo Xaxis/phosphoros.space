@@ -7,9 +7,10 @@
  */
 import { formatQuantity } from "@phosphoros/engine/format";
 import type { Registry } from "@phosphoros/engine/registry";
+import type { Readout } from "@phosphoros/site/journey/types";
 import { PLACE_INPUTS } from "@phosphoros/venus/model/places";
 import { DAY_IDS, EVENTS } from "./events.ts";
-import type { JourneyData, JourneyEvent, Readout } from "./types";
+import type { JourneyData, JourneyEvent } from "./types";
 
 /** Keep about one point a fortnight: plenty for a curve the eye follows, small enough to ship. */
 function thin(points: { x: number; y: number }[], every = 14): [number, number][] {

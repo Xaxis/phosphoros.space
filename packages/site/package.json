@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "The site every plan is published with: components, pages, styles and the generic journey engine, driven by the plan its app aliases as @phosphoros/plan.",
+  "description": "The site every plan is published with: components, pages (routes/), styles and the journey engine, driven by the plan its app aliases as @phosphoros/plan (and, for the journey, its scene as @phosphoros/plan/scene).",
   "exports": {
     "./plan": "./plan.ts",
     "./styles/*": "./styles/*",
@@ -12,7 +12,10 @@
     "./routes/manifest": "./routes/manifest.ts",
     "./routes/*": "./routes/*.tsx",
     "./lib/*": "./lib/*.ts",
-    "./components/*": "./components/*.tsx"
+    "./components/*": "./components/*.tsx",
+    "./journey/JourneyHero": "./journey/JourneyHero.tsx",
+    "./journey/JourneyPanel": "./journey/JourneyPanel.tsx",
+    "./journey/*": "./journey/*.ts"
   },
   "dependencies": {
     "@phosphoros/engine": "workspace:*",

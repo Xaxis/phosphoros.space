@@ -8,15 +8,16 @@ import assert from "node:assert/strict";
 import path from "node:path";
 import { test } from "node:test";
 import { loadInputs } from "@phosphoros/engine/load";
+import { length3 } from "@phosphoros/site/journey/camera";
+import { formatReading } from "@phosphoros/site/journey/format";
+import { makeTimeline } from "@phosphoros/site/journey/timeline";
+import type { Readout } from "@phosphoros/site/journey/types";
 import { compute } from "@phosphoros/venus/model";
 import { journeyData } from "../journey/data.ts";
 import { director, script } from "../journey/director.ts";
 import { DAY_IDS, EVENTS } from "../journey/events.ts";
-import { formatReading } from "../journey/format.ts";
-import { length3, out, placer, polar, RADIUS, transfer } from "../journey/orbits.ts";
+import { out, placer, polar, RADIUS, transfer } from "../journey/orbits.ts";
 import { holds, stageAt, venusAt } from "../journey/stage.ts";
-import { makeTimeline } from "../journey/timeline.ts";
-import type { Readout } from "../journey/types.ts";
 
 /** The Venus plan's model, with inputs changed. */
 const run = (set: Record<string, number> = {}) =>

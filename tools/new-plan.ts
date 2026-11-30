@@ -641,12 +641,18 @@ files["web/package.json"] = json({
     typescript: "7.0.2",
   },
 });
-// The app's config and tsconfig are the Venus app's, naming this plan's package.
-files["web/next.config.ts"] = readFileSync(path.join(venusWeb, "next.config.ts"), "utf8").replace(
-  '"@phosphoros/venus",',
-  `"@phosphoros/${id}",`,
-);
-files["web/tsconfig.json"] = readFileSync(path.join(venusWeb, "tsconfig.json"), "utf8");
+// The app's config and tsconfig are the Venus app's, naming this plan's package, without the
+// journey's scene: a new plan has none until it draws one (web/journey/scene.ts).
+const SCENE = /\n\s*"@phosphoros\/plan\/scene": [^\n]*?"\.\/journey\/scene\.ts"\]?,?/;
+const venusConfig = readFileSync(path.join(venusWeb, "next.config.ts"), "utf8");
+const venusTsconfig = JSON.parse(readFileSync(path.join(venusWeb, "tsconfig.json"), "utf8"));
+delete venusTsconfig.compilerOptions.paths["@phosphoros/plan/scene"];
+if (!SCENE.test(venusConfig))
+  throw new Error("new-plan: the Venus app's config has no scene alias");
+files["web/next.config.ts"] = venusConfig
+  .replace(SCENE, "")
+  .replace('"@phosphoros/venus",', `"@phosphoros/${id}",`);
+files["web/tsconfig.json"] = json(venusTsconfig);
 const reexport = (from: string, names = "default, metadata") =>
   `export { ${names} } from "@phosphoros/site/routes/${from}";\n`;
 Object.assign(files, {

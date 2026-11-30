@@ -3,34 +3,20 @@ import { monthOf } from "@phosphoros/engine/time";
 /**
  * The journey full screen, over the page: the same canvas as the hero, moved into a modal dialog
  * where the reader can drag to turn the camera, scroll or pinch to zoom, follow any world, jump to
- * any step, change the speed, and read Venus's air as the model has it on the day shown.
+ * any step, change the speed, and read the world's air as the model has it on the day shown.
  *
  * A native <dialog> opened with showModal(): it sits in the top layer above everything, makes the
  * page behind it inert, and closes on Escape. Per-frame updates (the slider, the date, the readings)
  * go straight to the DOM; React re-renders only when the caption changes.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
+import { JOURNEY } from "../lib/site";
 import type { Follow, JourneyController } from "./engine.ts";
 import { formatReading, readingAt, yearOf } from "./format.ts";
 import { PlayButton } from "./JourneyHero";
-import type { Chapter, JourneyData, Readout } from "./types.ts";
+import type { Readout, Story } from "./types.ts";
 
-const CHAPTERS: Record<Chapter, string> = {
-  earth: "Earth",
-  mercury: "Mercury",
-  ceres: "Ceres",
-  lattice: "The Lattice",
-  venus: "Venus",
-};
-
-const FOLLOW: { id: Follow; label: string }[] = [
-  { id: "story", label: "The story" },
-  { id: "sun", label: "Sun" },
-  { id: "mercury", label: "Mercury" },
-  { id: "venus", label: "Venus" },
-  { id: "earth", label: "Earth" },
-  { id: "ceres", label: "Ceres" },
-];
+const FOLLOW = [{ id: "story", label: "The story" }, ...(JOURNEY?.follow ?? [])];
 
 const SPEEDS = [0.5, 1, 2, 4];
 
@@ -62,7 +48,7 @@ export function JourneyDialog({
   onClose,
   subscribe,
 }: {
-  data: JourneyData;
+  data: Story;
   engine: JourneyController;
   /** What the story is: the plan, or the Explorer's variant. */
   title?: string;
@@ -272,14 +258,14 @@ export function JourneyDialog({
                 >
                   <span className="journey-step-when">
                     {e.when}
-                    <span className="journey-step-chapter">{CHAPTERS[e.chapter]}</span>
+                    <span className="journey-step-chapter">{JOURNEY?.chapters[e.chapter]}</span>
                   </span>
                   <span className="journey-step-text">{e.text}</span>
                 </button>
               </li>
             ))}
           </ol>
-          <dl className="journey-readings" aria-label="Venus on the day shown, from the model">
+          <dl className="journey-readings" aria-label={JOURNEY?.readings}>
             {data.readouts.map((r, i) => {
               const curve = curves[i];
               return (

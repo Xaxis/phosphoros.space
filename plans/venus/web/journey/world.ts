@@ -5,9 +5,10 @@
  * belongs to a world (the Veil and Venus's canopies, the Crown round Ceres, the works on Mercury)
  * rides in that world's sun-facing frame, so "sunward" stays sunward as it orbits.
  */
+import { RAD } from "@phosphoros/site/journey/camera";
+import type { Anchor, Pose, SceneWorld, Vec3 } from "@phosphoros/site/journey/types";
 import type { World } from "@phosphoros/venus/model/places";
 import * as THREE from "three";
-import type { Pose } from "./director.ts";
 import {
   BODY_VERT,
   CANOPY_FRAG,
@@ -25,17 +26,8 @@ import {
   SUN_FRAG,
   TRANSIT_VERT,
 } from "./glsl.ts";
-import {
-  transfer as crossing,
-  out,
-  POWER,
-  placer,
-  RAD,
-  RADIUS,
-  SCALE,
-  type Vec3,
-} from "./orbits.ts";
-import { dayOf, type Stage } from "./stage.ts";
+import { transfer as crossing, out, POWER, placer, RADIUS, SCALE } from "./orbits.ts";
+import { dayOf, stageAt } from "./stage.ts";
 import type { JourneyData } from "./types.ts";
 import {
   AEGIS_FRAG,
@@ -73,28 +65,6 @@ const MAPS = {
 } as const;
 
 /** A world label's anchor, for the engine to place on screen in wide shots. */
-export interface Anchor {
-  id: World | "sun";
-  name: string;
-  position: THREE.Vector3;
-  radius: number;
-}
-
-export interface WorldScene {
-  scene: THREE.Scene;
-  anchors: Anchor[];
-  /** Draws a day: stage values, places, and the camera's pose (for what fades with distance). */
-  apply(
-    day: number,
-    seconds: number,
-    stage: Stage,
-    pose: Pose,
-    camera: THREE.Camera,
-    pixel: number,
-  ): void;
-  dispose(): void;
-}
-
 /** A seeded random number generator, so the scene is the same on every load. */
 function random(seed: number) {
   let s = seed;
@@ -149,7 +119,7 @@ export function buildWorld(
   maps: MapCache,
   /** Asks for a frame: a map that arrives while the story is paused must still be seen. */
   redraw: () => void,
-): WorldScene {
+): SceneWorld {
   /** Ignores maps that arrive after this world was disposed (the Explorer built another). */
   let alive = true;
   const d = dayOf(data);
@@ -1157,11 +1127,12 @@ export function buildWorld(
   function apply(
     day: number,
     seconds: number,
-    s: Stage,
+    beat: number | undefined,
     pose: Pose,
     camera: THREE.Camera,
     px: number,
   ) {
+    const s = stageAt(day, data, beat);
     time.value = seconds;
     pixel.value = px;
     camPos.copy(camera.position);

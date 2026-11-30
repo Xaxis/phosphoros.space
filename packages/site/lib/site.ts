@@ -28,7 +28,7 @@ export const {
   nav: NAV,
   pages: PAGES,
 } = PLAN;
-export const { explore: EXPLORE, numbers: NUMBERS, sources: SOURCES } = PLAN;
+export const { explore: EXPLORE, numbers: NUMBERS, sources: SOURCES, journey: JOURNEY } = PLAN;
 
 /** A relative path with `.` and `..` resolved; a `..` with nothing left to climb stays in front. */
 function normal(p: string): string {

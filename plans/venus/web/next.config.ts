@@ -30,6 +30,7 @@ const nextConfig: NextConfig = {
       "@phosphoros/plan": "../plan.ts",
       "@phosphoros/plan/model": "../model/index.ts",
       "@phosphoros/plan/figures": "../figures/src/index.ts",
+      "@phosphoros/plan/scene": "./journey/scene.ts",
     },
   },
   outputFileTracingRoot: workspaceRoot,

@@ -50,11 +50,11 @@ checks fail when docs or SVGs are stale.
 
 `packages/engine/` the registry, formatting, dates, content checks, physics and `pnpm calc`
 (browser-safe index; `load.ts` and `plans.ts` are Node only), `packages/figures/` the figure kits and
-renderer, `packages/site/` the shared Next.js pages, components and styles, driven by the plan's
-`plan.ts` through the alias `@phosphoros/plan`. Each `plans/<id>/` holds `plan.ts`, `data/` inputs and
+renderer, `packages/site/` the shared Next.js pages, components, styles and the 3D journey's engine,
+driven by the plan's `plan.ts` through the alias `@phosphoros/plan`. Each `plans/<id>/` holds `plan.ts`, `data/` inputs and
 content, `model/`, `docs/` the Markdown the site renders, `figures/` (Venus: 16 figures as React SVG,
 shared by the site and `figures/svg/`), `test/` and `web/`, the plan's Next.js app (Venus's carries
-the journey hero and the Explorer's kit). `tools/` sync, style, figures, assets, the scaffold and
+the journey's scene, `web/journey/`, and the Explorer's kit). `tools/` sync, style, figures, assets, the scaffold and
 deploy, for every plan.
 
 `.claude/skills/verify/` says how to launch, drive and prove each feature.

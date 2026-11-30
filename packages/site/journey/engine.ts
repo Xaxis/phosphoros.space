@@ -2,20 +2,17 @@
  * Runs the journey: one WebGL canvas, one clock, and a camera the director places. The canvas can
  * move between the home page's hero and the full-screen dialog without reloading anything: attach()
  * hands it a new host and a new box to frame the story in. Loaded on demand, so the page's text
- * renders and reads before any of this arrives.
+ * renders and reads before any of this arrives. What it draws is the plan's Scene: its world, its
+ * camera script and what the reader can follow.
  */
-import type { World } from "@phosphoros/venus/model/places";
 import * as THREE from "three";
 import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
 import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
 import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
 import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
-import { blend, director, type Pose } from "./director.ts";
-import { placer, RAD, RADIUS, type Vec3 } from "./orbits.ts";
-import { holds, stageAt } from "./stage.ts";
+import { blend, RAD } from "./camera.ts";
 import { makeTimeline } from "./timeline.ts";
-import type { JourneyData } from "./types.ts";
-import { buildWorld, mapCache } from "./world.ts";
+import type { Pose, Scene, Story } from "./types.ts";
 
 export interface JourneyOptions {
   /** Called with the day shown, every frame drawn. */
@@ -28,10 +25,10 @@ export interface JourneyOptions {
   startDay: number;
 }
 
-/** Who the camera follows: the director's script, or one world the reader picked. */
-export type Follow = "story" | World | "sun";
+/** Who the camera follows: the director's script ("story"), or what the reader picked. */
+export type Follow = string;
 
-export interface JourneyController {
+export interface JourneyController<D extends Story = Story> {
   play(): void;
   pause(): void;
   setDay(day: number): void;
@@ -40,7 +37,7 @@ export interface JourneyController {
    * Tells another version of the story (the Explorer's variant): rebuilds the world on the same
    * canvas, keeps the maps, the camera and the day shown, and moves every event to its new date.
    */
-  setData(data: JourneyData): void;
+  setData(data: D): void;
   setVisible(visible: boolean): void;
   /** Move the canvas into a host element, framing the story inside `box`. */
   attach(host: HTMLElement, box: HTMLElement, labels?: HTMLElement): void;
@@ -58,7 +55,11 @@ export interface JourneyController {
 const FOV = 24;
 const BACKGROUND = "#05060b";
 
-export function createJourney(first: JourneyData, opts: JourneyOptions): JourneyController {
+export function createJourney<D extends Story>(
+  first: D,
+  opts: JourneyOptions,
+  scene: Scene<D>,
+): JourneyController<D> {
   let data = first;
   const canvas = document.createElement("canvas");
   canvas.className = "journey-canvas";
@@ -72,19 +73,19 @@ export function createJourney(first: JourneyData, opts: JourneyOptions): Journey
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
 
-  const maps = mapCache();
-  let world = buildWorld(renderer, data, maps, () => request());
+  const maps = scene.cache();
+  let world = scene.build(renderer, data, maps, () => request());
   const camera = new THREE.PerspectiveCamera(FOV, 1, 0.01, 4000);
-  const timelineOf = (d: JourneyData) =>
+  const timelineOf = (d: D) =>
     makeTimeline(
       d.events.map((e) => e.day),
       d.start,
       d.end,
-      holds(d),
+      scene.holds(d),
     );
   let timeline = timelineOf(data);
-  let story = director(data, timeline);
-  let at = placer(data).at;
+  let story = scene.director(data, timeline);
+  let picked = scene.follow(data);
 
   // --- Post-processing: bloom makes the Sun, the beams and the bursting Bricks glow -------------------
   const target = new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType, samples: 4 });
@@ -146,29 +147,8 @@ export function createJourney(first: JourneyData, opts: JourneyOptions): Journey
   const userTarget = { azim: 0, elev: 0, zoom: 1 };
   let followSince = 0;
   let followFrom: Pose | undefined;
-  const followShot = (who: Follow, day: number): Pose => {
-    if (who === "sun")
-      return { target: [0, 0, 0], dir: dirFrom(20, 35), frame: 22, skyTurn: 0, chapter: "lattice" };
-    if (who === "story") return story.pose(day);
-    const p = at(who, day);
-    const sunward = Math.atan2(p[2], -p[0]);
-    const a = sunward + 60 * RAD;
-    const e = 20 * RAD;
-    const extra =
-      who === "ceres" ? data.crownFins * 1.15 : who === "venus" ? 3.2 : who === "earth" ? 3.6 : 2.2;
-    return {
-      target: p,
-      dir: [Math.cos(a) * Math.cos(e), Math.sin(e), -Math.sin(a) * Math.cos(e)],
-      frame: RADIUS[who] * extra,
-      skyTurn: (Math.atan2(-p[2], p[0]) + 2 * Math.PI) % (2 * Math.PI),
-      chapter: who,
-    };
-  };
-  function dirFrom(azimDeg: number, elevDeg: number): Vec3 {
-    const a = azimDeg * RAD;
-    const e = elevDeg * RAD;
-    return [Math.cos(a) * Math.cos(e), Math.sin(e), -Math.sin(a) * Math.cos(e)];
-  }
+  const followShot = (who: Follow, day: number): Pose =>
+    who === "story" ? story.pose(day) : picked(who, day);
 
   let drag: { x: number; y: number; id: number } | undefined;
   const pinch = new Map<number, { x: number; y: number }>();
@@ -336,7 +316,7 @@ export function createJourney(first: JourneyData, opts: JourneyOptions): Journey
     placeCamera(pose);
     const hold = playing ? timeline.holdAt(clock) : undefined;
     const beat = hold && Math.abs(hold.day - day) < 1e-6 ? hold.progress : undefined;
-    world.apply(day, motion, stageAt(day, data, beat), pose, camera, renderer.getPixelRatio());
+    world.apply(day, motion, beat, pose, camera, renderer.getPixelRatio());
     composer.render();
     placeLabels();
     opts.onDay(day);
@@ -369,7 +349,7 @@ export function createJourney(first: JourneyData, opts: JourneyOptions): Journey
   };
   canvas.addEventListener("webglcontextlost", onLost);
 
-  const controller: JourneyController = {
+  const controller: JourneyController<D> = {
     canvas,
     play() {
       // Play from the last day tells the story again from the start.
@@ -392,17 +372,17 @@ export function createJourney(first: JourneyData, opts: JourneyOptions): Journey
     setSpeed(s: number) {
       speed = Math.max(0.25, Math.min(8, s));
     },
-    setData(next: JourneyData) {
+    setData(next: D) {
       if (next === data) return;
       // Build the new world before freeing the old, so their shared shader programs stay compiled.
       const old = world;
       data = next;
-      world = buildWorld(renderer, data, maps, () => request());
+      world = scene.build(renderer, data, maps, () => request());
       scenePass.scene = world.scene;
       old.dispose();
       timeline = timelineOf(data);
-      story = director(data, timeline);
-      at = placer(data).at;
+      story = scene.director(data, timeline);
+      picked = scene.follow(data);
       day = Math.min(data.end, Math.max(data.start, day));
       clock = timeline.secondsAt(day);
       if (followFrom) followFrom = followShot(following, day);

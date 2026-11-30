@@ -158,4 +158,22 @@ export const PLAN = {
     venus: { label: "Venus", card: "on Venus" },
     everywhere: { label: "Everywhere", card: "everywhere the plan works" },
   },
+  journey: {
+    label: "The plan from 2027 to 2036, across the inner solar system",
+    readings: "Venus on the day shown, from the model",
+    chapters: {
+      earth: "Earth",
+      mercury: "Mercury",
+      ceres: "Ceres",
+      lattice: "The Lattice",
+      venus: "Venus",
+    },
+    follow: [
+      { id: "sun", label: "Sun" },
+      { id: "mercury", label: "Mercury" },
+      { id: "venus", label: "Venus" },
+      { id: "earth", label: "Earth" },
+      { id: "ceres", label: "Ceres" },
+    ],
+  },
 } satisfies Plan;

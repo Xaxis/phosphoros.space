@@ -23,7 +23,8 @@ the engine, the figure kits and the site's pages and components in [`packages/`]
 | `test/` | The plan's own invariants. The ones every plan keeps (every input is used, every reference resolves, every failing check names its problem) run over every plan from [`packages/engine/test/`](../packages/engine/test/). |
 | `tools.ts` | Optional: tables only this plan's documents use (`TABLES`), and the Explorer's what-if scenarios (`scenarios`) |
 | `checks/` | Optional: browser checks for what only this plan's site draws (Venus: the journey hero, the Explorer) |
-| `web/` | The site: a Next.js app whose route files re-export the shared pages in `@phosphoros/site/routes`, plus what the plan draws its own way (Venus: the home page's 3D journey and the Explorer's kit). Its `next.config.ts` and `tsconfig.json` point the alias `@phosphoros/plan` at this folder. |
+| `web/` | The site: a Next.js app whose route files re-export the shared pages in `@phosphoros/site/routes`, plus what the plan draws its own way (Venus: the Explorer's kit, and the scene of the home page's 3D journey). Its `next.config.ts` and `tsconfig.json` point the alias `@phosphoros/plan` at this folder. |
+| `web/journey/scene.ts` | Optional: the 3D journey's scene, for a plan whose site shows one: its world, the camera's script and what the reader can follow (a `Scene`, in [`packages/site/journey/types.ts`](../packages/site/journey/types.ts)). The app aliases it as `@phosphoros/plan/scene`; the engine, the hero, the full-screen dialog and the Explorer's panel are shared, and `plan.ts` gives the journey's words (`journey`). |
 
 Inside a plan, paths are relative to its folder: a number's `file` is `data/constants.yaml`, a
 module is `model/ice.ts`, and the site turns them into links to `plans/<id>/...` on GitHub.

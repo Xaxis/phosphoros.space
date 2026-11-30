@@ -12,7 +12,7 @@ import { monthOf } from "@phosphoros/engine/time";
 import { type RefObject, useCallback, useEffect, useRef, useState } from "react";
 import type { JourneyController } from "./engine.ts";
 import { eventAt, stepDay } from "./format.ts";
-import type { JourneyData } from "./types.ts";
+import type { Scene, Story } from "./types.ts";
 
 function canRun(): boolean {
   try {
@@ -39,7 +39,7 @@ export interface JourneyElements {
 const REBUILD_MS = 180;
 
 export function useJourney(
-  data: JourneyData,
+  data: Story,
   el: JourneyElements,
   /** Plays on its own (unless the reader prefers reduced motion: then still on the Earth-like day). */
   { autoplay }: { autoplay: boolean },
@@ -125,22 +125,28 @@ export function useJourney(
     const onVisibility = () =>
       engineRef.current?.setVisible((inViewRef.current || openRef.current) && !document.hidden);
 
-    import("./engine.ts").then(({ createJourney }) => {
+    // The engine and the plan's scene load together, after the page; the scene is the app's own.
+    Promise.all([import("./engine.ts"), import("@phosphoros/plan/scene")]).then(([e, s]) => {
       if (cancelled) return;
       let first = true;
-      const engine = createJourney(d, {
-        autoplay: plays,
-        startDay,
-        onDay: (day) => {
-          show(day);
-          if (first) {
-            first = false;
-            setMode("live");
-          }
+      const scene: Scene<Story> = s.scene;
+      const engine = e.createJourney(
+        d,
+        {
+          autoplay: plays,
+          startDay,
+          onDay: (day) => {
+            show(day);
+            if (first) {
+              first = false;
+              setMode("live");
+            }
+          },
+          onLost: () => setMode("none"),
+          onEnd: () => setPlaying(false),
         },
-        onLost: () => setMode("none"),
-        onEnd: () => setPlaying(false),
-      });
+        scene,
+      );
       engineRef.current = engine;
       toldRef.current = d;
       // A variant that arrived while the engine loaded.
