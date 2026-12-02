@@ -29,7 +29,7 @@ cd plans/mars && pnpm calc | tail -1; cd -
 PHOSPHOROS_BUILD=dev ~/.claude/claude-core/bin/heavy pnpm --filter @phosphoros/mars-web build
 pnpm --filter @phosphoros/mars-web exec next start --port $PORT > /tmp/pyroeis-$PORT.log 2>&1 & echo $! > /tmp/pyroeis-$PORT.pid
 for p in / /problem /numbers /sources /sitemap.xml; do printf '%s %s\n' "$(curl -s -o /dev/null -w '%{http_code}' localhost:$PORT$p)" "$p"; done
-curl -s localhost:$PORT/problem | grep -o 'data-figure="temperatures"\|popovertarget="q-mars-warming-needed"' | sort -u
+curl -s localhost:$PORT/problem | grep -o 'data-figure="temperatures"\|popoverTarget="q-mars-warming-needed"' | sort -u
 curl -s localhost:$PORT/ | grep -o '<title>[^<]*</title>'
 ```
 

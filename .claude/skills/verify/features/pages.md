@@ -35,7 +35,7 @@ Runtime:
 
 ```sh
 for p in / /problem /plan /budget /timeline /research /risks /precursors /contribute /about /technologies /technologies/veil /numbers /sources; do printf '%s %s\n' "$(curl -s -o /dev/null -w '%{http_code}' localhost:$PORT$p)" "$p"; done
-curl -s localhost:$PORT/technologies/veil | grep -o 'popovertarget="q-veil-distance"' | head -1
+curl -s localhost:$PORT/technologies/veil | grep -o 'popoverTarget="q-veil-distance"' | head -1
 curl -s localhost:$PORT/numbers | grep -o 'id="veil-distance"'
 pnpm calc --only veil-distance | sed -n 2p
 ```

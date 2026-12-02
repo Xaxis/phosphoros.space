@@ -37,6 +37,9 @@ module is `model/ice.ts`, and the site turns them into links to `plans/<id>/...`
   plan with an Explorer defines both.
 - The documents' `baseline` and `finish` tables read `data/world.yaml`, and the `finish` table's last
   column is headed by the year of `deadline`.
+- A technology page links each experiment that proves it to `/research#<id>`, or to the heading its
+  `anchor` names (Venus's cloud-life gate has a section of its own), so a plan with technologies
+  explains its experiments on a `research` page.
 - Number templates in data prose are `{id}`; numbers in documents are ledger links,
   `[text](numbers.md#id)`, and `pnpm run docs` writes the text.
 
@@ -51,6 +54,11 @@ module is `model/ice.ts`, and the site turns them into links to `plans/<id>/...`
 - **One epoch.** Every plan counts days from 2027-01-01 (`EPOCH_MS` in the engine). A plan that
   starts later still works, with larger day numbers; a per-plan epoch would have to be threaded
   through every pure function that dates something.
+
+- **The site's look.** The shared stylesheet (`packages/site/styles/globals.css`) still wears
+  Venus: its still planet in the hero, the journey's chapter colours (`[data-chapter]`) and the hot
+  and temperate colour pair. A second plan's site shows them until the site takes its colours from
+  `plan.ts`, the way it takes the mark's.
 
 ## Commands
 
