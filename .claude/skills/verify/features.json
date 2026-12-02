@@ -6,7 +6,7 @@
       "id": "check:lint",
       "kind": "lint",
       "run": "pnpm lint",
-      "script": "biome check . && pnpm -r run typecheck && node tools/docs.ts --check && node --import ./tools/lib/register.ts tools/figures.ts --check && node tools/assets.ts --check && node tools/spectra.ts --check && node tools/style.ts"
+      "script": "biome check . && pnpm -r run typecheck && pnpm docs:check && pnpm figures:check && pnpm assets --check && node tools/spectra.ts --check && node tools/style.ts"
     },
     {
       "id": "check:test",
@@ -18,24 +18,42 @@
       "id": "check:build",
       "kind": "build",
       "run": "pnpm build",
-      "script": "pnpm --filter @phosphoros/web build"
+      "script": "pnpm --filter \"./plans/*/web\" build"
     },
     {
-      "id": "check:typecheck:calc",
+      "id": "check:typecheck:packages/engine",
       "kind": "typecheck",
-      "run": "cd calc && pnpm typecheck",
+      "run": "cd packages/engine && pnpm typecheck",
       "script": "tsc --noEmit"
     },
     {
-      "id": "check:typecheck:figures",
+      "id": "check:typecheck:packages/figures",
       "kind": "typecheck",
-      "run": "cd figures && pnpm typecheck",
+      "run": "cd packages/figures && pnpm typecheck",
       "script": "tsc --noEmit"
     },
     {
-      "id": "check:typecheck:web",
+      "id": "check:typecheck:plans/mars",
       "kind": "typecheck",
-      "run": "cd web && pnpm typecheck",
+      "run": "cd plans/mars && pnpm typecheck",
+      "script": "tsc --noEmit"
+    },
+    {
+      "id": "check:typecheck:plans/venus",
+      "kind": "typecheck",
+      "run": "cd plans/venus && pnpm typecheck",
+      "script": "tsc --noEmit"
+    },
+    {
+      "id": "check:typecheck:plans/mars/web",
+      "kind": "typecheck",
+      "run": "cd plans/mars/web && pnpm typecheck",
+      "script": "next typegen && tsc --noEmit"
+    },
+    {
+      "id": "check:typecheck:plans/venus/web",
+      "kind": "typecheck",
+      "run": "cd plans/venus/web && pnpm typecheck",
       "script": "next typegen && tsc --noEmit"
     }
   ],
@@ -43,11 +61,16 @@
     {
       "id": "launch:dev",
       "run": "pnpm dev",
-      "script": "pnpm --filter @phosphoros/web dev"
+      "script": "pnpm --filter @phosphoros/venus-web dev"
     },
     {
-      "id": "launch:dev:web",
-      "run": "cd web && pnpm dev",
+      "id": "launch:dev:plans/mars/web",
+      "run": "cd plans/mars/web && pnpm dev",
+      "script": "next dev --port 3418"
+    },
+    {
+      "id": "launch:dev:plans/venus/web",
+      "run": "cd plans/venus/web && pnpm dev",
       "script": "next dev --port 3417"
     }
   ],
@@ -55,7 +78,7 @@
     {
       "id": "api:GET /manifest.webmanifest",
       "kind": "api",
-      "entry": "web/app/manifest.ts",
+      "entry": "plans/venus/web/app/manifest.ts",
       "reach": "GET http://localhost:$PORT/manifest.webmanifest",
       "area": "manifest",
       "tests": []
@@ -63,7 +86,7 @@
     {
       "id": "api:GET /robots.txt",
       "kind": "api",
-      "entry": "web/app/robots.ts",
+      "entry": "plans/venus/web/app/robots.ts",
       "reach": "GET http://localhost:$PORT/robots.txt",
       "area": "robots",
       "tests": []
@@ -71,7 +94,7 @@
     {
       "id": "api:GET /sitemap.xml",
       "kind": "api",
-      "entry": "web/app/sitemap.ts",
+      "entry": "plans/venus/web/app/sitemap.ts",
       "reach": "GET http://localhost:$PORT/sitemap.xml",
       "area": "sitemap",
       "tests": []
@@ -80,25 +103,23 @@
       "id": "cli:assets",
       "kind": "cli",
       "entry": "tools/assets.ts",
-      "reach": "~/.claude/claude-core/bin/heavy node tools/assets.ts",
+      "reach": "~/.claude/claude-core/bin/heavy pnpm assets [--plan ID] [--check]",
       "area": "metadata",
       "tests": []
     },
     {
       "id": "cli:calc",
       "kind": "cli",
-      "entry": "calc/cli.ts",
-      "reach": "pnpm calc [--only ID] [--set ID=VALUE] [--json] [--claims]",
+      "entry": "packages/engine/cli.ts",
+      "reach": "pnpm calc [--plan ID] [--only ID] [--set ID=VALUE] [--json] [--claims]",
       "area": "model",
-      "tests": [
-        "web/test/site.test.ts"
-      ]
+      "tests": []
     },
     {
       "id": "cli:deploy",
       "kind": "cli",
       "entry": "tools/deploy.sh",
-      "reach": "tools/deploy.sh [--check [SHA]]",
+      "reach": "tools/deploy.sh --plan ID [--check [SHA]]",
       "area": "deploy",
       "tests": []
     },
@@ -106,17 +127,17 @@
       "id": "cli:docs",
       "kind": "cli",
       "entry": "tools/docs.ts",
-      "reach": "pnpm run docs [--check] [FILE...]",
+      "reach": "pnpm run docs [--plan ID] [--check] [FILE...]",
       "area": "docs",
       "tests": [
-        "calc/test/model.test.ts"
+        "packages/engine/test/plans.test.ts"
       ]
     },
     {
       "id": "cli:figures",
       "kind": "cli",
       "entry": "tools/figures.ts",
-      "reach": "pnpm figures [--check]",
+      "reach": "pnpm figures [--plan ID] [--check]",
       "area": "figures",
       "tests": []
     },
@@ -124,8 +145,16 @@
       "id": "cli:look",
       "kind": "cli",
       "entry": "tools/look.ts",
-      "reach": "node tools/look.ts OUT_DIR ID...",
+      "reach": "node tools/look.ts [--plan ID] OUT_DIR ID...",
       "area": "figures",
+      "tests": []
+    },
+    {
+      "id": "cli:new-plan",
+      "kind": "cli",
+      "entry": "tools/new-plan.ts",
+      "reach": "node tools/new-plan.ts --id ID --name NAME --world WORLD ...",
+      "area": "plans",
       "tests": []
     },
     {
@@ -137,57 +166,258 @@
       "tests": []
     },
     {
-      "id": "export:@phosphoros/calc",
+      "id": "export:@phosphoros/engine",
       "kind": "export",
-      "entry": "calc/src/index.ts",
-      "reach": "import from '@phosphoros/calc'",
+      "entry": "packages/engine/src/index.ts",
+      "reach": "import from '@phosphoros/engine'",
       "area": "exports",
       "tests": []
     },
     {
-      "id": "export:@phosphoros/calc/*",
+      "id": "export:@phosphoros/engine/*",
       "kind": "export",
-      "entry": "calc/src/*.ts",
-      "reach": "import from '@phosphoros/calc/*'",
+      "entry": "packages/engine/src/*.ts",
+      "reach": "import from '@phosphoros/engine/*'",
       "area": "exports",
       "tests": []
     },
     {
-      "id": "export:@phosphoros/calc/load",
+      "id": "export:@phosphoros/engine/load",
       "kind": "export",
-      "entry": "calc/src/load.ts",
-      "reach": "import from '@phosphoros/calc/load'",
+      "entry": "packages/engine/src/load.ts",
+      "reach": "import from '@phosphoros/engine/load'",
+      "area": "exports",
+      "tests": [
+        "plans/mars/test/model.test.ts",
+        "plans/venus/test/model.test.ts",
+        "plans/venus/web/test/journey.test.ts",
+        "plans/venus/web/test/slider.test.ts"
+      ]
+    },
+    {
+      "id": "export:@phosphoros/engine/plans",
+      "kind": "export",
+      "entry": "packages/engine/src/plans.ts",
+      "reach": "import from '@phosphoros/engine/plans'",
       "area": "exports",
       "tests": []
     },
     {
       "id": "export:@phosphoros/figures",
       "kind": "export",
-      "entry": "figures/src/index.ts",
+      "entry": "packages/figures/src/types.ts",
       "reach": "import from '@phosphoros/figures'",
       "area": "exports",
-      "tests": []
+      "tests": [
+        "plans/venus/web/test/journey.test.ts"
+      ]
     },
     {
       "id": "export:@phosphoros/figures/*",
       "kind": "export",
-      "entry": "figures/src/*.tsx",
+      "entry": "packages/figures/src/*.tsx",
       "reach": "import from '@phosphoros/figures/*'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/figures/render",
+      "kind": "export",
+      "entry": "packages/figures/src/render.ts",
+      "reach": "import from '@phosphoros/figures/render'",
       "area": "exports",
       "tests": []
     },
     {
       "id": "export:@phosphoros/figures/theme",
       "kind": "export",
-      "entry": "figures/src/theme.ts",
+      "entry": "packages/figures/src/theme.ts",
       "reach": "import from '@phosphoros/figures/theme'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/figures/types",
+      "kind": "export",
+      "entry": "packages/figures/src/types.ts",
+      "reach": "import from '@phosphoros/figures/types'",
+      "area": "exports",
+      "tests": [
+        "plans/venus/web/test/journey.test.ts"
+      ]
+    },
+    {
+      "id": "export:@phosphoros/mars",
+      "kind": "export",
+      "entry": "plans/mars/plan.ts",
+      "reach": "import from '@phosphoros/mars'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/mars/figures",
+      "kind": "export",
+      "entry": "plans/mars/figures/src/index.ts",
+      "reach": "import from '@phosphoros/mars/figures'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/mars/figures/*",
+      "kind": "export",
+      "entry": "plans/mars/figures/src/*.tsx",
+      "reach": "import from '@phosphoros/mars/figures/*'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/mars/model",
+      "kind": "export",
+      "entry": "plans/mars/model/index.ts",
+      "reach": "import from '@phosphoros/mars/model'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/mars/model/*",
+      "kind": "export",
+      "entry": "plans/mars/model/*.ts",
+      "reach": "import from '@phosphoros/mars/model/*'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/site/components/*",
+      "kind": "export",
+      "entry": "packages/site/components/*.tsx",
+      "reach": "import from '@phosphoros/site/components/*'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/site/journey/*",
+      "kind": "export",
+      "entry": "packages/site/journey/*.ts",
+      "reach": "import from '@phosphoros/site/journey/*'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/site/journey/JourneyHero",
+      "kind": "export",
+      "entry": "packages/site/journey/JourneyHero.tsx",
+      "reach": "import from '@phosphoros/site/journey/JourneyHero'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/site/journey/JourneyPanel",
+      "kind": "export",
+      "entry": "packages/site/journey/JourneyPanel.tsx",
+      "reach": "import from '@phosphoros/site/journey/JourneyPanel'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/site/lib/*",
+      "kind": "export",
+      "entry": "packages/site/lib/*.ts",
+      "reach": "import from '@phosphoros/site/lib/*'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/site/plan",
+      "kind": "export",
+      "entry": "packages/site/plan.ts",
+      "reach": "import from '@phosphoros/site/plan'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/site/routes/*",
+      "kind": "export",
+      "entry": "packages/site/routes/*.tsx",
+      "reach": "import from '@phosphoros/site/routes/*'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/site/routes/manifest",
+      "kind": "export",
+      "entry": "packages/site/routes/manifest.ts",
+      "reach": "import from '@phosphoros/site/routes/manifest'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/site/routes/robots",
+      "kind": "export",
+      "entry": "packages/site/routes/robots.ts",
+      "reach": "import from '@phosphoros/site/routes/robots'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/site/routes/sitemap",
+      "kind": "export",
+      "entry": "packages/site/routes/sitemap.ts",
+      "reach": "import from '@phosphoros/site/routes/sitemap'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/site/styles/*",
+      "kind": "export",
+      "entry": "packages/site/styles/*",
+      "reach": "import from '@phosphoros/site/styles/*'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/venus",
+      "kind": "export",
+      "entry": "plans/venus/plan.ts",
+      "reach": "import from '@phosphoros/venus'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/venus/figures",
+      "kind": "export",
+      "entry": "plans/venus/figures/src/index.ts",
+      "reach": "import from '@phosphoros/venus/figures'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/venus/figures/*",
+      "kind": "export",
+      "entry": "plans/venus/figures/src/*.tsx",
+      "reach": "import from '@phosphoros/venus/figures/*'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/venus/model",
+      "kind": "export",
+      "entry": "plans/venus/model/index.ts",
+      "reach": "import from '@phosphoros/venus/model'",
+      "area": "exports",
+      "tests": []
+    },
+    {
+      "id": "export:@phosphoros/venus/model/*",
+      "kind": "export",
+      "entry": "plans/venus/model/*.ts",
+      "reach": "import from '@phosphoros/venus/model/*'",
       "area": "exports",
       "tests": []
     },
     {
       "id": "page:/",
       "kind": "page",
-      "entry": "web/app/page.tsx",
+      "entry": "plans/venus/web/app/page.tsx",
       "reach": "http://localhost:$PORT/",
       "area": "home",
       "tests": []
@@ -195,7 +425,7 @@
     {
       "id": "page:/[slug]",
       "kind": "page",
-      "entry": "web/app/[slug]/page.tsx",
+      "entry": "plans/venus/web/app/[slug]/page.tsx",
       "reach": "http://localhost:$PORT/[slug]",
       "area": "home",
       "tests": []
@@ -203,7 +433,7 @@
     {
       "id": "page:/explore",
       "kind": "page",
-      "entry": "web/app/explore/page.tsx",
+      "entry": "plans/venus/web/app/explore/page.tsx",
       "reach": "http://localhost:$PORT/explore",
       "area": "explore",
       "tests": []
@@ -211,7 +441,7 @@
     {
       "id": "page:/numbers",
       "kind": "page",
-      "entry": "web/app/numbers/page.tsx",
+      "entry": "plans/venus/web/app/numbers/page.tsx",
       "reach": "http://localhost:$PORT/numbers",
       "area": "numbers",
       "tests": []
@@ -219,7 +449,7 @@
     {
       "id": "page:/sources",
       "kind": "page",
-      "entry": "web/app/sources/page.tsx",
+      "entry": "plans/venus/web/app/sources/page.tsx",
       "reach": "http://localhost:$PORT/sources",
       "area": "sources",
       "tests": []
@@ -227,22 +457,30 @@
     {
       "id": "page:/technologies",
       "kind": "page",
-      "entry": "web/app/technologies/page.tsx",
+      "entry": "plans/venus/web/app/technologies/page.tsx",
       "reach": "http://localhost:$PORT/technologies",
       "area": "technologies",
       "tests": [
-        "web/test/site.test.ts"
+        "plans/venus/web/test/site.test.ts"
       ]
     },
     {
       "id": "page:/technologies/[id]",
       "kind": "page",
-      "entry": "web/app/technologies/[id]/page.tsx",
+      "entry": "plans/venus/web/app/technologies/[id]/page.tsx",
       "reach": "http://localhost:$PORT/technologies/[id]",
       "area": "technologies",
       "tests": [
-        "web/test/site.test.ts"
+        "plans/venus/web/test/site.test.ts"
       ]
+    },
+    {
+      "id": "site:mars",
+      "kind": "site",
+      "entry": "plans/mars/web/next.config.ts",
+      "reach": "pnpm --filter @phosphoros/mars-web build",
+      "area": "plans",
+      "tests": []
     }
   ]
 }

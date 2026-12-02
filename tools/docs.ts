@@ -1,9 +1,10 @@
 /**
- * Keeps docs/ and data/outputs.json in step with the model.
+ * Keeps a plan's docs/ and data/outputs.json in step with its model.
  *
- *   node tools/docs.ts           rewrite generated files and every number link's text
+ *   node tools/docs.ts           rewrite generated files and every number link's text, every plan
  *   node tools/docs.ts --check   change nothing; fail if anything is stale or a link is broken
- *   node tools/docs.ts FILE...   sync only these documents (and the generated files)
+ *   node tools/docs.ts FILE...   sync only these documents (and their plan's generated files)
+ *   --plan ID                    only this plan
  *
  * Docs write numbers as links to the ledger: [5.3 × 10²⁶ J](numbers.md#atmosphere-heat). This
  * script rewrites the link text from the model, so a changed assumption updates every document.
@@ -12,22 +13,26 @@
  * Generated tables sit between markers and are rebuilt from data/:
  *   <!-- table:specs veil -->  ...  <!-- /table -->
  */
+import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
-import { type Claim, checkClaims } from "../calc/src/claims.ts";
-import { type Content, checkContent, loadContent } from "../calc/src/content.ts";
-import { formatQuantity } from "../calc/src/format.ts";
-import { ROOT, readYaml, run, sourceLines } from "../calc/src/load.ts";
-import { DEMANDS } from "../calc/src/model/budget.ts";
-import type { Quantity } from "../calc/src/registry.ts";
+import { pathToFileURL } from "node:url";
+import { type Claim, checkClaims } from "@phosphoros/engine/claims";
+import { type Content, checkContent, loadContent } from "@phosphoros/engine/content";
+import { calcCommand } from "@phosphoros/engine/default";
+import { formatQuantity } from "@phosphoros/engine/format";
+import { loadInputs, readYaml, sourceLines } from "@phosphoros/engine/load";
+import { loadPlan, planAt, plansFor, withoutPlan } from "@phosphoros/engine/plans";
+import type { Quantity } from "@phosphoros/engine/registry";
 import {
   formatRef,
   NUMBER_LINK,
   parseOptions,
   parseTemplate,
   type RefOptions,
-} from "../calc/src/template.ts";
-import { isoOf } from "../calc/src/time.ts";
+} from "@phosphoros/engine/template";
+import { isoOf } from "@phosphoros/engine/time";
+import type { Plan } from "@phosphoros/site/plan";
 import {
   computeMargins,
   type Edge,
@@ -39,27 +44,56 @@ import {
 } from "./margins.ts";
 
 const CHECK = process.argv.includes("--check");
+const args = withoutPlan(process.argv.slice(2));
 /** Documents named on the command line; with none, every document. Lets writers sync only their own. */
-const ONLY = process.argv
-  .slice(2)
-  .filter((a) => !a.startsWith("--"))
-  .map((a) => path.resolve(a));
-const REPO = "https://github.com/Xaxis/phosphoros.space";
+const ONLY = args.filter((a) => !a.startsWith("--")).map((a) => path.resolve(a));
+const ids = ONLY.length
+  ? [...new Set(ONLY.map((f) => planAt(f) ?? ""))]
+  : plansFor(process.argv.slice(2), "every");
+if (ids.includes("")) throw new Error("docs: a file named is in no plan's folder");
+
+// One plan per run. Asked for several, run once for each and fail if any fails.
+if (ids.length > 1) {
+  let failed = 0;
+  for (const id of ids) {
+    const files = ONLY.filter((f) => planAt(f) === id);
+    const flags = args.filter((a) => a.startsWith("--"));
+    const run = spawnSync(
+      process.execPath,
+      [import.meta.filename, ...flags, "--plan", id, ...files],
+      { stdio: "inherit" },
+    );
+    if (run.status !== 0) failed++;
+  }
+  process.exit(failed ? 1 : 0);
+}
+
+const model = await loadPlan(ids[0] as string);
+const ROOT = model.root;
+const PLAN: Plan = (await import(pathToFileURL(path.join(ROOT, "plan.ts")).href)).PLAN;
+/** The command readers run this plan's model with. */
+const CALC = calcCommand(PLAN.id);
+const extra = path.join(ROOT, "tools.ts");
+/** The plan's own generated tables, from its tools.ts. */
+const TABLES: Record<string, (kit: { md: (t: string) => string; table: typeof table }) => string> =
+  existsSync(extra) ? ((await import(pathToFileURL(extra).href)).TABLES ?? {}) : {};
+const REPO = PLAN.repo;
 const DOCS = path.join(ROOT, "docs");
 
-const r = run();
-const content = loadContent();
-const where = sourceLines(r);
-const problems: string[] = checkContent(r, content);
+const r = model.compute(loadInputs(ROOT));
+const content = loadContent(ROOT);
+const where = sourceLines(ROOT, r);
+const problems: string[] = checkContent(ROOT, r, content);
 const stale: string[] = [];
+const at = (rel: string) => `plans/${model.id}/${rel}`;
 
 // How far each assumption can move: a few hundred model runs, so cached under a hash of the model.
-let margins: Margins | undefined = readMargins();
-if (margins?.hash !== marginsHash()) {
-  if (CHECK) stale.push(MARGINS_FILE);
+let margins: Margins | undefined = readMargins(model);
+if (margins?.hash !== marginsHash(model)) {
+  if (CHECK) stale.push(at(MARGINS_FILE));
   else {
-    margins = computeMargins();
-    writeMargins(margins);
+    margins = await computeMargins(model);
+    writeMargins(model, margins);
   }
 }
 
@@ -67,7 +101,7 @@ function write(rel: string, text: string) {
   const file = path.join(ROOT, rel);
   const old = existsSync(file) ? readFileSync(file, "utf8") : null;
   if (old === text) return;
-  if (CHECK) stale.push(rel);
+  if (CHECK) stale.push(at(rel));
   else writeFileSync(file, text);
 }
 
@@ -221,14 +255,19 @@ const BLOCKS: Record<string, Block> = {
   },
   baseline(_arg, p) {
     return table(
-      ["Property", "Venus", "Earth"],
-      content.venus.baseline.map((b) => [b.property, md(b.venus, p), md(b.earth, p)]),
+      ["Property", PLAN.world, "Earth"],
+      content.world.baseline.map((b) => [b.property, md(b.world, p), md(b.earth, p)]),
     );
   },
   finish(_arg, p) {
     return table(
-      ["Measure", "Venus today", "End of 2036", "Delivered by"],
-      content.venus.finish.map((f) => [
+      [
+        "Measure",
+        `${PLAN.world} today`,
+        `End of ${isoOf(r.get("deadline").value).slice(0, 4)}`,
+        "Delivered by",
+      ],
+      content.world.finish.map((f) => [
         f.measure,
         md(f.today, p),
         md(f.target, p),
@@ -296,38 +335,6 @@ const BLOCKS: Record<string, Block> = {
         md(x.mechanism, p),
         md(x.verdict, p),
       ]),
-    );
-  },
-  budget(_arg, p) {
-    const rows = DEMANDS.map(([id, label]) => [md(label, p), md(`{${id}}`, p)]);
-    rows.push(["**Total demand**", `**${md("{budget-demand}", p)}**`]);
-    rows.push([`Supply: the Lattice from full power to the deadline`, md("{helios-supply}", p)]);
-    rows.push(["Spare", md("{budget-spare}", p)]);
-    return table(["Task", "Light the Lattice delivers"], rows);
-  },
-  mass(_arg, p) {
-    return table(
-      ["Mass item", "Amount", "From"],
-      [
-        ["Ouroboros machinery at peak", md("{foundry-final-mass}", p), "Mercury regolith"],
-        ["Helios Lattice", md("{helios-mass}", p), "Mercury"],
-        ["Hesperus Veil", md("{veil-mass}", p), "Mercury"],
-        [
-          "Tiles, chimneys, receivers and Lanterns for Venus",
-          md("{venus-hardware-mass}", p),
-          "Mercury",
-        ],
-        ["Ceres factories at peak", md("{ceres-final-mass}", p), "Ceres rock"],
-        ["Railheads and Crown", md("{ceres-build-mass}", p), "Ceres"],
-        [
-          "Water delivered",
-          md("{ice-mass}", p),
-          md("Ceres ({ice-ceres-water-share} of its water)", p),
-        ],
-        ["CO₂ sealed in cryo-continents", md("{venus-co2-mass}, {cryo-volume}", p), "Venus's air"],
-        ["Oxygen made", md("{o2-mass}", p), "Split from Venus's CO₂"],
-        ["Graphite made", md("{forge-graphite}", p), "Forge by-product"],
-      ],
     );
   },
   checks(_arg, p) {
@@ -415,7 +422,7 @@ const BLOCKS: Record<string, Block> = {
       if (!x) throw new Error(`claims: no correction ${id}`);
       return `${verb} in version ${x.version}: [${x.title}](${p}about.md#corrections)`;
     };
-    const results = checkClaims(r, readYaml("data/claims.yaml").data as Claim[]).filter(
+    const results = checkClaims(r, readYaml(ROOT, "data/claims.yaml").data as Claim[]).filter(
       (c) => c.status !== "match",
     );
     return table(
@@ -448,7 +455,7 @@ const BLOCKS: Record<string, Block> = {
     const scripts = (id: string) =>
       [...(usedBy.get(id) ?? [])]
         .sort()
-        .map((f) => `[${f.replace(/^calc\/src\/model\//, "")}](${p}../${f})`)
+        .map((f) => `[${f.replace(/^model\//, "")}](${p}../${f})`)
         .join(", ");
     return table(
       ["Assumption", "Value", "Basis", "Explore", "Defined in", "Used by"],
@@ -475,9 +482,9 @@ function ledger(): string {
     "",
     "<!-- Generated by tools/docs.ts from data/ and calc/. Do not edit: change the data and run `pnpm docs`. -->",
     "",
-    "Every number Phosphoros publishes, where it comes from and how it is computed. Inputs are read from",
-    "[`data/`](../data/); everything else is derived by [`calc/`](../calc/) from them. Run",
-    "`pnpm calc --only <id>` to reproduce any one of them, or `pnpm calc --set <id>=<value>` to change an",
+    `Every number ${PLAN.name} publishes, where it comes from and how it is computed. Inputs are read from`,
+    "[`data/`](../data/); everything else is derived by [`calc/`](../model/) from them. Run",
+    `\`${CALC} --only <id>\` to reproduce any one of them, or \`${CALC} --set <id>=<value>\` to change an`,
     "assumption and see what follows.",
     "",
     "Basis: **Physics** is measurement or established physics. **Precedent** is shown in the real world,",
@@ -488,7 +495,7 @@ function ledger(): string {
   ];
   const quantityRow = (q: Quantity) => {
     const src = sourceOf(q);
-    const link = `[${src.file.replace(/^calc\/src\//, "")}:${src.line}](../${src.file}#L${src.line})`;
+    const link = `[${src.file}:${src.line}](../${src.file}#L${src.line})`;
     const how =
       q.kind === "derived"
         ? `${q.formula}<br>from ${q.inputs.map((i) => `[${i}](#${i})`).join(", ")}`
@@ -519,7 +526,7 @@ function ledger(): string {
   out.push("## Derived", "");
   const modules = [...new Set([...r.derived.values()].map((d) => d.module))];
   for (const m of modules) {
-    out.push(`### [${m}](../calc/src/${m})`, "");
+    out.push(`### [${m}](../${m})`, "");
     out.push(
       table(
         head,
@@ -545,9 +552,7 @@ function ledger(): string {
           `<a id="check-${c.id}"></a>**${c.label}**`,
           c.pass ? "Pass" : c.issue ? `Fails: open problem \`${c.issue}\`` : "**Fails**",
           c.detail,
-          src
-            ? `[${src.file.replace(/^calc\/src\//, "")}:${src.line}](../${src.file}#L${src.line})`
-            : "",
+          src ? `[${src.file}:${src.line}](../${src.file}#L${src.line})` : "",
         ];
       }),
     ),
@@ -570,8 +575,8 @@ function bibliography(c: Content): string {
     "",
     "<!-- Generated by tools/docs.ts from data/sources.yaml. Do not edit: change the data and run `pnpm docs`. -->",
     "",
-    "Every source Phosphoros cites, with the date someone last checked that the link works and says what we",
-    'cite it for. To add one, open an ["add a source" issue](https://github.com/Xaxis/phosphoros.space/issues/new?template=add-a-source.yml).',
+    `Every source ${PLAN.name} cites, with the date someone last checked that the link works and says what we`,
+    `cite it for. To add one, open an ["add a source" issue](${PLAN.repo}/issues/new?template=add-a-source.yml).`,
     "",
   ];
   for (const [title, kinds] of groups) {
@@ -618,7 +623,7 @@ function outputs(): string {
   const checks = Object.fromEntries(
     [...r.checks.values()].map((c) => [c.id, { pass: c.pass, detail: c.detail }]),
   );
-  return `${JSON.stringify({ about: "Generated by tools/docs.ts. Every number Phosphoros publishes.", quantities, checks }, null, 2)}\n`;
+  return `${JSON.stringify({ about: `Generated by tools/docs.ts. Every number ${PLAN.name} publishes.`, quantities, checks }, null, 2)}\n`;
 }
 
 // --- Sync every document ----------------------------------------------------------------------------
@@ -663,7 +668,9 @@ function sync(file: string): void {
   text = text.replace(
     BLOCK,
     (_m, open: string, kind: string, arg: string | undefined, _old, close: string) => {
-      const block = BLOCKS[kind];
+      const own = TABLES[kind];
+      const block: Block | undefined =
+        BLOCKS[kind] ?? (own && ((_a, p) => own({ md: (t) => md(t, p), table })));
       if (!block) {
         problems.push(`${rel}: unknown table "${kind}"`);
         return _m;

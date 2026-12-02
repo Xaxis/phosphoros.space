@@ -1,0 +1,50 @@
+# Every source Pyroeis cites. Ids are referenced by `source:` in constants.yaml and assumptions.yaml,
+# by `sources:` in the other data files, and as [label](sources.md#id) in docs/.
+#
+#   kind:     data | paper | book | report | news | law | web
+#   checked:  the date someone last opened the link and confirmed it says what we cite it for
+#   note:     what we use it for, and any caveat a reader should know
+
+- id: nasa-mars-factsheet
+  kind: data
+  title: Mars Fact Sheet
+  authors: Williams, D. R. (NASA Goddard Space Flight Center, NSSDCA)
+  year: 2025
+  url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html
+  checked: 2026-11-30
+  note: Mars's orbit, Bond albedo, mean surface temperature and mean surface pressure.
+- id: nasa-earth-factsheet
+  kind: data
+  title: Earth Fact Sheet
+  authors: Williams, D. R. (NASA Goddard Space Flight Center, NSSDCA)
+  year: 2024
+  url: https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html
+  checked: 2026-11-20
+- id: iau-2015-nominal
+  kind: paper
+  title: IAU 2015 Resolution B3 on Recommended Nominal Conversion Constants for Selected Solar and
+    Planetary Properties
+  authors: Mamajek, E. E., Prsa, A., Torres, G., et al.
+  year: 2015
+  url: https://arxiv.org/abs/1510.07674
+  checked: 2026-11-20
+  note: Nominal solar radius and luminosity.
+- id: iau-2012-au
+  kind: law
+  title: "IAU 2012 Resolution B2: re-definition of the astronomical unit of length"
+  authors: International Astronomical Union
+  year: 2012
+  url: https://www.iau.org/IAU/Iau/Publications/List-of-Resolutions.aspx
+  checked: 2026-11-20
+  note: The astronomical unit is exactly 149,597,870,700 m. The list gives Resolution B2 under the
+    2012 General Assembly; the version 2 link to the General Assemblies page now returns 404.
+- id: codata-2018
+  kind: paper
+  title: "CODATA recommended values of the fundamental physical constants: 2018"
+  authors: Tiesinga, E., Mohr, P. J., Newell, D. B., and Taylor, B. N.
+  year: 2021
+  venue: Reviews of Modern Physics 93, 025010
+  doi: 10.1103/RevModPhys.93.025010
+  url: https://physics.nist.gov/cuu/Constants/archive2018.html
+  checked: 2026-11-20
+  note: The 2022 adjustment leaves every constant we use unchanged at the precision we use.

@@ -1,0 +1,205 @@
+{
+  "hash": "edd1d33a4ff043c7",
+  "inputs": [
+    {
+      "id": "ceres-water-fraction",
+      "plan": 0.27,
+      "below": null,
+      "above": null
+    },
+    {
+      "id": "foundry-seed-mass",
+      "plan": 1000000,
+      "below": {
+        "holds": 716111.2042741898,
+        "breaks": 715306.5263490954,
+        "fails": [
+          "frost-before-sealing"
+        ]
+      },
+      "above": {
+        "holds": 9635776.515190065,
+        "breaks": 9646616.199111992,
+        "fails": [
+          "foundry-affords-veil"
+        ]
+      }
+    },
+    {
+      "id": "foundry-doubling-days",
+      "plan": 60,
+      "below": {
+        "holds": 52.77099609375,
+        "breaks": 52.7490234375,
+        "fails": [
+          "foundry-affords-veil"
+        ]
+      },
+      "above": {
+        "holds": 61.34033203125,
+        "breaks": 61.3623046875,
+        "fails": [
+          "frost-before-sealing"
+        ]
+      }
+    },
+    {
+      "id": "foundry-energy-per-kg",
+      "plan": 100000000,
+      "below": null,
+      "above": null
+    },
+    {
+      "id": "helios-power",
+      "plan": 220000000000000000000,
+      "below": {
+        "holds": 194882812499999980000,
+        "breaks": 194843750000000000000,
+        "fails": [
+          "frost-before-sealing"
+        ]
+      },
+      "above": null
+    },
+    {
+      "id": "helios-film-efficiency",
+      "plan": 0.4,
+      "below": null,
+      "above": null
+    },
+    {
+      "id": "helios-laser-efficiency",
+      "plan": 0.5,
+      "below": null,
+      "above": null
+    },
+    {
+      "id": "veil-momentum-fraction",
+      "plan": 0.01,
+      "below": null,
+      "above": {
+        "holds": 0.09438251946964347,
+        "breaks": 0.09442015910935796,
+        "fails": [
+          "frost-before-sealing"
+        ]
+      }
+    },
+    {
+      "id": "exhaust-effective-temp",
+      "plan": 2200,
+      "below": {
+        "holds": 2100.87890625,
+        "breaks": 2100.537109375,
+        "fails": [
+          "exhaust-fits-venus"
+        ]
+      },
+      "above": {
+        "holds": 2303.90625,
+        "breaks": 2304.248046875,
+        "fails": [
+          "frost-before-sealing"
+        ]
+      }
+    },
+    {
+      "id": "exhaust-carnot-share",
+      "plan": 0.5,
+      "below": {
+        "holds": 0.460595703125,
+        "breaks": 0.46044921875,
+        "fails": [
+          "frost-before-sealing"
+        ]
+      },
+      "above": null
+    },
+    {
+      "id": "exhaust-peak",
+      "plan": 220000000000000000000,
+      "below": {
+        "holds": 202685546875000000000,
+        "breaks": 202641601562500000000,
+        "fails": [
+          "frost-before-sealing"
+        ]
+      },
+      "above": {
+        "holds": 264692382812500000000,
+        "breaks": 264736328125000000000,
+        "fails": [
+          "exhaust-fits-venus"
+        ]
+      }
+    },
+    {
+      "id": "ice-mass",
+      "plan": 1000000000000000000,
+      "below": null,
+      "above": {
+        "holds": 1532155111429996300,
+        "breaks": 1533016661557691400,
+        "fails": [
+          "forges-on-seas"
+        ]
+      }
+    },
+    {
+      "id": "sea-mean-depth",
+      "plan": 300,
+      "below": null,
+      "above": null
+    },
+    {
+      "id": "ice-arrival-weight",
+      "plan": 0,
+      "below": null,
+      "above": null
+    },
+    {
+      "id": "ceres-seed-mass",
+      "plan": 1000000,
+      "below": null,
+      "above": null
+    },
+    {
+      "id": "ceres-doubling-days",
+      "plan": 45,
+      "below": null,
+      "above": {
+        "holds": 52.6025390625,
+        "breaks": 52.62451171875,
+        "fails": [
+          "frost-before-sealing"
+        ]
+      }
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "plan",
+      "label": "The plan",
+      "set": {},
+      "earthLike": 3559.648356065075,
+      "slack": 92.35164393492505,
+      "fails": []
+    },
+    {
+      "id": "seed-waits",
+      "label": "The seeds wait for every proof experiment to pass before they launch",
+      "set": {
+        "foundry-seed-launch": 730,
+        "ceres-seed-launch": 730
+      },
+      "earthLike": 3634.1493349356047,
+      "slack": 17.850665064395344,
+      "fails": [
+        "frozen-before-sealing",
+        "frost-before-sealing",
+        "genesis-by-deadline",
+        "ozone-shield-in-time"
+      ]
+    }
+  ]
+}

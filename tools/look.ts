@@ -1,20 +1,22 @@
 /**
- * Renders figures/svg/<id>.svg in the dark and light themes to PNGs, to look at a figure the way a
- * reader will before calling it done. In Chromium on SwiftShader.
+ * Renders a plan's figures/svg/<id>.svg in the dark and light themes to PNGs, to look at a figure
+ * the way a reader will before calling it done. In Chromium on SwiftShader.
  *
- *   node tools/look.ts OUT_DIR ID...      writes OUT_DIR/<id>-dark.png and OUT_DIR/<id>-light.png
+ *   node tools/look.ts [--plan ID] OUT_DIR ID...   writes OUT_DIR/<id>-dark.png and <id>-light.png
  */
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { planRoot, plansFor, withoutPlan } from "@phosphoros/engine/plans";
 import { chromium } from "playwright-core";
 import { CHROMIUM_ARGS } from "./lib/chromium.ts";
 
-const [out, ...ids] = process.argv.slice(2);
+const [plan = ""] = plansFor(process.argv.slice(2), "one");
+const [out, ...ids] = withoutPlan(process.argv.slice(2));
 if (!out || !ids.length) {
-  console.error("usage: node tools/look.ts OUT_DIR ID...");
+  console.error("usage: node tools/look.ts [--plan ID] OUT_DIR ID...");
   process.exit(2);
 }
-const root = path.resolve(import.meta.dirname, "..");
+const root = planRoot(plan);
 const browser = await chromium.launch({ headless: true, args: CHROMIUM_ARGS });
 try {
   for (const id of ids) {

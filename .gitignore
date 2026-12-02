@@ -12,7 +12,7 @@ node_modules/
 out/
 next-env.d.ts
 # written by `next dev` on every start; Next's text, not ours
-web/AGENTS.md
+plans/*/web/AGENTS.md
 *.tsbuildinfo
 *.log
 

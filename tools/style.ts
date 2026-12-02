@@ -3,7 +3,7 @@
  *
  *   1. No em dashes anywhere: copy, code, comments, docs, data. Use commas, colons, parentheses or
  *      separate sentences. A spaced en dash used as a dash counts too.
- *   2. No hand-typed quantities in docs/ prose. A number with a unit is a link to the ledger
+ *   2. No hand-typed quantities in a plan's docs/ prose. A number with a unit is a link to the ledger
  *      (numbers.md#id), so it changes when the model does. Years, counts and section numbers are fine.
  *   3. No copy of a model number typed into the prose of a data table (technologies, experiments,
  *      risks, ...). A value the model holds is written {id}, so the two can never drift apart.
@@ -16,6 +16,8 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { loadInputs } from "@phosphoros/engine/load";
+import { loadPlan, planIds } from "@phosphoros/engine/plans";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const TEXT = /\.(md|ts|tsx|mts|js|mjs|css|yaml|yml|json|html|txt|sh|svg)$/;
@@ -68,8 +70,8 @@ function prose(text: string): string {
     .replace(/\[[^\]\n]*\]\([^)\n]*\)/g, (m) => " ".repeat(m.length));
 }
 
-for (const f of files.filter((x) => x.startsWith("docs/") && x.endsWith(".md"))) {
-  if (f === "docs/numbers.md" || f === "docs/sources.md") continue;
+for (const f of files.filter((x) => /^plans\/[^/]+\/docs\/.*\.md$/.test(x))) {
+  if (/\/docs\/(numbers|sources)\.md$/.test(f)) continue;
   const lines = prose(readFileSync(path.join(ROOT, f), "utf8")).split("\n");
   const original = readFileSync(path.join(ROOT, f), "utf8").split("\n");
   lines.forEach((line, i) => {
@@ -85,18 +87,20 @@ for (const f of files.filter((x) => x.startsWith("docs/") && x.endsWith(".md")))
 }
 
 // --- 3. Model numbers copied into data prose ------------------------------------------------------
-const DATA_PROSE = [
-  "data/technologies.yaml",
-  "data/timeline.yaml",
-  "data/experiments.yaml",
-  "data/risks.yaml",
-  "data/venus.yaml",
-  "data/missions.yaml",
-].filter((f) => files.includes(f));
-if (DATA_PROSE.length) {
-  const { compute } = await import("../calc/src/model/index.ts");
-  const { loadInputs } = await import("../calc/src/load.ts");
-  const r = compute(loadInputs());
+for (const id of planIds()) {
+  const DATA_PROSE = [
+    "data/technologies.yaml",
+    "data/timeline.yaml",
+    "data/experiments.yaml",
+    "data/risks.yaml",
+    "data/world.yaml",
+    "data/missions.yaml",
+  ]
+    .map((f) => `plans/${id}/${f}`)
+    .filter((f) => files.includes(f));
+  if (!DATA_PROSE.length) continue;
+  const plan = await loadPlan(id);
+  const r = plan.compute(loadInputs(plan.root));
   const all = [...r.inputs.values(), ...r.derived.values()];
   // Unit as written -> [model unit, factor to it]. Percentages and day counts are left out: a 50%
   // threshold matching some efficiency is chance, while a matching temperature or power is a copy.

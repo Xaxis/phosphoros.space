@@ -3,14 +3,15 @@
   "vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
   "files": {
     "includes": [
-      "calc/**",
-      "figures/**",
-      "web/**",
+      "packages/**",
+      "plans/**",
       "tools/**",
       "!**/node_modules",
       "!**/.next",
       "!**/*.json",
-      "!figures/svg"
+      "!**/*.md",
+      "!plans/*/data",
+      "!plans/*/figures/svg"
     ]
   },
   "formatter": { "enabled": true, "indentStyle": "space", "indentWidth": 2, "lineWidth": 100 },

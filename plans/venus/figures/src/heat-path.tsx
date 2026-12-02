@@ -1,0 +1,499 @@
+/**
+ * The heat path, as a vertical cross-section with a true altitude scale up to 80 km: hot air drawn
+ * through a Thermal Chimney's exchangers, sealed liquid loops lifting the heat, and the Exhaust
+ * canopy, its tiles pumped by the Lattice's light, shining it into space evenly over the sky. A
+ * magnified inset shows the basin floor after 2036: sealed dry ice and basal heat pipes.
+ */
+import { Art, Frame, Link, show, textWidth, W } from "@phosphoros/figures/kit";
+import { Arrow, Lines, Tag } from "@phosphoros/figures/space-kit";
+import type { FigureDef } from "@phosphoros/figures/types";
+
+interface Props {
+  /** Kilometres. */
+  canopy: number;
+  base: number;
+  cloudBase: number;
+  cloudTop: number;
+  text: {
+    canopy: string;
+    base: string;
+    cloudBase: string;
+    cloudTop: string;
+    surface: string;
+    flow: string;
+    cooling: string;
+    chimney: string;
+    width: string;
+    wavelength: string;
+    out: string;
+    pump: string;
+    bright: string;
+    lit: string;
+    floor: string;
+    armour: string;
+    aerogel: string;
+    membrane: string;
+    pipes: string;
+    ice: string;
+    iceT: string;
+    cooling2: string;
+  };
+}
+
+const H = 650;
+const AX = 58; // altitude axis
+const Y0 = 604; // ground, 0 km
+const KM = 5.3; // pixels per km below the break: the altitudes are to scale
+const TOP_KM = 80;
+const alt = (km: number) => Y0 - km * KM;
+/** The radius of the drawn glow: a tile's light, as bright in each direction as cos θ. */
+const GLOW = 58;
+
+// Horizontal layout (not to scale).
+const CH = 300; // chimney centre
+const CW = 22; // chimney drawn width
+const CAN0 = 186;
+const CAN1 = 440;
+const BASIN = "cold air pools, then CO₂ seas, then sealed dry ice";
+
+function HeatPath(p: Props) {
+  const t = p.text;
+  const yCan = alt(p.canopy);
+  const yBase = alt(p.base);
+  const loops = 8;
+  const loopH = (yBase - yCan - 8) / loops;
+  const basin0 = 470;
+  const basinFloor = Y0 + 11;
+  // Inset: the basin floor after 2036, magnified.
+  const IX = 486;
+  const IY = 290;
+  const IW = W - 16 - IX;
+  const IH = 262;
+  const iCap = IY + 98;
+  const iIce = iCap + 16;
+  const iRock = IY + IH - 74;
+  const RX = IX + IW - 50; // the riser and radiator
+  const beam = `${t.pump}, pumping the tiles directly`;
+  const lit = `only the lit ${t.lit} of the canopies work at once`;
+  // The beam lands on the canopy's left part; the glow rises from its right part.
+  const B0 = CAN0 + 26;
+  const B1 = CAN0 + 66;
+  const gx = CAN1 - 110;
+  const gy = yCan - 8;
+  const canopy = `Photonic Exhaust canopy at ${t.canopy}, ${t.width} across`;
+  const chimney = `Thermal Chimney, ${t.base} to ${t.canopy}: ${t.chimney} each`;
+  const basinW = Math.max(textWidth("Lowland basin"), textWidth(BASIN, 11.5));
+  const basinBox = { x: W - 26 - basinW, y: H - 35, w: basinW + 12, h: 32 };
+  return (
+    <Frame
+      id="heat-path"
+      title="Venus's heat path, in cross-section"
+      desc={`Altitude to scale up to ${TOP_KM} km. Fans pull ${t.surface} air through a chimney's exchangers; sealed liquid loops lift the heat to the Exhaust canopy at ${t.canopy}. The Lattice's light, ${t.pump}, pumps the canopy's tiles directly, and they shine the heat and that light into space as ${t.wavelength} infrared, evenly over the sky. After 2036, heat pipes carry the floor heat up through the sealed dry ice.`}
+      height={H}
+      links
+    >
+      <Art>
+        {/* The altitude axis. */}
+        <line className="f-axis" x1={AX} x2={AX} y1={Y0} y2={alt(TOP_KM)} />
+        {[0, 10, 20, 30, 40, 50, 60, 70, 80].map((km) => (
+          <g key={km}>
+            <line className="f-axis" x1={AX - 4} x2={AX} y1={alt(km)} y2={alt(km)} />
+            <text className="f-tick" x={AX - 8} y={alt(km)} dy="0.32em" textAnchor="end">
+              {km} km
+            </text>
+          </g>
+        ))}
+        <Tag x={W - 16} y={22} anchor="end" text="Altitudes to scale up to 80 km; widths not" />
+
+        {/* Clouds. */}
+        <rect
+          className="f-muted-wash"
+          x={AX + 1}
+          y={alt(p.cloudTop)}
+          width={W - 16 - AX - 1}
+          height={alt(p.cloudBase) - alt(p.cloudTop)}
+        />
+        <text className="f-note" x={AX + 8} y={alt(p.cloudBase) - 8}>
+          Sulfuric-acid clouds, {t.cloudBase} to {t.cloudTop}
+        </text>
+
+        {/* Ground and hot rock; the lowland basin to the right. */}
+        <path
+          className="f-hot-wash"
+          d={`M${AX + 1},${Y0}H${basin0}L${basin0 + 30},${basinFloor}H${W - 16}V${H - 8}H${AX + 1}Z`}
+        />
+        <path
+          className="f-ink-line"
+          d={`M${AX + 1},${Y0}H${basin0}L${basin0 + 30},${basinFloor}H${W - 16}`}
+          strokeWidth={1.5}
+        />
+        <rect
+          className="f-cool"
+          x={basin0 + 22}
+          y={Y0}
+          width={W - 16 - basin0 - 22}
+          height={basinFloor - Y0}
+        />
+        <text className="f-note" x={AX + 8} y={H - 16}>
+          Hot rock under {t.surface} air
+        </text>
+      </Art>
+      <Link href="/technologies/cryo" label={`Lowland basin: ${BASIN}`} box={basinBox}>
+        <text className="f-label" x={W - 20} y={H - 24} textAnchor="end">
+          Lowland basin
+        </text>
+        <text className="f-note" x={W - 20} y={H - 10} textAnchor="end">
+          {BASIN}
+        </text>
+      </Link>
+      <Art>
+        {/* The Lattice's light, coming straight down onto the tiles. */}
+        <path
+          className="f-s4-wash"
+          d={`M${AX + 12},${18}L${AX + 52},${18}L${B1},${yCan - 8}L${B0},${yCan - 8}Z`}
+        />
+        <g className="f-s4-line" strokeWidth={1}>
+          <line x1={AX + 12} y1={18} x2={B0} y2={yCan - 8} />
+          <line x1={AX + 52} y1={18} x2={B1} y2={yCan - 8} />
+        </g>
+      </Art>
+      <Link
+        href="/technologies/helios"
+        label={`Helios Lattice light in: ${beam}; ${lit}`}
+        box={{
+          x: AX + 78,
+          y: 20 - 15,
+          w: Math.max(textWidth("Helios Lattice light in"), textWidth(lit, 11.5)) + 12,
+          h: 14.5 * 2 + 21,
+        }}
+      >
+        {/* Clear of the beam's edge, which slants under where the label starts. */}
+        <Lines x={AX + 84} y={20} lines={["Helios Lattice light in", beam, lit]} />
+      </Link>
+      <Art>
+        {/* A tile's light: as bright in each direction as cos θ, so its outline is a circle. */}
+        <circle className="f-s2-wash" cx={gx} cy={gy - GLOW} r={GLOW} />
+        <circle className="f-s2-line" cx={gx} cy={gy - GLOW} r={GLOW} strokeWidth={1} fill="none" />
+        {[-60, -30, 0, 30, 60].map((deg) => {
+          const a = (deg * Math.PI) / 180;
+          const len = 2 * GLOW * Math.cos(a) - 2;
+          return (
+            <Arrow
+              key={deg}
+              x1={gx}
+              y1={gy - 1}
+              x2={gx + len * Math.sin(a)}
+              y2={gy - 1 - len * Math.cos(a)}
+              tone="s2"
+              head={6}
+              width={1.5}
+            />
+          );
+        })}
+        <Lines
+          x={CAN1 + 14}
+          y={alt(TOP_KM) - 46}
+          lines={[
+            "Infrared to space",
+            `${t.wavelength}, as bright as a ${t.bright} black body`,
+            "spread evenly over the sky above",
+            `${t.out} per canopy`,
+          ]}
+        />
+      </Art>
+      {/* The canopy. */}
+      <Link href="/technologies/exhaust" label={canopy}>
+        <path
+          className="f-soft f-node"
+          d={`M${CAN0},${yCan}L${CAN0 + 12},${yCan - 7}H${CAN1 - 12}L${CAN1},${yCan}L${CAN1 - 12},${yCan + 7}H${CAN0 + 12}Z`}
+        >
+          <title>{canopy}</title>
+        </path>
+      </Link>
+      <Art>
+        <line
+          className="f-s2-line"
+          x1={CAN0 + 14}
+          x2={CAN1 - 14}
+          y1={yCan - 8}
+          y2={yCan - 8}
+          strokeWidth={2}
+        />
+        {/* Under the canopy's left half, clear of the beam above and the chimney beside. */}
+        <Lines
+          x={CH - CW / 2 - 10}
+          y={yCan + 26}
+          anchor="end"
+          lines={[
+            "Exhaust canopy",
+            `${t.canopy} up, ${t.width} across`,
+            "its tiles pump heat into light",
+          ]}
+        />
+      </Art>
+      {/* The chimney, its liquid loops and the intake. */}
+      <Link href="/technologies/chimneys" label={chimney}>
+        <rect
+          className="f-muted-wash f-node"
+          x={CH - CW / 2}
+          y={yCan + 7}
+          width={CW}
+          height={yBase - yCan - 7}
+        >
+          <title>{chimney}</title>
+        </rect>
+        <rect
+          className="f-muted-line"
+          x={CH - CW / 2}
+          y={yCan + 7}
+          width={CW}
+          height={yBase - yCan - 7}
+          strokeWidth={1}
+        />
+      </Link>
+      <Art>
+        {Array.from({ length: loops }, (_, i) => {
+          const y1 = yBase - 4 - i * loopH;
+          const y0 = y1 - loopH + 6;
+          return (
+            <g key={i}>
+              <line
+                className="f-hot-line"
+                x1={CH - 5}
+                x2={CH - 5}
+                y1={y1}
+                y2={y0}
+                strokeWidth={2}
+              />
+              <line
+                className="f-cool-line"
+                x1={CH + 5}
+                x2={CH + 5}
+                y1={y0}
+                y2={y1}
+                strokeWidth={2}
+              />
+              <path className="f-hot" d={`M${CH - 5},${y0 + 8}l-3,5h6z`} />
+            </g>
+          );
+        })}
+        <Lines
+          x={CH - CW / 2 - 12}
+          y={alt(40)}
+          anchor="end"
+          halo
+          lines={[
+            "Thermal Chimney",
+            "sealed liquid loops",
+            "lift the heat, stage",
+            "by stage: hot legs up, cool down",
+            `${t.chimney} per chimney`,
+          ]}
+        />
+        {/* Hot air drawn in by fans at the base; cooled air drains to the basin. */}
+        <Arrow x1={CH - 78} y1={yBase - 14} x2={CH - CW / 2 - 3} y2={yBase - 14} tone="hot" />
+        <Arrow x1={CH + 72} y1={yBase - 28} x2={CH + CW / 2 + 3} y2={yBase - 28} tone="hot" />
+        <Arrow x1={CH + CW / 2} y1={Y0 - 3} x2={basin0 + 40} y2={Y0 - 3} tone="cool" width={2} />
+        <Lines
+          x={CH - 24}
+          y={yBase - 72}
+          anchor="end"
+          lines={[
+            "Fans pull hot air",
+            `through exchangers at ${t.flow}`,
+            `it leaves ${t.cooling2} cooler`,
+          ]}
+        />
+        <Lines
+          x={CH + 36}
+          y={Y0 - 10}
+          halo
+          lines={[{ text: "cooled air drains to the basin", kind: "note" }]}
+        />
+
+        {/* Inset: the basin floor after 2036. */}
+        <line className="f-axis" x1={IX + 70} x2={IX + 70} y1={IY + IH} y2={Y0 + 4} />
+        <rect className="f-surface" x={IX} y={IY} width={IW} height={IH} rx={8} />
+      </Art>
+      <Link
+        href="/technologies/cryo"
+        label="Basin floor, from 2036"
+        box={{ x: IX + 6, y: IY + 5, w: textWidth("Basin floor, from 2036") + 12, h: 21 }}
+      >
+        <text className="f-title" x={IX + 12} y={IY + 20}>
+          Basin floor, from 2036
+        </text>
+      </Link>
+      <Art>
+        <text className="f-note" x={IX + 12} y={IY + 35}>
+          magnified, not to scale
+        </text>
+        {/* Radiator and tiles on the cap, beaming the floor heat away. */}
+        <Arrow x1={RX} y1={iCap - 16} x2={RX} y2={IY + 46} tone="s2" />
+        <text className="f-note" x={RX - 8} y={IY + 54} textAnchor="end">
+          to space
+        </text>
+        <rect className="f-soft" x={RX - 28} y={iCap - 12} width={56} height={6} rx={2} />
+        <line
+          className="f-s2-line"
+          x1={RX - 26}
+          x2={RX + 26}
+          y1={iCap - 14}
+          y2={iCap - 14}
+          strokeWidth={2}
+        />
+        <Lines
+          x={IX + 12}
+          y={iCap - 34}
+          lines={[
+            { text: `Cap: ${t.armour} basalt, ${t.aerogel}`, kind: "note" },
+            { text: `aerogel, ${t.membrane} membrane`, kind: "note" },
+          ]}
+        />
+        {/* Cap layers: armour, aerogel, membrane. */}
+        <rect className="f-muted" x={IX + 1} y={iCap - 4} width={IW - 2} height={4} />
+        <rect className="f-cool-wash" x={IX + 1} y={iCap} width={IW - 2} height={iIce - iCap - 2} />
+        <line
+          className="f-ink-line"
+          x1={IX + 1}
+          x2={IX + IW - 1}
+          y1={iIce - 1}
+          y2={iIce - 1}
+          strokeWidth={1.5}
+        />
+        {/* Dry ice. */}
+        <rect className="f-cool" x={IX + 1} y={iIce} width={IW - 2} height={iRock - iIce} />
+        <rect className="f-surface" x={IX + 12} y={iIce + 20} width={112} height={36} rx={4} />
+        <Lines x={IX + 20} y={iIce + 35} lines={["Dry ice", `${t.ice} thick, ${t.iceT}`]} />
+        {/* Riser up through the ice; heat pipes down into the rock. */}
+        <path
+          className="f-hot-wash"
+          d={`M${IX + 1},${iRock}H${IX + IW - 1}V${IY + IH - 8}a7,7 0 0 1 -7,7H${IX + 8}a7,7 0 0 1 -7,-7Z`}
+        />
+        <line className="f-hot-line" x1={RX} x2={RX} y1={iCap - 6} y2={iRock + 2} strokeWidth={3} />
+        {[RX - 36, RX, RX + 36].map((x) => (
+          <line
+            key={x}
+            className="f-hot-line"
+            x1={x}
+            x2={x}
+            y1={iRock + 2}
+            y2={IY + IH - 10}
+            strokeWidth={2}
+          />
+        ))}
+        <line
+          className="f-hot-line"
+          x1={RX - 36}
+          x2={RX + 36}
+          y1={iRock + 2}
+          y2={iRock + 2}
+          strokeWidth={2}
+        />
+        <Lines
+          x={IX + 12}
+          y={iRock + 22}
+          lines={[
+            { text: `Heat pipes, ${t.pipes} deep`, kind: "label" },
+            { text: `lift ${t.floor} at first,`, kind: "note" },
+            { text: "up a riser to the cap", kind: "note" },
+          ]}
+        />
+        <rect className="f-axis" x={IX} y={IY} width={IW} height={IH} rx={8} />
+      </Art>
+    </Frame>
+  );
+}
+
+export const heatPath: FigureDef<Props> = {
+  id: "heat-path",
+  title: "How Venus's heat gets out",
+  file: "figures/src/heat-path.tsx",
+  build: ({ r }) => {
+    const v = (id: string) => r.get(id).value;
+    const km = 1000;
+    return {
+      canopy: v("chimney-top") / km,
+      base: v("chimney-base") / km,
+      cloudBase: v("venus-cloud-base") / km,
+      cloudTop: v("venus-cloud-top") / km,
+      text: {
+        canopy: show(r, "chimney-top"),
+        base: show(r, "chimney-base"),
+        cloudBase: show(r, "venus-cloud-base"),
+        cloudTop: show(r, "venus-cloud-top"),
+        surface: show(r, "venus-surface-temp"),
+        flow: show(r, "chimney-flow-speed"),
+        cooling: show(r, "chimney-gas-cooling"),
+        cooling2: show(r, "chimney-gas-cooling"),
+        chimney: show(r, "chimney-heat", { sig: 2 }),
+        width: show(r, "canopy-width", { sig: 2 }),
+        wavelength: show(r, "exhaust-wavelength", { sig: 2 }),
+        out: show(r, "canopy-power-out", { sig: 2 }),
+        pump: show(r, "helios-wavelength", { sig: 2 }),
+        bright: show(r, "exhaust-effective-temp"),
+        lit: show(r, "exhaust-lit-share"),
+        floor: show(r, "cryo-floor-load"),
+        armour: show(r, "cryo-armour-thickness"),
+        aerogel: show(r, "cryo-aerogel-thickness"),
+        membrane: show(r, "cryo-membrane-thickness"),
+        pipes: show(r, "heat-pipe-depth"),
+        ice: show(r, "cryo-thickness"),
+        iceT: show(r, "cryo-ice-temp"),
+      },
+    };
+  },
+  caption: (p) =>
+    `Heat leaves the deep air through a chimney's exchangers and climbs in sealed liquid loops, because rising gas would cool by expanding. At ${p.text.canopy} the canopy's tiles, pumped by the Lattice's light, turn it into infrared light that spreads evenly over the sky and escapes to space. After 2036, heat pipes keep the floor heat out of the sealed dry ice.`,
+  describe: (p) => ({
+    summary: `A vertical cross-section, altitudes to scale up to 80 km. A Thermal Chimney rises from ${p.text.base} to ${p.text.canopy}. Fans at its base pull ${p.text.surface} air through heat exchangers at ${p.text.flow}, cooling it by ${p.text.cooling}; the cooled air drains into a lowland basin. Sealed liquid loops, stage by stage, lift ${p.text.chimney} per chimney to the Exhaust canopy, ${p.text.width} across. The Lattice's ${p.text.pump} light pumps its tiles directly, and only the lit ${p.text.lit} of the canopies work at once. The tiles shine ${p.text.wavelength} light as bright as a ${p.text.bright} black body, evenly over the sky above them, ${p.text.out} per canopy. The clouds lie between ${p.text.cloudBase} and ${p.text.cloudTop}. In the basin, after 2036, dry ice ${p.text.ice} thick at ${p.text.iceT} lies under a cap of ${p.text.armour} of basalt, ${p.text.aerogel} of aerogel and a ${p.text.membrane} membrane; heat pipes ${p.text.pipes} into the floor carry ${p.text.floor} at first up a riser to radiators on the cap.`,
+    head: ["Element", "Where", "What it does"],
+    rows: [
+      [
+        "Thermal Chimney",
+        `${p.text.base} to ${p.text.canopy}`,
+        `lifts ${p.text.chimney} in sealed liquid loops`,
+      ],
+      [
+        "Intake fans and exchangers",
+        `from ${p.text.base}`,
+        `cool ${p.text.surface} air by ${p.text.cooling}`,
+      ],
+      [
+        "Exhaust canopy",
+        p.text.canopy,
+        `pumped by ${p.text.pump} light; shines ${p.text.out} to space at ${p.text.wavelength}`,
+      ],
+      ["Clouds", `${p.text.cloudBase} to ${p.text.cloudTop}`, "sulfuric acid"],
+      [
+        "Basal heat pipes",
+        `${p.text.pipes} into the basin floor`,
+        `carry ${p.text.floor} at first`,
+      ],
+    ],
+  }),
+  numbers: () => [
+    "chimney-top",
+    "chimney-base",
+    "venus-cloud-base",
+    "venus-cloud-top",
+    "venus-surface-temp",
+    "chimney-flow-speed",
+    "chimney-gas-cooling",
+    "chimney-heat",
+    "canopy-width",
+    "exhaust-wavelength",
+    "canopy-power-out",
+    "helios-wavelength",
+    "exhaust-effective-temp",
+    "exhaust-lit-share",
+    "cryo-floor-load",
+    "cryo-armour-thickness",
+    "cryo-aerogel-thickness",
+    "cryo-membrane-thickness",
+    "heat-pipe-depth",
+    "cryo-thickness",
+    "cryo-ice-temp",
+  ],
+  Component: HeatPath,
+};

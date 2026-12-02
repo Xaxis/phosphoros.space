@@ -1,0 +1,24 @@
+{
+  "name": "@phosphoros/engine",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The engine every plan's model is built on: the quantity registry, formatting, dates, templates, content checks, physics helpers and the loader that reads a plan's data/. Pure TypeScript; the loader and plans.ts are the only parts that read files.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./load": "./src/load.ts",
+    "./plans": "./src/plans.ts",
+    "./*": "./src/*.ts"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.0",
+    "typescript": "7.0.2"
+  }
+}

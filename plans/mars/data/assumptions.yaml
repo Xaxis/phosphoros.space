@@ -1,0 +1,5 @@
+# The choices the plan makes: sizes, counts, dates and the inventions it assumes. Each entry is written
+# like a constant in constants.yaml, with basis precedent, invented or design choice, and a range: for
+# one a reader may move in the Explorer. None yet.
+
+{}

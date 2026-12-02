@@ -1,0 +1,43 @@
+{
+  "name": "@phosphoros/site",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "The site every plan is published with: components, pages (routes/), styles and the journey engine, driven by the plan its app aliases as @phosphoros/plan (and, for the journey, its scene as @phosphoros/plan/scene).",
+  "exports": {
+    "./plan": "./plan.ts",
+    "./styles/*": "./styles/*",
+    "./routes/robots": "./routes/robots.ts",
+    "./routes/sitemap": "./routes/sitemap.ts",
+    "./routes/manifest": "./routes/manifest.ts",
+    "./routes/*": "./routes/*.tsx",
+    "./lib/*": "./lib/*.ts",
+    "./components/*": "./components/*.tsx",
+    "./journey/JourneyHero": "./journey/JourneyHero.tsx",
+    "./journey/JourneyPanel": "./journey/JourneyPanel.tsx",
+    "./journey/*": "./journey/*.ts"
+  },
+  "dependencies": {
+    "@phosphoros/engine": "workspace:*",
+    "@phosphoros/figures": "workspace:*",
+    "react-markdown": "10.1.0",
+    "remark-gfm": "4.0.1",
+    "server-only": "0.0.1",
+    "three": "0.187.0"
+  },
+  "peerDependencies": {
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.0",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "0.187.0",
+    "next": "16.4.6",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "typescript": "7.0.2"
+  }
+}
