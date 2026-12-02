@@ -9,7 +9,7 @@ import { Mono } from "../components/Mono";
 import { basisOf } from "../components/Num";
 import { pageMeta } from "../lib/meta";
 import { definedAt, model } from "../lib/model";
-import { CALC, NAME, NUMBERS, REPO, repoUrl } from "../lib/site";
+import { CALC, inRepo, NAME, NUMBERS, REPO, repoUrl } from "../lib/site";
 
 export const metadata: Metadata = pageMeta(NUMBERS);
 
@@ -65,7 +65,7 @@ function Row({ q }: { q: Quantity }) {
       </td>
       <td className="cell-short" data-label="Defined at">
         <a className="ledger-src" href={repoUrl(at.file, at.line)}>
-          {at.file.replace(/^calc\/src\//, "")}:{at.line}
+          {at.file}:{at.line}
         </a>
       </td>
     </tr>
@@ -78,7 +78,7 @@ function Group({ title, file, list }: { title: string; file: string; list: Quant
       <h2 id={`group-${file.replace(/[^a-z0-9]+/gi, "-")}`}>
         {title}{" "}
         <a className="ledger-file" href={repoUrl(file)}>
-          {file}
+          {inRepo(file)}
         </a>
       </h2>
       <div className="table-wrap table-stack">

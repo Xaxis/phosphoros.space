@@ -2423,7 +2423,7 @@
       "shown": "4.602 × 10¹⁴ m²",
       "label": "Venus surface area",
       "basis": "physics",
-      "source": "calc/src/model/venus.ts#L8",
+      "source": "model/venus.ts#L8",
       "formula": "4π R_V²",
       "inputs": [
         "venus-radius"
@@ -2435,7 +2435,7 @@
       "shown": "1.151 × 10¹⁴ m²",
       "label": "Venus cross-section (the disk sunlight hits)",
       "basis": "physics",
-      "source": "calc/src/model/venus.ts#L13",
+      "source": "model/venus.ts#L13",
       "formula": "π R_V²",
       "inputs": [
         "venus-radius"
@@ -2447,7 +2447,7 @@
       "shown": "3.249 × 10¹⁴ m³/s²",
       "label": "Venus gravitational parameter",
       "basis": "physics",
-      "source": "calc/src/model/venus.ts#L24",
+      "source": "model/venus.ts#L24",
       "formula": "G M_V",
       "inputs": [
         "grav-constant",
@@ -2460,7 +2460,7 @@
       "shown": "0.815",
       "label": "Venus's mass compared with Earth's",
       "basis": "physics",
-      "source": "calc/src/model/venus.ts#L35",
+      "source": "model/venus.ts#L35",
       "formula": "M_V / M_⊕",
       "inputs": [
         "venus-mass",
@@ -2473,7 +2473,7 @@
       "shown": "8.87 m/s²",
       "label": "Venus surface gravity",
       "basis": "physics",
-      "source": "calc/src/model/venus.ts#L46",
+      "source": "model/venus.ts#L46",
       "formula": "G M_V / R_V²",
       "inputs": [
         "venus-gm",
@@ -2486,7 +2486,7 @@
       "shown": "10.36 km/s",
       "label": "Venus escape speed",
       "basis": "physics",
-      "source": "calc/src/model/venus.ts#L57",
+      "source": "model/venus.ts#L57",
       "formula": "√(2 G M_V / R_V)",
       "inputs": [
         "venus-gm",
@@ -2499,7 +2499,7 @@
       "shown": "0.7233",
       "label": "Venus orbital radius",
       "basis": "physics",
-      "source": "calc/src/model/venus.ts#L69",
+      "source": "model/venus.ts#L69",
       "formula": "a_V / AU",
       "inputs": [
         "venus-orbit",
@@ -2512,7 +2512,7 @@
       "shown": "2,601 W/m²",
       "label": "Sunlight at the top of Venus's atmosphere",
       "basis": "physics",
-      "source": "calc/src/model/venus.ts#L74",
+      "source": "model/venus.ts#L74",
       "formula": "S_⊕ (AU / a_V)²",
       "inputs": [
         "solar-constant-earth",
@@ -2526,7 +2526,7 @@
       "shown": "3.0 × 10¹⁷ W",
       "label": "All the sunlight Venus intercepts",
       "basis": "physics",
-      "source": "calc/src/model/venus.ts#L85",
+      "source": "model/venus.ts#L85",
       "formula": "S_V π R_V²",
       "inputs": [
         "venus-sunlight",
@@ -2539,7 +2539,7 @@
       "shown": "6.9 × 10¹⁶ W",
       "label": "Sunlight Venus absorbs today (after its 77% albedo)",
       "basis": "physics",
-      "source": "calc/src/model/venus.ts#L95",
+      "source": "model/venus.ts#L95",
       "formula": "S_V π R_V² (1 − A)",
       "inputs": [
         "venus-intercepted",
@@ -2552,7 +2552,7 @@
       "shown": "0.04345 kg/mol",
       "label": "Mean molar mass of Venus's air",
       "basis": "physics",
-      "source": "calc/src/model/venus.ts#L107",
+      "source": "model/venus.ts#L107",
       "formula": "x_CO₂ M_CO₂ + x_N₂ M_N₂",
       "inputs": [
         "venus-co2-fraction",
@@ -2567,7 +2567,7 @@
       "shown": "4.69 × 10²⁰ kg",
       "label": "Mass of Venus's CO₂",
       "basis": "physics",
-      "source": "calc/src/model/venus.ts#L119",
+      "source": "model/venus.ts#L119",
       "formula": "M_atm x_CO₂ M_CO₂ / M̄",
       "inputs": [
         "venus-atmosphere-mass",
@@ -2582,7 +2582,7 @@
       "shown": "1.08 × 10¹⁹ kg",
       "label": "Mass of Venus's nitrogen",
       "basis": "physics",
-      "source": "calc/src/model/venus.ts#L132",
+      "source": "model/venus.ts#L132",
       "formula": "M_atm x_N₂ M_N₂ / M̄",
       "inputs": [
         "venus-atmosphere-mass",
@@ -2597,7 +2597,7 @@
       "shown": "92.5 bar",
       "label": "Surface pressure from the weight of the whole atmosphere",
       "basis": "physics",
-      "source": "calc/src/model/venus.ts#L145",
+      "source": "model/venus.ts#L145",
       "formula": "M_atm g / A",
       "inputs": [
         "venus-atmosphere-mass",
@@ -2611,7 +2611,7 @@
       "shown": "2.1 bar",
       "label": "Surface pressure of Venus's nitrogen alone",
       "basis": "physics",
-      "source": "calc/src/model/venus.ts#L158",
+      "source": "model/venus.ts#L158",
       "formula": "M_N₂ g / A",
       "inputs": [
         "venus-n2-mass",
@@ -2625,7 +2625,7 @@
       "shown": "2.8",
       "label": "Venus's nitrogen compared with Earth's",
       "basis": "physics",
-      "source": "calc/src/model/venus.ts#L170",
+      "source": "model/venus.ts#L170",
       "formula": "M_N₂,V / M_N₂,⊕",
       "inputs": [
         "venus-n2-mass",
@@ -2638,7 +2638,7 @@
       "shown": "93",
       "label": "Venus's atmosphere compared with Earth's, by mass",
       "basis": "physics",
-      "source": "calc/src/model/venus.ts#L181",
+      "source": "model/venus.ts#L181",
       "formula": "M_atm,V / M_atm,⊕",
       "inputs": [
         "venus-atmosphere-mass",
@@ -2651,7 +2651,7 @@
       "shown": "1.1 × 10¹⁷ kg",
       "label": "Mass of Venus's SO₂",
       "basis": "physics",
-      "source": "calc/src/model/venus.ts#L192",
+      "source": "model/venus.ts#L192",
       "formula": "x_SO₂ (M_SO₂ / M̄) M_atm",
       "inputs": [
         "venus-so2-fraction",
@@ -2666,7 +2666,7 @@
       "shown": "65 kg/m³",
       "label": "Density of the air at Venus's surface",
       "basis": "physics",
-      "source": "calc/src/model/venus.ts#L206",
+      "source": "model/venus.ts#L206",
       "formula": "P M̄ / (R T)",
       "inputs": [
         "venus-surface-pressure",
@@ -2681,7 +2681,7 @@
       "shown": "16 km",
       "label": "Scale height of Venus's lower atmosphere",
       "basis": "physics",
-      "source": "calc/src/model/venus.ts#L219",
+      "source": "model/venus.ts#L219",
       "formula": "R T / (M̄ g)",
       "inputs": [
         "gas-constant",
@@ -2696,7 +2696,7 @@
       "shown": "2.6 × 10²⁶ J",
       "label": "Sensible heat to cool the whole atmosphere to 195 K",
       "basis": "design",
-      "source": "calc/src/model/conventional.ts#L10",
+      "source": "model/conventional.ts#L10",
       "formula": "M_atm c_p (T_surface − T_frost)",
       "inputs": [
         "venus-atmosphere-mass",
@@ -2711,7 +2711,7 @@
       "shown": "2.7 × 10²⁶ J",
       "label": "Latent heat to freeze all of Venus's CO₂",
       "basis": "physics",
-      "source": "calc/src/model/conventional.ts#L23",
+      "source": "model/conventional.ts#L23",
       "formula": "M_CO₂ L_deposition",
       "inputs": [
         "venus-co2-mass",
@@ -2724,7 +2724,7 @@
       "shown": "5.3 × 10²⁶ J",
       "label": "Heat to remove to cool the atmosphere to 195 K and freeze its CO₂",
       "basis": "design",
-      "source": "calc/src/model/conventional.ts#L33",
+      "source": "model/conventional.ts#L33",
       "formula": "M_atm c_p ΔT + M_CO₂ L",
       "inputs": [
         "atmosphere-sensible-heat",
@@ -2737,7 +2737,7 @@
       "shown": "833 J/(kg·K)",
       "label": "Heat capacity of Venus's rock",
       "basis": "physics",
-      "source": "calc/src/model/conventional.ts#L45",
+      "source": "model/conventional.ts#L45",
       "formula": "k / (ρ κ)",
       "inputs": [
         "rock-conductivity",
@@ -2751,7 +2751,7 @@
       "shown": "4.6 × 10²⁶ J",
       "label": "Heat in the top kilometre of crust, cooled by 400 K",
       "basis": "design",
-      "source": "calc/src/model/conventional.ts#L56",
+      "source": "model/conventional.ts#L56",
       "formula": "A × 1 km × ρ c_p × 400 K",
       "inputs": [
         "venus-area",
@@ -2766,7 +2766,7 @@
       "shown": "5.8 × 10²⁴ J",
       "label": "Heat conduction can pull from the crust in a 4-year campaign",
       "basis": "design",
-      "source": "calc/src/model/conventional.ts#L66",
+      "source": "model/conventional.ts#L66",
       "formula": "2 k ΔT √(t / (π κ)) × A",
       "inputs": [
         "rock-conductivity",
@@ -2782,7 +2782,7 @@
       "shown": "13 m",
       "label": "Depth of rock that cooling reaches in 4 years",
       "basis": "design",
-      "source": "calc/src/model/conventional.ts#L81",
+      "source": "model/conventional.ts#L81",
       "formula": "2 √(κ t / π)",
       "inputs": [
         "rock-diffusivity",
@@ -2795,7 +2795,7 @@
       "shown": "7.3 × 10¹⁶ W",
       "label": "Heat a shaded Venus radiates to space at 230 K",
       "basis": "physics",
-      "source": "calc/src/model/conventional.ts#L99",
+      "source": "model/conventional.ts#L99",
       "formula": "σ T⁴ × A",
       "inputs": [
         "stefan-boltzmann",
@@ -2809,7 +2809,7 @@
       "shown": "230 yr",
       "label": "Years to cool a perfectly shaded Venus, radiating at 230 K",
       "basis": "design",
-      "source": "calc/src/model/conventional.ts#L109",
+      "source": "model/conventional.ts#L109",
       "formula": "E_atm / (σ T⁴ A)",
       "inputs": [
         "atmosphere-heat",
@@ -2822,7 +2822,7 @@
       "shown": "3.8 × 10¹⁶ W",
       "label": "Heat a shaded Venus radiates to space at 195 K",
       "basis": "design",
-      "source": "calc/src/model/conventional.ts#L99",
+      "source": "model/conventional.ts#L99",
       "formula": "σ T⁴ × A",
       "inputs": [
         "stefan-boltzmann",
@@ -2836,7 +2836,7 @@
       "shown": "440 yr",
       "label": "Years to cool a perfectly shaded Venus, radiating at 195 K",
       "basis": "design",
-      "source": "calc/src/model/conventional.ts#L109",
+      "source": "model/conventional.ts#L109",
       "formula": "E_atm / (σ T⁴ A)",
       "inputs": [
         "atmosphere-heat",
@@ -2849,7 +2849,7 @@
       "shown": "1.7 × 10¹⁸ W",
       "label": "Continuous heat rejection to cool the atmosphere in 10 years",
       "basis": "design",
-      "source": "calc/src/model/conventional.ts#L123",
+      "source": "model/conventional.ts#L123",
       "formula": "E_atm / 10 yr",
       "inputs": [
         "atmosphere-heat",
@@ -2862,7 +2862,7 @@
       "shown": "5.6",
       "label": "Ten-year cooling power as a multiple of all the sunlight Venus intercepts",
       "basis": "design",
-      "source": "calc/src/model/conventional.ts#L133",
+      "source": "model/conventional.ts#L133",
       "formula": "P_10yr / (S_V π R_V²)",
       "inputs": [
         "ten-year-cooling-power",
@@ -2875,7 +2875,7 @@
       "shown": "88,000",
       "label": "Ten-year cooling power as a multiple of humanity's primary power",
       "basis": "design",
-      "source": "calc/src/model/conventional.ts#L143",
+      "source": "model/conventional.ts#L143",
       "formula": "P_10yr / P_humanity",
       "inputs": [
         "ten-year-cooling-power",
@@ -2888,7 +2888,7 @@
       "shown": "2.5 × 10²⁸ J",
       "label": "Energy to launch all of Venus's CO₂ to escape speed",
       "basis": "physics",
-      "source": "calc/src/model/conventional.ts#L154",
+      "source": "model/conventional.ts#L154",
       "formula": "½ M_CO₂ v_esc²",
       "inputs": [
         "venus-co2-mass",
@@ -2901,7 +2901,7 @@
       "shown": "8.0 × 10¹⁹ W",
       "label": "Power to launch the CO₂ to escape in 10 years",
       "basis": "design",
-      "source": "calc/src/model/conventional.ts#L164",
+      "source": "model/conventional.ts#L164",
       "formula": "½ M_CO₂ v_esc² / 10 yr",
       "inputs": [
         "co2-escape-energy",
@@ -2914,7 +2914,7 @@
       "shown": "267",
       "label": "Escape-launch power as a multiple of the sunlight Venus intercepts",
       "basis": "design",
-      "source": "calc/src/model/conventional.ts#L174",
+      "source": "model/conventional.ts#L174",
       "formula": "P_escape / (S_V π R_V²)",
       "inputs": [
         "co2-escape-power",
@@ -2927,7 +2927,7 @@
       "shown": "1.6 × 10²⁹ J",
       "label": "Energy to spin Venus up to a 24-hour day",
       "basis": "physics",
-      "source": "calc/src/model/conventional.ts#L187",
+      "source": "model/conventional.ts#L187",
       "formula": "½ k M_V R_V² ω², ω = 2π / 24 h",
       "inputs": [
         "venus-moment-factor",
@@ -2941,7 +2941,7 @@
       "shown": "290",
       "label": "Spin-up energy as a multiple of the cooling task",
       "basis": "design",
-      "source": "calc/src/model/conventional.ts#L202",
+      "source": "model/conventional.ts#L202",
       "formula": "E_spin / E_atm",
       "inputs": [
         "spin-up-energy",
@@ -2954,7 +2954,7 @@
       "shown": "1.1 × 10²² mol",
       "label": "Moles of CO₂ in Venus's air",
       "basis": "physics",
-      "source": "calc/src/model/conventional.ts#L214",
+      "source": "model/conventional.ts#L214",
       "formula": "M_CO₂ / μ_CO₂",
       "inputs": [
         "venus-co2-mass",
@@ -2967,7 +2967,7 @@
       "shown": "4.3 × 10¹⁹ kg",
       "label": "Hydrogen to turn all of Venus's CO₂ into water and graphite",
       "basis": "physics",
-      "source": "calc/src/model/conventional.ts#L224",
+      "source": "model/conventional.ts#L224",
       "formula": "2 n_CO₂ μ_H₂",
       "inputs": [
         "co2-moles",
@@ -2980,7 +2980,7 @@
       "shown": "3.8 × 10²⁰ kg",
       "label": "Water the Bosch route would make",
       "basis": "physics",
-      "source": "calc/src/model/conventional.ts#L234",
+      "source": "model/conventional.ts#L234",
       "formula": "2 n_CO₂ μ_H₂O",
       "inputs": [
         "co2-moles",
@@ -2993,7 +2993,7 @@
       "shown": "830 m",
       "label": "Global ocean depth from the Bosch route's water",
       "basis": "physics",
-      "source": "calc/src/model/conventional.ts#L244",
+      "source": "model/conventional.ts#L244",
       "formula": "M_H₂O / (ρ_water A)",
       "inputs": [
         "bosch-water",
@@ -3007,7 +3007,7 @@
       "shown": "1.3 × 10²⁰ kg",
       "label": "Graphite the Bosch route would make",
       "basis": "physics",
-      "source": "calc/src/model/conventional.ts#L255",
+      "source": "model/conventional.ts#L255",
       "formula": "n_CO₂ μ_C",
       "inputs": [
         "co2-moles",
@@ -3020,7 +3020,7 @@
       "shown": "9.6 × 10²⁶ J",
       "label": "Heat the Bosch reaction would release",
       "basis": "physics",
-      "source": "calc/src/model/conventional.ts#L265",
+      "source": "model/conventional.ts#L265",
       "formula": "n_CO₂ × 90.1 kJ/mol",
       "inputs": [
         "co2-moles",
@@ -3033,7 +3033,7 @@
       "shown": "4.7 × 10¹⁸ W",
       "label": "Ten-year cooling power if the Bosch reaction's heat must go too",
       "basis": "design",
-      "source": "calc/src/model/conventional.ts#L276",
+      "source": "model/conventional.ts#L276",
       "formula": "(E_atm + E_Bosch) / 10 yr",
       "inputs": [
         "atmosphere-heat",
@@ -3047,7 +3047,7 @@
       "shown": "4.9 × 10²⁰ W",
       "label": "Power to spin Venus up to a 24-hour day in 10 years",
       "basis": "design",
-      "source": "calc/src/model/conventional.ts#L287",
+      "source": "model/conventional.ts#L287",
       "formula": "E_spin / 10 yr",
       "inputs": [
         "spin-up-energy",
@@ -3060,7 +3060,7 @@
       "shown": "6.0 × 10²⁰ kg",
       "label": "Lime (CaO) to lock all of Venus's CO₂ into carbonate",
       "basis": "physics",
-      "source": "calc/src/model/conventional.ts#L299",
+      "source": "model/conventional.ts#L299",
       "formula": "n_CO₂ μ_CaO",
       "inputs": [
         "co2-moles",
@@ -3073,7 +3073,7 @@
       "shown": "4.3 km",
       "label": "Depth of crust to overturn for that lime",
       "basis": "physics",
-      "source": "calc/src/model/conventional.ts#L309",
+      "source": "model/conventional.ts#L309",
       "formula": "M_CaO / (f_CaO ρ_rock A)",
       "inputs": [
         "carbonate-cao",
@@ -3088,7 +3088,7 @@
       "shown": "1.2 × 10¹¹ kg",
       "label": "Mass of a 1 g/m² sunshade the size of Venus's disk",
       "basis": "invented",
-      "source": "calc/src/model/conventional.ts#L323",
+      "source": "model/conventional.ts#L323",
       "formula": "σ π R_V²",
       "inputs": [
         "veil-areal-density",
@@ -3101,7 +3101,7 @@
       "shown": "1.2 × 10⁶",
       "label": "Heavy-lift launches (100 t each) to lift that shade from Earth",
       "basis": "invented",
-      "source": "calc/src/model/conventional.ts#L333",
+      "source": "model/conventional.ts#L333",
       "formula": "M_shade / 100 t",
       "inputs": [
         "earth-launched-shade-mass",
@@ -3114,7 +3114,7 @@
       "shown": "0.0174 m/s²",
       "label": "Light-pressure acceleration on a 1 g/m² mirror at Venus",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L18",
+      "source": "model/veil.ts#L18",
       "formula": "2 S_V / (c σ)",
       "inputs": [
         "venus-sunlight",
@@ -3128,7 +3128,7 @@
       "shown": "137,000 km",
       "label": "Version 2 statite distance, where light pressure equals Venus's gravity",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L29",
+      "source": "model/veil.ts#L29",
       "formula": "√(G M_V / a_light)",
       "inputs": [
         "venus-gm",
@@ -3141,7 +3141,7 @@
       "shown": "6,920 km",
       "label": "Version 2 shade radius for full shadow",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L41",
+      "source": "model/veil.ts#L41",
       "formula": "R_V + x (R_☉ − R_V) / a_V",
       "inputs": [
         "veil-v2-distance",
@@ -3156,7 +3156,7 @@
       "shown": "1.5 × 10¹⁴ m²",
       "label": "Version 2 shade area",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L53",
+      "source": "model/veil.ts#L53",
       "formula": "π R²",
       "inputs": [
         "veil-v2-radius"
@@ -3168,7 +3168,7 @@
       "shown": "1.5 × 10¹¹ kg",
       "label": "Version 2 shade mass",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L58",
+      "source": "model/veil.ts#L58",
       "formula": "σ A",
       "inputs": [
         "veil-areal-density",
@@ -3181,7 +3181,7 @@
       "shown": "0.0347 m/s²",
       "label": "Unbalanced acceleration on the version 2 statite, toward Venus",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L63",
+      "source": "model/veil.ts#L63",
       "formula": "a_light + G M_V / x² − 3 n² x",
       "inputs": [
         "veil-v2-distance",
@@ -3197,7 +3197,7 @@
       "shown": "1 d",
       "label": "Days for the version 2 statite to fall onto Venus",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L79",
+      "source": "model/veil.ts#L79",
       "formula": "≈ √(2x / a)",
       "inputs": [
         "veil-v2-distance",
@@ -3210,7 +3210,7 @@
       "shown": "1.01 × 10⁶ km",
       "label": "Distance from Venus to the Sun-Venus L1 point",
       "basis": "physics",
-      "source": "calc/src/model/veil.ts#L108",
+      "source": "model/veil.ts#L108",
       "formula": "root of the rotating-frame force balance, β = 0",
       "inputs": [
         "sun-mu",
@@ -3224,7 +3224,7 @@
       "shown": "0.0077",
       "label": "Veil lightness: light pressure over solar gravity",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L120",
+      "source": "model/veil.ts#L120",
       "formula": "f L_☉ / (4π c σ G M_☉)",
       "inputs": [
         "veil-momentum-fraction",
@@ -3240,7 +3240,7 @@
       "shown": "1.11 × 10⁶ km",
       "label": "Veil station, sunward of Venus",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L134",
+      "source": "model/veil.ts#L134",
       "formula": "root of the rotating-frame force balance with light pressure β",
       "inputs": [
         "venus-l1-distance",
@@ -3256,7 +3256,7 @@
       "shown": "13,100 km",
       "label": "Veil radius for full shadow",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L154",
+      "source": "model/veil.ts#L154",
       "formula": "R_V + x (R_☉ − R_V) / a_V",
       "inputs": [
         "veil-distance",
@@ -3271,7 +3271,7 @@
       "shown": "7,100 km",
       "label": "How far the Veil reaches beyond Venus's radius",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L166",
+      "source": "model/veil.ts#L166",
       "formula": "R − R_V",
       "inputs": [
         "veil-radius",
@@ -3284,7 +3284,7 @@
       "shown": "100,000 km",
       "label": "How far the Veil sits sunward of L1",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L178",
+      "source": "model/veil.ts#L178",
       "formula": "x − x_L1",
       "inputs": [
         "veil-distance",
@@ -3297,7 +3297,7 @@
       "shown": "5.4 × 10¹⁴ m²",
       "label": "Veil area",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L191",
+      "source": "model/veil.ts#L191",
       "formula": "π R²",
       "inputs": [
         "veil-radius"
@@ -3309,7 +3309,7 @@
       "shown": "5.4 × 10¹¹ kg",
       "label": "Veil mass",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L196",
+      "source": "model/veil.ts#L196",
       "formula": "σ A",
       "inputs": [
         "veil-areal-density",
@@ -3322,7 +3322,7 @@
       "shown": "3.6",
       "label": "Veil area compared with the version 2 statite",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L201",
+      "source": "model/veil.ts#L201",
       "formula": "A / A_v2",
       "inputs": [
         "veil-area",
@@ -3335,7 +3335,7 @@
       "shown": "4.9 × 10¹⁴ m²",
       "label": "Area of a full shade exactly at L1",
       "basis": "physics",
-      "source": "calc/src/model/veil.ts#L212",
+      "source": "model/veil.ts#L212",
       "formula": "π (R_V + x_L1 (R_☉ − R_V) / a_V)²",
       "inputs": [
         "venus-l1-distance",
@@ -3350,7 +3350,7 @@
       "shown": "1.4 km²",
       "label": "Area of one slat",
       "basis": "design",
-      "source": "calc/src/model/veil.ts#L222",
+      "source": "model/veil.ts#L222",
       "formula": "side²",
       "inputs": [
         "veil-slat-side"
@@ -3362,7 +3362,7 @@
       "shown": "3.8 × 10⁸",
       "label": "Number of slats",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L234",
+      "source": "model/veil.ts#L234",
       "formula": "A / A_slat",
       "inputs": [
         "veil-area",
@@ -3375,7 +3375,7 @@
       "shown": "1.4 t",
       "label": "Mass of one slat",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L239",
+      "source": "model/veil.ts#L239",
       "formula": "σ A_slat",
       "inputs": [
         "veil-areal-density",
@@ -3388,7 +3388,7 @@
       "shown": "0 m/s²",
       "label": "Residual acceleration at the Veil's station",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L251",
+      "source": "model/veil.ts#L251",
       "formula": "rotating-frame force balance at x",
       "inputs": [
         "veil-distance",
@@ -3404,7 +3404,7 @@
       "shown": "3.7 s",
       "label": "Light time from Venus to the Veil",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L279",
+      "source": "model/veil.ts#L279",
       "formula": "x / c",
       "inputs": [
         "veil-distance",
@@ -3417,7 +3417,7 @@
       "shown": "3.0 × 10¹⁷ W",
       "label": "Sunlight the closed Veil turns away",
       "basis": "design",
-      "source": "calc/src/model/veil.ts#L290",
+      "source": "model/veil.ts#L290",
       "formula": "block × S_V π R_V²",
       "inputs": [
         "veil-block-fraction",
@@ -3430,7 +3430,7 @@
       "shown": "52%",
       "label": "Veil setting for Earth-strength daylight",
       "basis": "physics",
-      "source": "calc/src/model/veil.ts#L300",
+      "source": "model/veil.ts#L300",
       "formula": "S_⊕ / S_V",
       "inputs": [
         "solar-constant-earth",
@@ -3443,7 +3443,7 @@
       "shown": "0.1%",
       "label": "Share of sunlight the closed Veil may let through",
       "basis": "design",
-      "source": "calc/src/model/veil.ts#L312",
+      "source": "model/veil.ts#L312",
       "formula": "1 − block",
       "inputs": [
         "veil-block-fraction"
@@ -3455,7 +3455,7 @@
       "shown": "0.68°",
       "label": "The Veil's angular radius seen from Venus",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L332",
+      "source": "model/veil.ts#L332",
       "formula": "atan(R / d)",
       "inputs": [
         "veil-radius",
@@ -3468,7 +3468,7 @@
       "shown": "6.0 × 10¹³ m²",
       "label": "Lantern mirror area to light the night side at Earth strength",
       "basis": "physics",
-      "source": "calc/src/model/veil.ts#L343",
+      "source": "model/veil.ts#L343",
       "formula": "(S_⊕ / S_V) π R_V²",
       "inputs": [
         "veil-day-transmission",
@@ -3481,7 +3481,7 @@
       "shown": "140,000 km",
       "label": "Closest a Lantern can hover behind Venus",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L354",
+      "source": "model/veil.ts#L354",
       "formula": "√(G M_V σ c / 2 S_V)",
       "inputs": [
         "venus-gm",
@@ -3496,7 +3496,7 @@
       "shown": "21,000 km",
       "label": "Radius of the Veil's partial shadow at the Lanterns",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L371",
+      "source": "model/veil.ts#L371",
       "formula": "R_Veil + (d_Veil + d) R_☉ / a_V",
       "inputs": [
         "veil-radius",
@@ -3512,7 +3512,7 @@
       "shown": "8.8°",
       "label": "How far off the Sun line the Lanterns stand, seen from Venus",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L386",
+      "source": "model/veil.ts#L386",
       "formula": "atan(r_shadow / d)",
       "inputs": [
         "lantern-shadow-radius",
@@ -3525,7 +3525,7 @@
       "shown": "7.7%",
       "label": "Share of a Lantern's thrust that pushes sideways",
       "basis": "invented",
-      "source": "calc/src/model/veil.ts#L397",
+      "source": "model/veil.ts#L397",
       "formula": "tan(φ / 2)",
       "inputs": [
         "lantern-offset-angle"
@@ -3537,7 +3537,7 @@
       "shown": "9,080 W/m²",
       "label": "Sunlight at Mercury's distance from the Sun",
       "basis": "physics",
-      "source": "calc/src/model/helios.ts#L9",
+      "source": "model/helios.ts#L9",
       "formula": "S_⊕ (AU / a_Mercury)²",
       "inputs": [
         "solar-constant-earth",
@@ -3551,7 +3551,7 @@
       "shown": "20%",
       "label": "Helios efficiency, sunlight to beamed light",
       "basis": "invented",
-      "source": "calc/src/model/helios.ts#L20",
+      "source": "model/helios.ts#L20",
       "formula": "η_film × η_laser",
       "inputs": [
         "helios-film-efficiency",
@@ -3564,7 +3564,7 @@
       "shown": "1.2 × 10¹⁷ m²",
       "label": "Helios Lattice film area",
       "basis": "invented",
-      "source": "calc/src/model/helios.ts#L33",
+      "source": "model/helios.ts#L33",
       "formula": "P / (S_Mercury η)",
       "inputs": [
         "helios-power",
@@ -3578,7 +3578,7 @@
       "shown": "1.2 × 10¹⁴ kg",
       "label": "Helios Lattice mass",
       "basis": "invented",
-      "source": "calc/src/model/helios.ts#L43",
+      "source": "model/helios.ts#L43",
       "formula": "A σ",
       "inputs": [
         "helios-area",
@@ -3591,7 +3591,7 @@
       "shown": "4,900 km²",
       "label": "Area of one Petal",
       "basis": "design",
-      "source": "calc/src/model/helios.ts#L48",
+      "source": "model/helios.ts#L48",
       "formula": "side²",
       "inputs": [
         "helios-petal-side"
@@ -3603,7 +3603,7 @@
       "shown": "2.5 × 10⁷",
       "label": "Number of Petals",
       "basis": "invented",
-      "source": "calc/src/model/helios.ts#L60",
+      "source": "model/helios.ts#L60",
       "formula": "A / A_petal",
       "inputs": [
         "helios-area",
@@ -3616,7 +3616,7 @@
       "shown": "4,900 t",
       "label": "Mass of one Petal",
       "basis": "invented",
-      "source": "calc/src/model/helios.ts#L65",
+      "source": "model/helios.ts#L65",
       "formula": "A_petal σ",
       "inputs": [
         "helios-petal-area",
@@ -3629,7 +3629,7 @@
       "shown": "5.7 × 10⁻⁵%",
       "label": "Share of the Sun's output the Lattice delivers",
       "basis": "design",
-      "source": "calc/src/model/helios.ts#L77",
+      "source": "model/helios.ts#L77",
       "formula": "P / L_☉",
       "inputs": [
         "helios-power",
@@ -3642,7 +3642,7 @@
       "shown": "1.2 AU",
       "label": "Longest Lattice-to-Venus beam range, from the outermost Petal orbit",
       "basis": "design",
-      "source": "calc/src/model/helios.ts#L89",
+      "source": "model/helios.ts#L89",
       "formula": "a_outer + a_V",
       "inputs": [
         "helios-orbit-outer",
@@ -3655,7 +3655,7 @@
       "shown": "110 m",
       "label": "Beam spot at the longest Lattice-to-Venus range",
       "basis": "invented",
-      "source": "calc/src/model/helios.ts#L101",
+      "source": "model/helios.ts#L101",
       "formula": "2.44 λ L / D",
       "inputs": [
         "helios-wavelength",
@@ -3669,7 +3669,7 @@
       "shown": "520 K",
       "label": "Petal film temperature on the innermost orbit",
       "basis": "design",
-      "source": "calc/src/model/helios.ts#L112",
+      "source": "model/helios.ts#L112",
       "formula": "T_film (a_Mercury / a_inner)^½",
       "inputs": [
         "helios-film-temp",
@@ -3683,7 +3683,7 @@
       "shown": "3.2 AU",
       "label": "Longest Lattice-to-Ceres beam range, from the outermost Petal orbit",
       "basis": "design",
-      "source": "calc/src/model/helios.ts#L124",
+      "source": "model/helios.ts#L124",
       "formula": "a_outer + a_Ceres",
       "inputs": [
         "helios-orbit-outer",
@@ -3696,7 +3696,7 @@
       "shown": "290 m",
       "label": "Beam spot at the longest Lattice-to-Ceres range",
       "basis": "invented",
-      "source": "calc/src/model/helios.ts#L137",
+      "source": "model/helios.ts#L137",
       "formula": "2.44 λ L / D",
       "inputs": [
         "helios-wavelength",
@@ -3710,7 +3710,7 @@
       "shown": "2.8 × 10⁷ m²",
       "label": "Chimney cross-section",
       "basis": "design",
-      "source": "calc/src/model/exhaust.ts#L22",
+      "source": "model/exhaust.ts#L22",
       "formula": "π (D/2)²",
       "inputs": [
         "chimney-diameter"
@@ -3722,7 +3722,7 @@
       "shown": "3.7 × 10¹⁰ kg/s",
       "label": "Hot air drawn through one chimney's exchangers",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L27",
+      "source": "model/exhaust.ts#L27",
       "formula": "ρ v A",
       "inputs": [
         "venus-surface-density",
@@ -3736,7 +3736,7 @@
       "shown": "3.7 × 10¹⁵ W",
       "label": "Heat one chimney delivers",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L37",
+      "source": "model/exhaust.ts#L37",
       "formula": "ṁ c_p ΔT",
       "inputs": [
         "chimney-mass-flow",
@@ -3750,7 +3750,7 @@
       "shown": "3.0 × 10¹⁷ W",
       "label": "Power the chimneys' fans draw",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L42",
+      "source": "model/exhaust.ts#L42",
       "formula": "N × K ½ ρ v² × v A",
       "inputs": [
         "chimney-count",
@@ -3766,7 +3766,7 @@
       "shown": "1.8 × 10¹⁹ W",
       "label": "Heat the lit canopies' chimneys can deliver at once",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L59",
+      "source": "model/exhaust.ts#L59",
       "formula": "N × Q × lit share",
       "inputs": [
         "chimney-count",
@@ -3780,7 +3780,7 @@
       "shown": "0.931",
       "label": "The pumps' effective cold side as a share of the air's temperature",
       "basis": "design",
-      "source": "calc/src/model/exhaust.ts#L70",
+      "source": "model/exhaust.ts#L70",
       "formula": "k / −ln(1 − k), k = ΔT / T_surface",
       "inputs": [
         "chimney-gas-cooling",
@@ -3793,7 +3793,7 @@
       "shown": "3.7 × 10¹⁹ W",
       "label": "Heat all chimneys can deliver",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L85",
+      "source": "model/exhaust.ts#L85",
       "formula": "N × Q",
       "inputs": [
         "chimney-count",
@@ -3806,7 +3806,7 @@
       "shown": "0.8%",
       "label": "Fan power as a share of the heat the chimneys can carry",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L90",
+      "source": "model/exhaust.ts#L90",
       "formula": "P_fans / (N Q)",
       "inputs": [
         "chimney-fan-power",
@@ -3819,7 +3819,7 @@
       "shown": "6.1",
       "label": "Chimney capacity over the peak deep heat flow",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L102",
+      "source": "model/exhaust.ts#L102",
       "formula": "N Q / P_peak",
       "inputs": [
         "chimney-capacity",
@@ -3832,7 +3832,7 @@
       "shown": "215 km",
       "label": "Chimney grid spacing",
       "basis": "design",
-      "source": "calc/src/model/exhaust.ts#L113",
+      "source": "model/exhaust.ts#L113",
       "formula": "√(A / N)",
       "inputs": [
         "venus-area",
@@ -3845,7 +3845,7 @@
       "shown": "64 km",
       "label": "Chimney height",
       "basis": "design",
-      "source": "calc/src/model/exhaust.ts#L125",
+      "source": "model/exhaust.ts#L125",
       "formula": "top − base",
       "inputs": [
         "chimney-top",
@@ -3858,7 +3858,7 @@
       "shown": "2.3 µm",
       "label": "Exhaust emission wavelength (from the tile's 0.54 eV bandgap)",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L180",
+      "source": "model/exhaust.ts#L180",
       "formula": "h c / E_gap",
       "inputs": [
         "planck-constant",
@@ -3873,7 +3873,7 @@
       "shown": "1.3 MW/m²",
       "label": "Emitter brightness, as bright as a black body at the emitters' temperature",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L193",
+      "source": "model/exhaust.ts#L193",
       "formula": "σ T_e⁴",
       "inputs": [
         "stefan-boltzmann",
@@ -3886,7 +3886,7 @@
       "shown": "420,000 W m⁻² sr⁻¹",
       "label": "Emitter radiance, spread over the whole sky above a tile",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L205",
+      "source": "model/exhaust.ts#L205",
       "formula": "F / π",
       "inputs": [
         "exhaust-flux"
@@ -3898,7 +3898,7 @@
       "shown": "0.57",
       "label": "Photons in each mode of the Exhaust's light",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L216",
+      "source": "model/exhaust.ts#L216",
       "formula": "L λ⁵ / (2 h c² Δλ)",
       "inputs": [
         "exhaust-radiance",
@@ -3914,7 +3914,7 @@
       "shown": "3,500 K",
       "label": "Temperature the tiles' light counts as by its entropy: the pumps' hot side",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L229",
+      "source": "model/exhaust.ts#L229",
       "formula": "n h c / λ ÷ k[(1 + n) ln(1 + n) − n ln n]",
       "inputs": [
         "exhaust-flux",
@@ -3932,7 +3932,7 @@
       "shown": "1.6",
       "label": "The light's entropy temperature over the black body's that is as bright: the cost of one narrow band",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L241",
+      "source": "model/exhaust.ts#L241",
       "formula": "T_light / T_e",
       "inputs": [
         "exhaust-light-temp",
@@ -3945,7 +3945,7 @@
       "shown": "4.2 × 10²⁷ J",
       "label": "Heat-pump work for the sensible cooling",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L253",
+      "source": "model/exhaust.ts#L253",
       "formula": "∫ M c_p (T_h / (k T) − 1) dT / η_C, from 737 K to 195 K, k the exchangers' cold factor",
       "inputs": [
         "exhaust-light-temp",
@@ -3966,7 +3966,7 @@
       "shown": "6.7 × 10²⁷ J",
       "label": "Heat-pump work to freeze the CO₂",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L264",
+      "source": "model/exhaust.ts#L264",
       "formula": "Q_L [T_h ln(T_c / T_t) / (T_c − T_t) − 1] / η_C",
       "inputs": [
         "exhaust-light-temp",
@@ -3987,7 +3987,7 @@
       "shown": "1.09 × 10²⁸ J",
       "label": "Heat-pump work to cool Venus",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L275",
+      "source": "model/exhaust.ts#L275",
       "formula": "W_sensible + W_latent",
       "inputs": [
         "exhaust-work-sensible",
@@ -4000,7 +4000,7 @@
       "shown": "21",
       "label": "Work per joule of heat moved",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L286",
+      "source": "model/exhaust.ts#L286",
       "formula": "W / Q",
       "inputs": [
         "exhaust-work",
@@ -4013,7 +4013,7 @@
       "shown": "1.1 × 10²⁸ J",
       "label": "Total energy the Exhaust throws into space",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L297",
+      "source": "model/exhaust.ts#L297",
       "formula": "Q + W",
       "inputs": [
         "atmosphere-heat",
@@ -4026,7 +4026,7 @@
       "shown": "3.3 × 10¹⁴ m²",
       "label": "Emitter area installed (sized for the peak, with half of it lit at once)",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L307",
+      "source": "model/exhaust.ts#L307",
       "formula": "P_peak / (σ T_e⁴ × lit share)",
       "inputs": [
         "exhaust-peak",
@@ -4040,7 +4040,7 @@
       "shown": "72%",
       "label": "Installed emitter area as a share of Venus",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L318",
+      "source": "model/exhaust.ts#L318",
       "formula": "A_installed / A_V",
       "inputs": [
         "exhaust-area-installed",
@@ -4053,7 +4053,7 @@
       "shown": "87%",
       "label": "Share of Venus between the Bricks' drop zones, where the canopies stand",
       "basis": "design",
-      "source": "calc/src/model/exhaust.ts#L330",
+      "source": "model/exhaust.ts#L330",
       "formula": "sin(drop latitude)",
       "inputs": [
         "ice-drop-latitude"
@@ -4065,7 +4065,7 @@
       "shown": "83%",
       "label": "Share of that band the tiles cover",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L342",
+      "source": "model/exhaust.ts#L342",
       "formula": "A_installed / (A_V sin(drop latitude))",
       "inputs": [
         "exhaust-area-share",
@@ -4078,7 +4078,7 @@
       "shown": "3.3 × 10¹⁰ m²",
       "label": "Area of one canopy",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L366",
+      "source": "model/exhaust.ts#L366",
       "formula": "A_installed / N",
       "inputs": [
         "exhaust-area-installed",
@@ -4091,7 +4091,7 @@
       "shown": "200 km",
       "label": "Canopy width (hexagon, flat to flat)",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L371",
+      "source": "model/exhaust.ts#L371",
       "formula": "√(2 A / √3)",
       "inputs": [
         "canopy-area"
@@ -4103,7 +4103,7 @@
       "shown": "1 bar",
       "label": "CO₂ left in the air at 195 K (its vapour pressure)",
       "basis": "design",
-      "source": "calc/src/model/exhaust.ts#L391",
+      "source": "model/exhaust.ts#L391",
       "formula": "p_t exp[(T_t/T)(a₁ θ + a₂ θ^1.9 + a₃ θ^2.9)], θ = 1 − T/T_t (Span and Wagner)",
       "inputs": [
         "freeze-target-temp",
@@ -4120,7 +4120,7 @@
       "shown": "5.4 × 10¹⁸ kg",
       "label": "Mass of CO₂ still in the air at 195 K",
       "basis": "design",
-      "source": "calc/src/model/exhaust.ts#L403",
+      "source": "model/exhaust.ts#L403",
       "formula": "P_CO₂ A / g",
       "inputs": [
         "co2-pressure-at-freeze",
@@ -4134,7 +4134,7 @@
       "shown": "54 Pa",
       "label": "CO₂ pressure Frost Towers leave, cold-trapping at 133 K",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L413",
+      "source": "model/exhaust.ts#L413",
       "formula": "p_t exp[(T_t/T)(a₁ θ + a₂ θ^1.9 + a₃ θ^2.9)], θ = 1 − T/T_t (Span and Wagner)",
       "inputs": [
         "frost-tower-temp",
@@ -4151,7 +4151,7 @@
       "shown": "2.8 × 10¹⁵ kg",
       "label": "CO₂ left airborne once the Frost Towers finish",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L424",
+      "source": "model/exhaust.ts#L424",
       "formula": "P_CO₂(133 K) A / g",
       "inputs": [
         "frost-co2-pressure",
@@ -4165,7 +4165,7 @@
       "shown": "1.5 × 10²⁶ J",
       "label": "Heat-pump work for the Frost Towers",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L434",
+      "source": "model/exhaust.ts#L434",
       "formula": "M_residual L (T_h / 133 K − 1) / η_C",
       "inputs": [
         "frost-residual-co2",
@@ -4181,7 +4181,7 @@
       "shown": "1.9%",
       "label": "Share of sunlight in the Exhaust's band",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L468",
+      "source": "model/exhaust.ts#L468",
       "formula": "π ∫ B_λ(T_☉) dλ / σT_☉⁴ over λ ± Δλ / 2",
       "inputs": [
         "sun-temp",
@@ -4199,7 +4199,7 @@
       "shown": "19",
       "label": "Sunlight in the Exhaust's band compared with all the closed Veil may let through",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L490",
+      "source": "model/exhaust.ts#L490",
       "formula": "band share / (1 − block)",
       "inputs": [
         "exhaust-band-sunlight",
@@ -4212,7 +4212,7 @@
       "shown": "0.007%",
       "label": "Share of the lit tiles' light that strikes the Veil",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L504",
+      "source": "model/exhaust.ts#L504",
       "formula": "½ sin² θ_Veil",
       "inputs": [
         "veil-angular-radius"
@@ -4224,7 +4224,7 @@
       "shown": "1.5 × 10¹⁶ W",
       "label": "The Exhaust's light on the Veil at peak",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L517",
+      "source": "model/exhaust.ts#L517",
       "formula": "P_peak × ½ sin² θ_Veil",
       "inputs": [
         "exhaust-peak",
@@ -4237,7 +4237,7 @@
       "shown": "5.1%",
       "label": "That light as a share of the sunlight the closed Veil turns away",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L527",
+      "source": "model/exhaust.ts#L527",
       "formula": "P_on Veil / P_blocked",
       "inputs": [
         "exhaust-veil-load",
@@ -4250,7 +4250,7 @@
       "shown": "37,000 km",
       "label": "Distance beyond which one canopy's light, at peak power, is dimmer than the far-field limit",
       "basis": "design",
-      "source": "calc/src/model/exhaust.ts#L554",
+      "source": "model/exhaust.ts#L554",
       "formula": "√(P_peak / (N × lit share × π F_limit))",
       "inputs": [
         "exhaust-peak",
@@ -4265,7 +4265,7 @@
       "shown": "8.01 × 10⁻²⁰ J",
       "label": "Energy of one photon of the pumping light",
       "basis": "design",
-      "source": "calc/src/model/exhaust.ts#L583",
+      "source": "model/exhaust.ts#L583",
       "formula": "h c / λ_pump",
       "inputs": [
         "planck-constant",
@@ -4279,7 +4279,7 @@
       "shown": "0.26",
       "label": "Heat one joule of pumping light can carry from the hottest starting air",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L594",
+      "source": "model/exhaust.ts#L594",
       "formula": "η_ext (E_gap + 3/2 k T) / E_pump − 1",
       "inputs": [
         "venus-surface-temp",
@@ -4299,7 +4299,7 @@
       "shown": "0.12",
       "label": "Heat the model has each joule of pumping light lift from the hottest starting air",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L605",
+      "source": "model/exhaust.ts#L605",
       "formula": "η_C T / (T_light − T)",
       "inputs": [
         "venus-surface-temp",
@@ -4314,7 +4314,7 @@
       "shown": "210 kJ/kg",
       "label": "Heat CO₂ releases freezing from liquid, at the triple point",
       "basis": "physics",
-      "source": "calc/src/model/cryo.ts#L10",
+      "source": "model/cryo.ts#L10",
       "formula": "L_deposition [1 − (d ln p_vapour/dT) / (d ln p_sublimation/dT)] at T_t",
       "inputs": [
         "co2-deposition-heat",
@@ -4331,7 +4331,7 @@
       "shown": "5.7%",
       "label": "Share of Venus's CO₂ still in the air when it reaches the triple point",
       "basis": "physics",
-      "source": "calc/src/model/cryo.ts#L29",
+      "source": "model/cryo.ts#L29",
       "formula": "p_t A / (g M_CO₂)",
       "inputs": [
         "co2-triple-pressure",
@@ -4346,7 +4346,7 @@
       "shown": "3.0 × 10¹⁷ m³",
       "label": "Volume of Venus's CO₂ as dry ice",
       "basis": "physics",
-      "source": "calc/src/model/cryo.ts#L42",
+      "source": "model/cryo.ts#L42",
       "formula": "M_CO₂ / ρ_ice",
       "inputs": [
         "venus-co2-mass",
@@ -4359,7 +4359,7 @@
       "shown": "1.5 × 10¹⁴ m²",
       "label": "Cryo-continent footprint",
       "basis": "design",
-      "source": "calc/src/model/cryo.ts#L52",
+      "source": "model/cryo.ts#L52",
       "formula": "V / thickness",
       "inputs": [
         "cryo-volume",
@@ -4372,7 +4372,7 @@
       "shown": "33%",
       "label": "Share of Venus the cryo-continents cover",
       "basis": "design",
-      "source": "calc/src/model/cryo.ts#L62",
+      "source": "model/cryo.ts#L62",
       "formula": "A_cryo / A_V",
       "inputs": [
         "cryo-footprint",
@@ -4385,7 +4385,7 @@
       "shown": "2.5 × 10¹⁷ kg",
       "label": "Carbon aerogel in the caps",
       "basis": "invented",
-      "source": "calc/src/model/cryo.ts#L74",
+      "source": "model/cryo.ts#L74",
       "formula": "A_cryo × thickness × ρ_aerogel",
       "inputs": [
         "cryo-footprint",
@@ -4399,7 +4399,7 @@
       "shown": "3.3 × 10¹⁴ kg",
       "label": "Graphite membrane in the caps",
       "basis": "invented",
-      "source": "calc/src/model/cryo.ts#L84",
+      "source": "model/cryo.ts#L84",
       "formula": "A_cryo × 1 mm × ρ_graphite",
       "inputs": [
         "cryo-footprint",
@@ -4413,7 +4413,7 @@
       "shown": "9.0 × 10¹⁷ kg",
       "label": "Crushed-basalt armour on the caps",
       "basis": "design",
-      "source": "calc/src/model/cryo.ts#L94",
+      "source": "model/cryo.ts#L94",
       "formula": "A_cryo × 2 m × ρ_rock",
       "inputs": [
         "cryo-footprint",
@@ -4427,7 +4427,7 @@
       "shown": "0.16 W/m²",
       "label": "Heat leaking down through a cap",
       "basis": "invented",
-      "source": "calc/src/model/cryo.ts#L104",
+      "source": "model/cryo.ts#L104",
       "formula": "k_aerogel (T_sky − T_ice) / L",
       "inputs": [
         "cryo-aerogel-conductivity",
@@ -4442,7 +4442,7 @@
       "shown": "24 TW",
       "label": "Heat leaking down through all caps",
       "basis": "invented",
-      "source": "calc/src/model/cryo.ts#L117",
+      "source": "model/cryo.ts#L117",
       "formula": "q A_cryo",
       "inputs": [
         "cryo-leak-flux",
@@ -4455,7 +4455,7 @@
       "shown": "80 W/m²",
       "label": "Heat rising from the hot rock under the ice, 2 years after sealing",
       "basis": "design",
-      "source": "calc/src/model/cryo.ts#L157",
+      "source": "model/cryo.ts#L157",
       "formula": "k ΔT / √(π κ t)",
       "inputs": [
         "rock-conductivity",
@@ -4469,7 +4469,7 @@
       "shown": "36 W/m²",
       "label": "Heat rising from the hot rock under the ice, 10 years after sealing",
       "basis": "design",
-      "source": "calc/src/model/cryo.ts#L130",
+      "source": "model/cryo.ts#L130",
       "formula": "k ΔT / √(π κ t)",
       "inputs": [
         "rock-conductivity",
@@ -4483,7 +4483,7 @@
       "shown": "11 W/m²",
       "label": "Heat rising from the hot rock under the ice, 100 years after sealing",
       "basis": "design",
-      "source": "calc/src/model/cryo.ts#L169",
+      "source": "model/cryo.ts#L169",
       "formula": "k ΔT / √(π κ t)",
       "inputs": [
         "rock-conductivity",
@@ -4497,7 +4497,7 @@
       "shown": "3.6 W/m²",
       "label": "Heat rising from the hot rock under the ice, 1,000 years after sealing",
       "basis": "design",
-      "source": "calc/src/model/cryo.ts#L130",
+      "source": "model/cryo.ts#L130",
       "formula": "k ΔT / √(π κ t)",
       "inputs": [
         "rock-conductivity",
@@ -4511,7 +4511,7 @@
       "shown": "12 PW",
       "label": "Heat rising from basin floors at first",
       "basis": "design",
-      "source": "calc/src/model/cryo.ts#L148",
+      "source": "model/cryo.ts#L148",
       "formula": "q(2 yr) × A_cryo",
       "inputs": [
         "cryo-floor-flux-2",
@@ -4524,7 +4524,7 @@
       "shown": "1.7 PW",
       "label": "Heat rising from basin floors after a century",
       "basis": "design",
-      "source": "calc/src/model/cryo.ts#L160",
+      "source": "model/cryo.ts#L160",
       "formula": "q(100 yr) × A_cryo",
       "inputs": [
         "cryo-floor-flux-100",
@@ -4537,7 +4537,7 @@
       "shown": "0.4%",
       "label": "Share of the CO₂ the floor heat would melt each year at first, unrefrigerated",
       "basis": "design",
-      "source": "calc/src/model/cryo.ts#L174",
+      "source": "model/cryo.ts#L174",
       "formula": "Q_floor × 1 yr / (L_fusion M_CO₂)",
       "inputs": [
         "cryo-floor-load",
@@ -4551,7 +4551,7 @@
       "shown": "7.6 m",
       "label": "Dry ice the floor heat would melt off the base each year at first, unrefrigerated",
       "basis": "design",
-      "source": "calc/src/model/cryo.ts#L186",
+      "source": "model/cryo.ts#L186",
       "formula": "q(2 yr) × 1 yr / (ρ_ice L_fusion)",
       "inputs": [
         "cryo-floor-flux-2",
@@ -4565,7 +4565,7 @@
       "shown": "0.2%",
       "label": "Lattice share to pump the floor heat away at first (worst case, from 200 K)",
       "basis": "invented",
-      "source": "calc/src/model/cryo.ts#L198",
+      "source": "model/cryo.ts#L198",
       "formula": "Q_floor (T_h / 200 K − 1) / (η_C P_Lattice)",
       "inputs": [
         "cryo-floor-load",
@@ -4580,7 +4580,7 @@
       "shown": "1.5 × 10⁶",
       "label": "Number of sealed compartments",
       "basis": "design",
-      "source": "calc/src/model/cryo.ts#L212",
+      "source": "model/cryo.ts#L212",
       "formula": "A_cryo / 100 km²",
       "inputs": [
         "cryo-footprint",
@@ -4593,7 +4593,7 @@
       "shown": "3.1 × 10¹⁴ kg",
       "label": "CO₂ in one compartment",
       "basis": "design",
-      "source": "calc/src/model/cryo.ts#L222",
+      "source": "model/cryo.ts#L222",
       "formula": "100 km² × thickness × ρ_ice",
       "inputs": [
         "cryo-cell-area",
@@ -4607,7 +4607,7 @@
       "shown": "280 bar",
       "label": "Pressure at the base of the dry ice, from its own weight",
       "basis": "design",
-      "source": "calc/src/model/cryo.ts#L232",
+      "source": "model/cryo.ts#L232",
       "formula": "ρ_ice g × thickness",
       "inputs": [
         "dry-ice-density",
@@ -4621,7 +4621,7 @@
       "shown": "222 K",
       "label": "Temperature at which the base of the dry ice would melt",
       "basis": "design",
-      "source": "calc/src/model/cryo.ts#L244",
+      "source": "model/cryo.ts#L244",
       "formula": "root of p_t (1 + a₁ (T/T_t − 1) + a₂ (T/T_t − 1)²) = p_base",
       "inputs": [
         "cryo-base-pressure",
@@ -4637,7 +4637,7 @@
       "shown": "1.3 × 10¹⁸ kg",
       "label": "Oxygen for 0.25 bar",
       "basis": "design",
-      "source": "calc/src/model/forges.ts#L10",
+      "source": "model/forges.ts#L10",
       "formula": "P_O₂ A / g",
       "inputs": [
         "o2-target-pressure",
@@ -4651,7 +4651,7 @@
       "shown": "4.1 × 10¹⁹ mol",
       "label": "Moles of oxygen to make",
       "basis": "design",
-      "source": "calc/src/model/forges.ts#L15",
+      "source": "model/forges.ts#L15",
       "formula": "M_O₂ / μ_O₂",
       "inputs": [
         "o2-mass",
@@ -4664,7 +4664,7 @@
       "shown": "1.8 × 10¹⁸ kg",
       "label": "CO₂ the Forges split",
       "basis": "design",
-      "source": "calc/src/model/forges.ts#L20",
+      "source": "model/forges.ts#L20",
       "formula": "n μ_CO₂",
       "inputs": [
         "o2-moles",
@@ -4677,7 +4677,7 @@
       "shown": "0.4%",
       "label": "Share of Venus's CO₂ the Forges split",
       "basis": "design",
-      "source": "calc/src/model/forges.ts#L25",
+      "source": "model/forges.ts#L25",
       "formula": "M_split / M_CO₂",
       "inputs": [
         "forge-co2",
@@ -4690,7 +4690,7 @@
       "shown": "4.9 × 10¹⁷ kg",
       "label": "Graphite the Forges make",
       "basis": "design",
-      "source": "calc/src/model/forges.ts#L37",
+      "source": "model/forges.ts#L37",
       "formula": "n μ_C",
       "inputs": [
         "o2-moles",
@@ -4703,7 +4703,7 @@
       "shown": "656 kJ/mol",
       "label": "Electricity per mole of CO₂ split at 60% efficiency",
       "basis": "precedent",
-      "source": "calc/src/model/forges.ts#L42",
+      "source": "model/forges.ts#L42",
       "formula": "ΔH / η",
       "inputs": [
         "co2-split-enthalpy",
@@ -4716,7 +4716,7 @@
       "shown": "15 MJ/kg",
       "label": "Electricity per kilogram of CO₂ split",
       "basis": "precedent",
-      "source": "calc/src/model/forges.ts#L54",
+      "source": "model/forges.ts#L54",
       "formula": "ΔH / (η μ_CO₂)",
       "inputs": [
         "forge-energy-per-mol",
@@ -4729,7 +4729,7 @@
       "shown": "2.7 × 10²⁵ J",
       "label": "Energy to forge 0.25 bar of oxygen",
       "basis": "design",
-      "source": "calc/src/model/forges.ts#L66",
+      "source": "model/forges.ts#L66",
       "formula": "n ΔH / η",
       "inputs": [
         "o2-moles",
@@ -4742,7 +4742,7 @@
       "shown": "18 months",
       "label": "Forging campaign",
       "basis": "design",
-      "source": "calc/src/model/forges.ts#L76",
+      "source": "model/forges.ts#L76",
       "formula": "end − start",
       "inputs": [
         "forge-end",
@@ -4755,7 +4755,7 @@
       "shown": "5.6 × 10¹⁷ W",
       "label": "Forge power",
       "basis": "invented",
-      "source": "calc/src/model/forges.ts#L88",
+      "source": "model/forges.ts#L88",
       "formula": "E / campaign",
       "inputs": [
         "forge-energy",
@@ -4768,7 +4768,7 @@
       "shown": "1.1 PW",
       "label": "Power of one Forge",
       "basis": "invented",
-      "source": "calc/src/model/forges.ts#L93",
+      "source": "model/forges.ts#L93",
       "formula": "P / N",
       "inputs": [
         "forge-power",
@@ -4781,7 +4781,7 @@
       "shown": "75,000 t/s",
       "label": "CO₂ through one Forge",
       "basis": "invented",
-      "source": "calc/src/model/forges.ts#L105",
+      "source": "model/forges.ts#L105",
       "formula": "M_split / campaign / N",
       "inputs": [
         "forge-co2",
@@ -4795,7 +4795,7 @@
       "shown": "1.1 × 10²⁵ J",
       "label": "Heat the Forges leave in Venus",
       "basis": "design",
-      "source": "calc/src/model/forges.ts#L117",
+      "source": "model/forges.ts#L117",
       "formula": "E (1 − η)",
       "inputs": [
         "forge-energy",
@@ -4808,7 +4808,7 @@
       "shown": "2.4 × 10¹⁷ kg",
       "label": "Graphite left after the caps",
       "basis": "invented",
-      "source": "calc/src/model/forges.ts#L122",
+      "source": "model/forges.ts#L122",
       "formula": "M_graphite − M_caps",
       "inputs": [
         "forge-graphite",
@@ -4821,7 +4821,7 @@
       "shown": "4.6 × 10¹⁷ kg",
       "label": "Graphite made by the end of sealing",
       "basis": "design",
-      "source": "calc/src/model/forges.ts#L132",
+      "source": "model/forges.ts#L132",
       "formula": "M_graphite × (sealing end − start) / campaign",
       "inputs": [
         "forge-graphite",
@@ -4836,7 +4836,7 @@
       "shown": "1.2",
       "label": "Oxygen pressure compared with Earth's at sea level",
       "basis": "design",
-      "source": "calc/src/model/forges.ts#L144",
+      "source": "model/forges.ts#L144",
       "formula": "P_O₂ / 0.212 bar",
       "inputs": [
         "o2-target-pressure",
@@ -4849,7 +4849,7 @@
       "shown": "1.7 × 10¹⁴ kg",
       "label": "Mass of the Exhaust's emitter tiles and canopies",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L49",
+      "source": "model/foundry.ts#L49",
       "formula": "A_installed × σ_tile",
       "inputs": [
         "exhaust-area-installed",
@@ -4862,7 +4862,7 @@
       "shown": "2.4 × 10¹³ kg",
       "label": "Mass of all the chimneys",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L59",
+      "source": "model/foundry.ts#L59",
       "formula": "N π D h σ_wall",
       "inputs": [
         "chimney-count",
@@ -4877,7 +4877,7 @@
       "shown": "6.0 × 10¹⁰ kg",
       "label": "Mass of the Lanterns",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L74",
+      "source": "model/foundry.ts#L74",
       "formula": "A_Lantern σ_Lantern",
       "inputs": [
         "lantern-area",
@@ -4890,7 +4890,7 @@
       "shown": "8.6 × 10¹⁷ W",
       "label": "Electricity the receivers at Venus make at most, for the Forges and the chimney fans",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L84",
+      "source": "model/foundry.ts#L84",
       "formula": "P_Forges + P_fans",
       "inputs": [
         "forge-power",
@@ -4903,7 +4903,7 @@
       "shown": "2.9 × 10¹⁷ W",
       "label": "Heat those receivers shed at full output",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L94",
+      "source": "model/foundry.ts#L94",
       "formula": "P (1 / η_receiver − 1)",
       "inputs": [
         "venus-receiver-power",
@@ -4916,7 +4916,7 @@
       "shown": "2.3 × 10¹¹ kg",
       "label": "Mass of the receivers at Venus",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L105",
+      "source": "model/foundry.ts#L105",
       "formula": "P / (η_receiver I) × σ_receiver",
       "inputs": [
         "venus-receiver-power",
@@ -4931,7 +4931,7 @@
       "shown": "1.9 × 10¹⁴ kg",
       "label": "Hardware that must be working at Venus when cooling starts",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L119",
+      "source": "model/foundry.ts#L119",
       "formula": "M_tiles + M_chimneys + M_receivers + M_Lanterns",
       "inputs": [
         "exhaust-tile-mass",
@@ -4946,7 +4946,7 @@
       "shown": "14 January 2029",
       "label": "Seed foundry lands on Mercury",
       "basis": "design",
-      "source": "calc/src/model/foundry.ts#L32",
+      "source": "model/foundry.ts#L32",
       "formula": "launch date + transfer time",
       "inputs": [
         "foundry-seed-launch",
@@ -4959,7 +4959,7 @@
       "shown": "3.1 × 10¹⁴ kg",
       "label": "What the Foundry builds once it stops growing: the Lattice and the hardware at Venus",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L144",
+      "source": "model/foundry.ts#L144",
       "formula": "M_Lattice + M_hardware",
       "inputs": [
         "helios-mass",
@@ -4972,7 +4972,7 @@
       "shown": "28",
       "label": "Doublings from seed to full scale",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L154",
+      "source": "model/foundry.ts#L154",
       "formula": "⌈log₂(target / (2 ln 2 × seed))⌉",
       "inputs": [
         "foundry-target-mass",
@@ -4985,7 +4985,7 @@
       "shown": "2.7 × 10¹⁴ kg",
       "label": "Foundry machinery at full scale",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L34",
+      "source": "model/foundry.ts#L34",
       "formula": "seed × 2ⁿ",
       "inputs": [
         "foundry-seed-mass",
@@ -4998,7 +4998,7 @@
       "shown": "76 d",
       "label": "Coasting from Mercury's orbit to Venus's on the cheapest path",
       "basis": "physics",
-      "source": "calc/src/model/foundry.ts#L176",
+      "source": "model/foundry.ts#L176",
       "formula": "π √(a³ / μ☉), a = (r☿ + r♀) / 2",
       "inputs": [
         "mercury-orbit",
@@ -5012,7 +5012,7 @@
       "shown": "16 September 2032",
       "label": "The Veil's last parts leave Mercury",
       "basis": "design",
-      "source": "calc/src/model/foundry.ts#L190",
+      "source": "model/foundry.ts#L190",
       "formula": "Veil close date − Mercury-to-Venus transfer",
       "inputs": [
         "veil-close",
@@ -5025,7 +5025,7 @@
       "shown": "9.8 d",
       "label": "Days the Foundry stops growing to build the Veil",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L36",
+      "source": "model/foundry.ts#L36",
       "formula": "D = M_Veil T / (M_Foundry ln 2), ending when the last parts leave",
       "inputs": [
         "foundry-doubling-days",
@@ -5042,7 +5042,7 @@
       "shown": "7 September 2032",
       "label": "The Foundry starts building the Veil",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L35",
+      "source": "model/foundry.ts#L35",
       "formula": "last parts leave − Veil hold",
       "inputs": [
         "veil-build-end",
@@ -5055,7 +5055,7 @@
       "shown": "31 August 2033",
       "label": "Foundry reaches full scale",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L243",
+      "source": "model/foundry.ts#L243",
       "formula": "landing + n × doubling time + the Veil's hold",
       "inputs": [
         "foundry-landing",
@@ -5070,7 +5070,7 @@
       "shown": "4.6 yr",
       "label": "Time from landing to full scale",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L256",
+      "source": "model/foundry.ts#L256",
       "formula": "n × doubling time + the Veil's hold",
       "inputs": [
         "foundry-full-scale",
@@ -5083,7 +5083,7 @@
       "shown": "13 W/kg",
       "label": "Power each kilogram of machinery draws while doubling",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L268",
+      "source": "model/foundry.ts#L268",
       "formula": "e × ln 2 / T",
       "inputs": [
         "foundry-energy-per-kg",
@@ -5096,7 +5096,7 @@
       "shown": "3.6 × 10¹⁵ W",
       "label": "Foundry power at full scale",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L279",
+      "source": "model/foundry.ts#L279",
       "formula": "M_final × p",
       "inputs": [
         "foundry-final-mass",
@@ -5109,7 +5109,7 @@
       "shown": "8 × 10⁻¹⁰",
       "label": "Share of Mercury's mass the Foundry uses",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L289",
+      "source": "model/foundry.ts#L289",
       "formula": "M_final / M_Mercury",
       "inputs": [
         "foundry-final-mass",
@@ -5122,7 +5122,7 @@
       "shown": "39 d",
       "label": "Days the full Foundry takes to build the Helios Lattice",
       "basis": "invented",
-      "source": "calc/src/model/helios.ts#L153",
+      "source": "model/helios.ts#L153",
       "formula": "M_Lattice T / (M_Foundry ln 2)",
       "inputs": [
         "helios-mass",
@@ -5136,7 +5136,7 @@
       "shown": "9 October 2033",
       "label": "Helios Lattice reaches full power",
       "basis": "invented",
-      "source": "calc/src/model/helios.ts#L165",
+      "source": "model/helios.ts#L165",
       "formula": "Foundry full scale + Lattice build time",
       "inputs": [
         "foundry-full-scale",
@@ -5149,7 +5149,7 @@
       "shown": "3.2 yr",
       "label": "Years of full Lattice power before the deadline",
       "basis": "invented",
-      "source": "calc/src/model/helios.ts#L176",
+      "source": "model/helios.ts#L176",
       "formula": "deadline − full-power date",
       "inputs": [
         "deadline",
@@ -5162,7 +5162,7 @@
       "shown": "2.2 × 10²⁸ J",
       "label": "Light the Lattice beams from full power to the deadline",
       "basis": "invented",
-      "source": "calc/src/model/helios.ts#L196",
+      "source": "model/helios.ts#L196",
       "formula": "P × (deadline − full-power date)",
       "inputs": [
         "helios-power",
@@ -5175,7 +5175,7 @@
       "shown": "1.1 × 10²⁹ J",
       "label": "Sunlight the Lattice's film collects from full power to the deadline",
       "basis": "invented",
-      "source": "calc/src/model/helios.ts#L206",
+      "source": "model/helios.ts#L206",
       "formula": "E_Lattice / η",
       "inputs": [
         "helios-supply",
@@ -5188,7 +5188,7 @@
       "shown": "9.0 × 10²⁸ J",
       "label": "Heat the film and lasers shed in that time",
       "basis": "invented",
-      "source": "calc/src/model/helios.ts#L216",
+      "source": "model/helios.ts#L216",
       "formula": "E_sunlight − E_Lattice",
       "inputs": [
         "helios-sunlight-energy",
@@ -5201,7 +5201,7 @@
       "shown": "0.28 m/s²",
       "label": "Ceres surface gravity",
       "basis": "physics",
-      "source": "calc/src/model/ice.ts#L52",
+      "source": "model/ice.ts#L52",
       "formula": "G M_C / R_C²",
       "inputs": [
         "grav-constant",
@@ -5215,7 +5215,7 @@
       "shown": "516 m/s",
       "label": "Ceres escape speed",
       "basis": "physics",
-      "source": "calc/src/model/ice.ts#L63",
+      "source": "model/ice.ts#L63",
       "formula": "√(2 G M_C / R_C)",
       "inputs": [
         "grav-constant",
@@ -5229,7 +5229,7 @@
       "shown": "6.38 km/s",
       "label": "Kick to drop from Ceres's orbit onto a transfer to Venus, in a window",
       "basis": "physics",
-      "source": "calc/src/model/ice.ts#L74",
+      "source": "model/ice.ts#L74",
       "formula": "v_Ceres − v_aphelion (Hohmann)",
       "inputs": [
         "sun-mu",
@@ -5243,7 +5243,7 @@
       "shown": "6.4 km/s",
       "label": "Railhead muzzle speed in a window (the kick plus climbing out of Ceres)",
       "basis": "physics",
-      "source": "calc/src/model/ice.ts#L86",
+      "source": "model/ice.ts#L86",
       "formula": "√(Δv² + v_esc²)",
       "inputs": [
         "ice-departure-dv",
@@ -5256,7 +5256,7 @@
       "shown": "9.08 km/s",
       "label": "Ice arrival speed relative to Venus, far out, on the Hohmann transfer",
       "basis": "physics",
-      "source": "calc/src/model/ice.ts#L98",
+      "source": "model/ice.ts#L98",
       "formula": "v_perihelion − v_V (Hohmann)",
       "inputs": [
         "sun-mu",
@@ -5270,7 +5270,7 @@
       "shown": "1.15 yr",
       "label": "Transfer time from Ceres to Venus on the Hohmann transfer",
       "basis": "physics",
-      "source": "calc/src/model/ice.ts#L110",
+      "source": "model/ice.ts#L110",
       "formula": "π √(a_t³ / μ_☉)",
       "inputs": [
         "sun-mu",
@@ -5284,7 +5284,7 @@
       "shown": "7.2°",
       "label": "Tilt of Ceres's orbit to Venus's",
       "basis": "physics",
-      "source": "calc/src/model/ice.ts#L122",
+      "source": "model/ice.ts#L122",
       "formula": "acos(cos i_V cos i_C + sin i_V sin i_C cos(Ω_C − Ω_V))",
       "inputs": [
         "venus-inclination",
@@ -5299,7 +5299,7 @@
       "shown": "9 October 2033",
       "label": "First Ice Bricks leave Ceres",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L139",
+      "source": "model/ice.ts#L139",
       "formula": "the later of the Lattice's full power and the Railheads' finish",
       "inputs": [
         "helios-full-power"
@@ -5311,7 +5311,7 @@
       "shown": "7 January 2034",
       "label": "Last Ice Bricks leave Ceres",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L151",
+      "source": "model/ice.ts#L151",
       "formula": "first launch + campaign",
       "inputs": [
         "ice-launch-start",
@@ -5324,7 +5324,7 @@
       "shown": "0.25 yr",
       "label": "Length of the launch campaign",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L161",
+      "source": "model/ice.ts#L161",
       "formula": "last launch − first launch",
       "inputs": [
         "ice-launch-end",
@@ -5337,7 +5337,7 @@
       "shown": "6.65 km/s",
       "label": "Average launch kick against Ceres's motion",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L179",
+      "source": "model/ice.ts#L179",
       "formula": "mean over the campaign of −Δv · v̂_Ceres, from Ceres's starting orbit",
       "inputs": [
         "ceres-orbit",
@@ -5369,7 +5369,7 @@
       "shown": "0.0071 km/s",
       "label": "Speed Ceres gains from throwing the ice",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L192",
+      "source": "model/ice.ts#L192",
       "formula": "v̄ ln(M_C / (M_C − M_ice))",
       "inputs": [
         "ice-throw-back",
@@ -5383,7 +5383,7 @@
       "shown": "2.77 AU",
       "label": "Ceres's orbit at the last launch, pushed outward by the recoil",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L205",
+      "source": "model/ice.ts#L205",
       "formula": "μ_☉ / (√(μ_☉ / a_C) − Δv_recoil)²",
       "inputs": [
         "sun-mu",
@@ -5397,7 +5397,7 @@
       "shown": "19%",
       "label": "Average extra launch energy over the campaign, over a launch in a window",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L221",
+      "source": "model/ice.ts#L221",
       "formula": "mean over the campaign's launches of (Δv² + v_esc²) / (Δv_H² + v_esc²) − 1",
       "inputs": [
         "ceres-drift-orbit",
@@ -5430,7 +5430,7 @@
       "shown": "50%",
       "label": "Extra launch energy for the costliest shot in the campaign",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L234",
+      "source": "model/ice.ts#L234",
       "formula": "max over the campaign of (Δv² + v_esc²) / (Δv_H² + v_esc²) − 1",
       "inputs": [
         "ceres-drift-orbit",
@@ -5463,7 +5463,7 @@
       "shown": "8.9%",
       "label": "Average extra launch energy if Ceres's orbit lay in Venus's plane",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L246",
+      "source": "model/ice.ts#L246",
       "formula": "the same campaign with no tilt between the orbits",
       "inputs": [
         "ceres-drift-orbit",
@@ -5495,7 +5495,7 @@
       "shown": "41 MJ/kg",
       "label": "Energy drawn per kilogram launched in a window",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L262",
+      "source": "model/ice.ts#L262",
       "formula": "½ v² / η",
       "inputs": [
         "ice-launch-speed",
@@ -5508,7 +5508,7 @@
       "shown": "48.9 MJ/kg",
       "label": "Energy drawn per kilogram launched, averaged over the campaign",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L274",
+      "source": "model/ice.ts#L274",
       "formula": "mean over the campaign of ½ (Δv² + v_esc²) / η",
       "inputs": [
         "ceres-drift-orbit",
@@ -5542,7 +5542,7 @@
       "shown": "7.8 km/s",
       "label": "Fastest muzzle speed the schedule asks of a Railhead",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L287",
+      "source": "model/ice.ts#L287",
       "formula": "√(max (Δv² + v_esc²)) over the campaign",
       "inputs": [
         "ceres-drift-orbit",
@@ -5575,7 +5575,7 @@
       "shown": "13.7 km/s",
       "label": "Ice arrival speed relative to Venus, far out, averaged over the campaign (rms)",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L299",
+      "source": "model/ice.ts#L299",
       "formula": "rms over the campaign's launches of v∞",
       "inputs": [
         "ceres-drift-orbit",
@@ -5608,7 +5608,7 @@
       "shown": "0.95 km/s",
       "label": "Part of the launch kick out of Ceres's orbital plane, averaged over the campaign (rms)",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L312",
+      "source": "model/ice.ts#L312",
       "formula": "rms over the campaign of Δv · n̂_Ceres",
       "inputs": [
         "ceres-drift-orbit",
@@ -5641,7 +5641,7 @@
       "shown": "7.4 km/s",
       "label": "Part of the arrival speed out of Venus's orbital plane, averaged over the campaign (rms)",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L326",
+      "source": "model/ice.ts#L326",
       "formula": "rms over the campaign of v∞ · n̂_Venus",
       "inputs": [
         "ceres-drift-orbit",
@@ -5674,7 +5674,7 @@
       "shown": "341 d",
       "label": "Fastest transfer the campaign uses",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L339",
+      "source": "model/ice.ts#L339",
       "formula": "least flight time in the campaign",
       "inputs": [
         "ceres-drift-orbit",
@@ -5707,7 +5707,7 @@
       "shown": "1.02 yr",
       "label": "Average transfer time over the campaign",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L350",
+      "source": "model/ice.ts#L350",
       "formula": "mean flight time over the campaign's launches",
       "inputs": [
         "ceres-drift-orbit",
@@ -5740,7 +5740,7 @@
       "shown": "410 d",
       "label": "Slowest transfer the campaign uses",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L362",
+      "source": "model/ice.ts#L362",
       "formula": "greatest flight time in the campaign",
       "inputs": [
         "ceres-drift-orbit",
@@ -5773,7 +5773,7 @@
       "shown": "1.29 × 10¹¹ kg/s",
       "label": "Ice thrown per second",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L373",
+      "source": "model/ice.ts#L373",
       "formula": "M_ice / campaign",
       "inputs": [
         "ice-mass",
@@ -5786,7 +5786,7 @@
       "shown": "3.86 × 10¹¹ kg/s",
       "label": "Ice reaching Venus per second at the peak of the arrivals",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L384",
+      "source": "model/ice.ts#L384",
       "formula": "ṁ × most launch slots booked into one arrival slot",
       "inputs": [
         "ice-throughput",
@@ -5820,7 +5820,7 @@
       "shown": "1 d",
       "label": "Span the peak arrival rate is averaged over (one arrival slot)",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L396",
+      "source": "model/ice.ts#L396",
       "formula": "campaign / launch slots (one a day, at most 120)",
       "inputs": [
         "ceres-drift-orbit",
@@ -5853,7 +5853,7 @@
       "shown": "129",
       "label": "Ice Bricks per second",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L407",
+      "source": "model/ice.ts#L407",
       "formula": "ṁ / M_brick",
       "inputs": [
         "ice-throughput",
@@ -5866,7 +5866,7 @@
       "shown": "78 s",
       "label": "Seconds between shots at each Railhead",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L418",
+      "source": "model/ice.ts#L418",
       "formula": "N / (Bricks per second)",
       "inputs": [
         "railhead-count",
@@ -5879,7 +5879,7 @@
       "shown": "15.6 km",
       "label": "Railhead length",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L429",
+      "source": "model/ice.ts#L429",
       "formula": "v_max² / (2a)",
       "inputs": [
         "ice-launch-speed-max",
@@ -5893,7 +5893,7 @@
       "shown": "4 s",
       "label": "Time the fastest Brick spends in the barrel",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L442",
+      "source": "model/ice.ts#L442",
       "formula": "v_max / a",
       "inputs": [
         "ice-launch-speed-max",
@@ -5907,7 +5907,7 @@
       "shown": "103 m",
       "label": "Ice Brick edge",
       "basis": "design",
-      "source": "calc/src/model/ice.ts#L454",
+      "source": "model/ice.ts#L454",
       "formula": "∛(M_brick / ρ_ice)",
       "inputs": [
         "brick-mass",
@@ -5920,7 +5920,7 @@
       "shown": "2.05 × 10¹⁶ J",
       "label": "Kinetic energy of one Brick launched in a window",
       "basis": "design",
-      "source": "calc/src/model/ice.ts#L459",
+      "source": "model/ice.ts#L459",
       "formula": "½ M v²",
       "inputs": [
         "brick-mass",
@@ -5933,7 +5933,7 @@
       "shown": "4.1 × 10¹⁶ J",
       "label": "Energy drawn per shot in a window at 50% efficiency",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L470",
+      "source": "model/ice.ts#L470",
       "formula": "½ M v² / η",
       "inputs": [
         "shot-energy",
@@ -5946,7 +5946,7 @@
       "shown": "4.9 × 10²⁵ J",
       "label": "Energy to launch all the ice",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L480",
+      "source": "model/ice.ts#L480",
       "formula": "M_ice × e_avg",
       "inputs": [
         "ice-mass",
@@ -5959,7 +5959,7 @@
       "shown": "4.1 × 10²⁵ J",
       "label": "Energy to launch all the ice if every shot left in a window",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L490",
+      "source": "model/ice.ts#L490",
       "formula": "M_ice ½ v² / η",
       "inputs": [
         "ice-mass",
@@ -5972,7 +5972,7 @@
       "shown": "7.9 × 10²⁴ J",
       "label": "Extra energy for shots fired between windows, out of Venus's plane and from Ceres's drifting orbit",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L500",
+      "source": "model/ice.ts#L500",
       "formula": "E_launch − E_window",
       "inputs": [
         "ice-launch-energy",
@@ -5985,7 +5985,7 @@
       "shown": "2.4 × 10²⁵ J",
       "label": "Motion energy the Railheads give all the ice",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L511",
+      "source": "model/ice.ts#L511",
       "formula": "E_launch × η",
       "inputs": [
         "ice-launch-energy",
@@ -5998,7 +5998,7 @@
       "shown": "2.4 × 10²⁵ J",
       "label": "Heat the Railheads shed at Ceres launching all the ice",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L521",
+      "source": "model/ice.ts#L521",
       "formula": "E_launch − E_motion",
       "inputs": [
         "ice-launch-energy",
@@ -6011,7 +6011,7 @@
       "shown": "6.3 × 10¹⁸ W",
       "label": "Power all Railheads draw",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L531",
+      "source": "model/ice.ts#L531",
       "formula": "ṁ × e_avg",
       "inputs": [
         "ice-throughput",
@@ -6024,7 +6024,7 @@
       "shown": "6.3 × 10¹⁴ W",
       "label": "Power one Railhead draws",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L536",
+      "source": "model/ice.ts#L536",
       "formula": "P / N",
       "inputs": [
         "railhead-power",
@@ -6037,7 +6037,7 @@
       "shown": "190 MPa",
       "label": "Stress at the back of a Brick under launch acceleration",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L541",
+      "source": "model/ice.ts#L541",
       "formula": "ρ_ice a L",
       "inputs": [
         "ice-density",
@@ -6052,7 +6052,7 @@
       "shown": "2.5 × 10²⁰ kg",
       "label": "Water in Ceres",
       "basis": "physics",
-      "source": "calc/src/model/ice.ts#L554",
+      "source": "model/ice.ts#L554",
       "formula": "f_water M_C",
       "inputs": [
         "ceres-water-fraction",
@@ -6065,7 +6065,7 @@
       "shown": "0.39%",
       "label": "Share of Ceres's water shipped",
       "basis": "design",
-      "source": "calc/src/model/ice.ts#L559",
+      "source": "model/ice.ts#L559",
       "formula": "M_ice / M_water",
       "inputs": [
         "ice-mass",
@@ -6078,7 +6078,7 @@
       "shown": "0.11%",
       "label": "Share of Ceres's mass shipped",
       "basis": "design",
-      "source": "calc/src/model/ice.ts#L571",
+      "source": "model/ice.ts#L571",
       "formula": "M_ice / M_C",
       "inputs": [
         "ice-mass",
@@ -6091,7 +6091,7 @@
       "shown": "2.77 AU",
       "label": "Ceres's new aphelion",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L583",
+      "source": "model/ice.ts#L583",
       "formula": "2a − r, a from vis-viva with v_C + Δv",
       "inputs": [
         "ceres-orbit",
@@ -6105,7 +6105,7 @@
       "shown": "8.5 months",
       "label": "Time between the cheapest launch windows (Venus-Ceres synodic period)",
       "basis": "physics",
-      "source": "calc/src/model/ice.ts#L601",
+      "source": "model/ice.ts#L601",
       "formula": "1 / (1/P_V − 1/P_C)",
       "inputs": [
         "sun-mu",
@@ -6119,7 +6119,7 @@
       "shown": "0.35",
       "label": "Cheap launch windows in the campaign",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L617",
+      "source": "model/ice.ts#L617",
       "formula": "campaign / synodic period",
       "inputs": [
         "ice-campaign",
@@ -6132,7 +6132,7 @@
       "shown": "214°",
       "label": "How far Venus leads Ceres along their orbits on the first launch day",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L628",
+      "source": "model/ice.ts#L628",
       "formula": "w₀ − u₀, from their measured orbits",
       "inputs": [
         "ice-launch-start",
@@ -6156,7 +6156,7 @@
       "shown": "225°",
       "label": "How far Venus must lead Ceres for a Hohmann transfer",
       "basis": "physics",
-      "source": "calc/src/model/ice.ts#L643",
+      "source": "model/ice.ts#L643",
       "formula": "180° − n_V t_H",
       "inputs": [
         "sun-mu",
@@ -6170,7 +6170,7 @@
       "shown": "7.9 d",
       "label": "Days from the first launch to the next Hohmann window",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L658",
+      "source": "model/ice.ts#L658",
       "formula": "(lead needed − lead on the day) / (n_V − n_C)",
       "inputs": [
         "ice-window-lead",
@@ -6184,7 +6184,7 @@
       "shown": "2.17 m",
       "label": "Depth of the water spread evenly over Venus",
       "basis": "design",
-      "source": "calc/src/model/ice.ts#L672",
+      "source": "model/ice.ts#L672",
       "formula": "M_ice / (ρ_water A)",
       "inputs": [
         "ice-mass",
@@ -6198,7 +6198,7 @@
       "shown": "0.72%",
       "label": "Share of Venus the new seas cover",
       "basis": "design",
-      "source": "calc/src/model/ice.ts#L683",
+      "source": "model/ice.ts#L683",
       "formula": "d_even / d_seas",
       "inputs": [
         "ocean-depth",
@@ -6211,7 +6211,7 @@
       "shown": "0.071%",
       "label": "Water delivered compared with Earth's",
       "basis": "design",
-      "source": "calc/src/model/ice.ts#L695",
+      "source": "model/ice.ts#L695",
       "formula": "M_ice / M_water,⊕",
       "inputs": [
         "ice-mass",
@@ -6224,7 +6224,7 @@
       "shown": "13 November 2034",
       "label": "First Bricks reach Venus",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L707",
+      "source": "model/ice.ts#L707",
       "formula": "first launch + the earliest arrival slot",
       "inputs": [
         "ice-launch-start",
@@ -6257,7 +6257,7 @@
       "shown": "23 January 2035",
       "label": "Last Bricks reach Venus",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L717",
+      "source": "model/ice.ts#L717",
       "formula": "first launch + the end of the latest arrival slot",
       "inputs": [
         "ice-launch-start",
@@ -6290,7 +6290,7 @@
       "shown": "1.15 yr",
       "label": "Transfer time in years on the Hohmann transfer",
       "basis": "physics",
-      "source": "calc/src/model/ice.ts#L727",
+      "source": "model/ice.ts#L727",
       "formula": "days × 86,400 s",
       "inputs": [
         "ice-transfer-days"
@@ -6302,7 +6302,7 @@
       "shown": "17.1 km/s",
       "label": "Speed of a Brick reaching Venus's air, averaged over the campaign (rms)",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L744",
+      "source": "model/ice.ts#L744",
       "formula": "√(v∞,rms² + v_esc²)",
       "inputs": [
         "ice-vinf-rms",
@@ -6315,7 +6315,7 @@
       "shown": "147 MJ/kg",
       "label": "Heat each kilogram of ice brings into Venus, from far out to the ground",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L756",
+      "source": "model/ice.ts#L756",
       "formula": "½ (v∞,rms² + v_esc²)",
       "inputs": [
         "ice-entry-speed"
@@ -6327,7 +6327,7 @@
       "shown": "1.5 × 10¹⁷ J",
       "label": "Heat one Brick releases as it bursts in the air and its water falls",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L769",
+      "source": "model/ice.ts#L769",
       "formula": "m_brick × ½ (v∞,rms² + v_esc²)",
       "inputs": [
         "brick-mass",
@@ -6340,7 +6340,7 @@
       "shown": "1.5 × 10²⁶ J",
       "label": "Heat all the ice brings into Venus",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L781",
+      "source": "model/ice.ts#L781",
       "formula": "M_ice × e_entry",
       "inputs": [
         "ice-mass",
@@ -6353,7 +6353,7 @@
       "shown": "28%",
       "label": "That heat as a share of the heat the pumps must take out of the air",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L791",
+      "source": "model/ice.ts#L791",
       "formula": "E_entry / E_atm",
       "inputs": [
         "ice-entry-heat",
@@ -6366,7 +6366,7 @@
       "shown": "1.9 × 10²⁹ J",
       "label": "Heat a global ocean as deep as Earth's average share would bring, the same way",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L803",
+      "source": "model/ice.ts#L803",
       "formula": "M_water,⊕ × (A_V / A_⊕) × e_entry",
       "inputs": [
         "earth-water-mass",
@@ -6381,7 +6381,7 @@
       "shown": "350",
       "label": "That heat as a multiple of the heat the pumps must take out of the air",
       "basis": "invented",
-      "source": "calc/src/model/ice.ts#L817",
+      "source": "model/ice.ts#L817",
       "formula": "E_ocean / E_atm",
       "inputs": [
         "ocean-entry-heat",
@@ -6394,7 +6394,7 @@
       "shown": "0.61 MJ/kg",
       "label": "Energy to melt a kilogram of Brick ice and warm it to 288 K",
       "basis": "design",
-      "source": "calc/src/model/ice.ts#L828",
+      "source": "model/ice.ts#L828",
       "formula": "c_ice (273 − T_brick) + L_melt + c_water (288 − 273)",
       "inputs": [
         "ice-cp",
@@ -6410,7 +6410,7 @@
       "shown": "2.0 × 10¹² N",
       "label": "Force a Railhead's coils push a Brick with",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L22",
+      "source": "model/ceres.ts#L22",
       "formula": "M_brick a",
       "inputs": [
         "brick-mass",
@@ -6424,7 +6424,7 @@
       "shown": "46 MPa",
       "label": "Magnetic pressure on the sabot's four sides, over a Brick's length",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L33",
+      "source": "model/ceres.ts#L33",
       "formula": "F / (4 s²)",
       "inputs": [
         "railhead-force",
@@ -6437,7 +6437,7 @@
       "shown": "11 T",
       "label": "Field the coils must reach to press that hard",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L46",
+      "source": "model/ceres.ts#L46",
       "formula": "√(2 μ₀ p)",
       "inputs": [
         "vacuum-permeability",
@@ -6450,7 +6450,7 @@
       "shown": "390,000 kg/m",
       "label": "Carbon fibre per metre of barrel that holds the coils together, at full strength",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L57",
+      "source": "model/ceres.ts#L57",
       "formula": "2πR × (p R / σ) × ρ, R = s / √2",
       "inputs": [
         "brick-side",
@@ -6465,7 +6465,7 @@
       "shown": "6.1 × 10⁹ kg",
       "label": "Mass of one Railhead's barrel, at least",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L73",
+      "source": "model/ceres.ts#L73",
       "formula": "m′ L",
       "inputs": [
         "railhead-wrap-per-metre",
@@ -6478,7 +6478,7 @@
       "shown": "6.1 × 10¹³ kg",
       "label": "Mass of all the Railheads' barrels, at least",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L84",
+      "source": "model/ceres.ts#L84",
       "formula": "N m_Railhead",
       "inputs": [
         "railhead-count",
@@ -6491,7 +6491,7 @@
       "shown": "510",
       "label": "Railheads firing at any moment",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L95",
+      "source": "model/ceres.ts#L95",
       "formula": "N × shot time / interval",
       "inputs": [
         "railhead-count",
@@ -6505,7 +6505,7 @@
       "shown": "2.77 × 10¹² m²",
       "label": "Ceres's surface area",
       "basis": "physics",
-      "source": "calc/src/model/ceres.ts#L109",
+      "source": "model/ceres.ts#L109",
       "formula": "4π R_C²",
       "inputs": [
         "ceres-radius"
@@ -6517,7 +6517,7 @@
       "shown": "8.0 × 10¹⁷ W",
       "label": "Most heat Ceres's whole surface could radiate at the fin temperature",
       "basis": "design",
-      "source": "calc/src/model/ceres.ts#L120",
+      "source": "model/ceres.ts#L120",
       "formula": "σ T_fin⁴ × 4π R_C²",
       "inputs": [
         "stefan-boltzmann",
@@ -6531,7 +6531,7 @@
       "shown": "6.3 × 10¹⁵ W",
       "label": "Heat the Railheads' barrels leave on Ceres",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L131",
+      "source": "model/ceres.ts#L131",
       "formula": "P_Railheads × barrel loss",
       "inputs": [
         "railhead-power",
@@ -6544,7 +6544,7 @@
       "shown": "0.79%",
       "label": "Share of Ceres's surface the barrels' radiators cover",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L142",
+      "source": "model/ceres.ts#L142",
       "formula": "Q_barrels / (σ T_fin⁴) / 4π R_C²",
       "inputs": [
         "railhead-barrel-heat",
@@ -6557,7 +6557,7 @@
       "shown": "8.4 × 10¹⁸ W",
       "label": "Beam power arriving at Ceres's receivers",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L156",
+      "source": "model/ceres.ts#L156",
       "formula": "P_Railheads / η_receiver",
       "inputs": [
         "railhead-power",
@@ -6570,7 +6570,7 @@
       "shown": "0.3",
       "label": "Receiver area at the Lattice's Venus intensity, against Ceres's surface",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L167",
+      "source": "model/ceres.ts#L167",
       "formula": "(P_in / I_Venus) / 4π R_C²",
       "inputs": [
         "ceres-receiver-incident",
@@ -6584,7 +6584,7 @@
       "shown": "2.1 × 10¹¹ m²",
       "label": "Receiver area the beams need at Ceres's intensity",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L178",
+      "source": "model/ceres.ts#L178",
       "formula": "P_in / I_Ceres",
       "inputs": [
         "ceres-receiver-incident",
@@ -6597,7 +6597,7 @@
       "shown": "2.1 × 10¹⁸ W",
       "label": "Heat Ceres's receivers shed",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L189",
+      "source": "model/ceres.ts#L189",
       "formula": "P_in − P_Railheads",
       "inputs": [
         "ceres-receiver-incident",
@@ -6610,7 +6610,7 @@
       "shown": "10 MW/m²",
       "label": "Heat each square metre of receiver must hand to its coolant",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L200",
+      "source": "model/ceres.ts#L200",
       "formula": "I_Ceres (1 − η_receiver)",
       "inputs": [
         "ceres-receiver-intensity",
@@ -6623,7 +6623,7 @@
       "shown": "3,100 K",
       "label": "Temperature a receiver would reach shedding its own heat from both faces",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L212",
+      "source": "model/ceres.ts#L212",
       "formula": "(q / 2σ)^¼",
       "inputs": [
         "ceres-receiver-loss-flux",
@@ -6636,7 +6636,7 @@
       "shown": "3.1 × 10¹⁸ W",
       "label": "The rest of the Railheads' loss, shed in the Crown",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L223",
+      "source": "model/ceres.ts#L223",
       "formula": "P_Railheads (1 − η) − Q_barrels",
       "inputs": [
         "railhead-power",
@@ -6650,7 +6650,7 @@
       "shown": "5.2 × 10¹⁸ W",
       "label": "Heat the Crown radiates",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L235",
+      "source": "model/ceres.ts#L235",
       "formula": "receiver loss + the Railheads' loss in the Crown",
       "inputs": [
         "ceres-receiver-loss",
@@ -6663,7 +6663,7 @@
       "shown": "6.6",
       "label": "All the heat made at Ceres, against what its whole surface could radiate",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L246",
+      "source": "model/ceres.ts#L246",
       "formula": "(Q_Crown + Q_barrels) / (σ T_fin⁴ 4π R_C²)",
       "inputs": [
         "crown-heat",
@@ -6677,7 +6677,7 @@
       "shown": "9.1 × 10¹² m²",
       "label": "Crown radiator fin area at the fin temperature (both faces)",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L257",
+      "source": "model/ceres.ts#L257",
       "formula": "Q_Crown / (2 σ T_fin⁴)",
       "inputs": [
         "crown-heat",
@@ -6691,7 +6691,7 @@
       "shown": "1,190 km",
       "label": "Crown radius: Ceres's synchronous orbit, from its centre",
       "basis": "physics",
-      "source": "calc/src/model/ceres.ts#L268",
+      "source": "model/ceres.ts#L268",
       "formula": "(G M_C P² / 4π²)^⅓",
       "inputs": [
         "grav-constant",
@@ -6705,7 +6705,7 @@
       "shown": "720 km",
       "label": "Crown height above Ceres's surface",
       "basis": "physics",
-      "source": "calc/src/model/ceres.ts#L280",
+      "source": "model/ceres.ts#L280",
       "formula": "R_Crown − R_C",
       "inputs": [
         "crown-radius",
@@ -6718,7 +6718,7 @@
       "shown": "2,100 km",
       "label": "How far the Crown's fins reach from Ceres's centre, spread flat around it",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L292",
+      "source": "model/ceres.ts#L292",
       "formula": "√(A_fins / π + R_Crown²)",
       "inputs": [
         "crown-fin-area",
@@ -6731,7 +6731,7 @@
       "shown": "88 km",
       "label": "Height of the Crown's receiver band, north to south",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L305",
+      "source": "model/ceres.ts#L305",
       "formula": "A_receiver / 2R_Crown",
       "inputs": [
         "ceres-receiver-area",
@@ -6744,7 +6744,7 @@
       "shown": "6.6 × 10¹¹ m²",
       "label": "Receivers on the Crown, counting those turned away from the beams",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L318",
+      "source": "model/ceres.ts#L318",
       "formula": "π A_receiver",
       "inputs": [
         "ceres-receiver-area"
@@ -6756,7 +6756,7 @@
       "shown": "1.3 × 10¹² kg",
       "label": "Mass of the Crown's receivers",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L330",
+      "source": "model/ceres.ts#L330",
       "formula": "A_installed σ_receiver",
       "inputs": [
         "crown-receiver-installed",
@@ -6769,7 +6769,7 @@
       "shown": "9.1 × 10¹¹ kg",
       "label": "Mass of the Crown's radiator fins",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L341",
+      "source": "model/ceres.ts#L341",
       "formula": "A_fins σ_fin",
       "inputs": [
         "crown-fin-area",
@@ -6782,7 +6782,7 @@
       "shown": "8.1 × 10¹¹ kg",
       "label": "Mass of the superconducting cables down the Crown's tethers",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L352",
+      "source": "model/ceres.ts#L352",
       "formula": "2 ρ h P / (J V)",
       "inputs": [
         "cable-density",
@@ -6798,7 +6798,7 @@
       "shown": "2.8 × 10¹⁰ N",
       "label": "Push of the beams on the Crown",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L366",
+      "source": "model/ceres.ts#L366",
       "formula": "P_in / c",
       "inputs": [
         "ceres-receiver-incident",
@@ -6811,7 +6811,7 @@
       "shown": "59 kJ/kg",
       "label": "Ceres's net pull on a kilogram of tether, summed from the surface to the Crown",
       "basis": "physics",
-      "source": "calc/src/model/ceres.ts#L377",
+      "source": "model/ceres.ts#L377",
       "formula": "G M_C (1/R_C − 1/R_Crown) − ω² (R_Crown² − R_C²) / 2",
       "inputs": [
         "ceres-radius",
@@ -6827,7 +6827,7 @@
       "shown": "3.9 MJ/kg",
       "label": "What carbon fibre at full strength can hold, per kilogram",
       "basis": "precedent",
-      "source": "calc/src/model/ceres.ts#L395",
+      "source": "model/ceres.ts#L395",
       "formula": "σ / ρ",
       "inputs": [
         "carbon-fibre-strength",
@@ -6840,7 +6840,7 @@
       "shown": "1.8 × 10¹⁰ kg",
       "label": "Mass of the carbon-fibre tethers that hang the cables and hold the Crown against the beams",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L407",
+      "source": "model/ceres.ts#L407",
       "formula": "(M_cable Φ + F_push h) / (σ/ρ − Φ)",
       "inputs": [
         "crown-cable-mass",
@@ -6856,7 +6856,7 @@
       "shown": "3.1 × 10¹² kg",
       "label": "Mass of the Crown: receivers, fins, cables and tethers",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L421",
+      "source": "model/ceres.ts#L421",
       "formula": "receivers + fins + cables + tethers",
       "inputs": [
         "crown-receiver-mass",
@@ -6871,7 +6871,7 @@
       "shown": "220,000 km",
       "label": "Ceres's Hill radius, where the Sun's pull starts to win",
       "basis": "physics",
-      "source": "calc/src/model/ceres.ts#L436",
+      "source": "model/ceres.ts#L436",
       "formula": "a_C (G M_C / 3 μ_☉)^⅓",
       "inputs": [
         "ceres-orbit",
@@ -6886,7 +6886,7 @@
       "shown": "9.1 × 10⁻⁷ m/s²",
       "label": "Ceres's acceleration from the Railheads' recoil",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L448",
+      "source": "model/ceres.ts#L448",
       "formula": "Δv / campaign",
       "inputs": [
         "ceres-recoil",
@@ -6899,7 +6899,7 @@
       "shown": "0.014 m/s²",
       "label": "Ceres's pull at the outer edge of the Crown's fins",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L459",
+      "source": "model/ceres.ts#L459",
       "formula": "G M_C / R_fins²",
       "inputs": [
         "grav-constant",
@@ -6913,7 +6913,7 @@
       "shown": "472 d",
       "label": "Coasting from Earth's orbit to Ceres's on the cheapest path",
       "basis": "physics",
-      "source": "calc/src/model/ceres.ts#L472",
+      "source": "model/ceres.ts#L472",
       "formula": "π √(a³ / μ☉), a = (1 AU + a_C) / 2",
       "inputs": [
         "sun-mu",
@@ -6927,7 +6927,7 @@
       "shown": "16 January 2030",
       "label": "Ceres seed factory lands",
       "basis": "design",
-      "source": "calc/src/model/ceres.ts#L483",
+      "source": "model/ceres.ts#L483",
       "formula": "launch date + transfer time",
       "inputs": [
         "ceres-seed-launch",
@@ -6940,7 +6940,7 @@
       "shown": "6.5 × 10¹³ kg",
       "label": "What the Ceres factories build: the Railheads and the Crown",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L493",
+      "source": "model/ceres.ts#L493",
       "formula": "M_Railheads + M_Crown",
       "inputs": [
         "railheads-mass",
@@ -6953,7 +6953,7 @@
       "shown": "26",
       "label": "Doublings from the Ceres seed to full scale",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L515",
+      "source": "model/ceres.ts#L515",
       "formula": "the whole number that finishes soonest, near log₂(M_build / seed)",
       "inputs": [
         "ceres-doubling-days",
@@ -6967,7 +6967,7 @@
       "shown": "6.7 × 10¹³ kg",
       "label": "Ceres factory machinery at full scale",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L526",
+      "source": "model/ceres.ts#L526",
       "formula": "seed × 2ⁿ",
       "inputs": [
         "ceres-seed-mass",
@@ -6980,7 +6980,7 @@
       "shown": "31 March 2033",
       "label": "Ceres factories reach full scale",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L537",
+      "source": "model/ceres.ts#L537",
       "formula": "landing + n × doubling time",
       "inputs": [
         "ceres-landing",
@@ -6994,7 +6994,7 @@
       "shown": "62 d",
       "label": "Days the full Ceres factories take to build the Railheads and the Crown",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L547",
+      "source": "model/ceres.ts#L547",
       "formula": "M_build T / (M_final ln 2)",
       "inputs": [
         "ceres-build-mass",
@@ -7008,7 +7008,7 @@
       "shown": "2 June 2033",
       "label": "Railheads and Crown finished",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L558",
+      "source": "model/ceres.ts#L558",
       "formula": "full scale + build time",
       "inputs": [
         "ceres-full-scale",
@@ -7021,7 +7021,7 @@
       "shown": "130 d",
       "label": "Days to spare between the Railheads' finish and the first launch",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L568",
+      "source": "model/ceres.ts#L568",
       "formula": "first launch − finished",
       "inputs": [
         "ice-launch-start",
@@ -7034,7 +7034,7 @@
       "shown": "7 February 2029",
       "label": "Latest the Ceres seed can leave Earth and finish in time",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L579",
+      "source": "model/ceres.ts#L579",
       "formula": "first launch − (finished − seed launch)",
       "inputs": [
         "ice-launch-start",
@@ -7048,7 +7048,7 @@
       "shown": "17 July 2034",
       "label": "Railheads and Crown finished if Ceres's factories doubled at the Foundry's pace",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L589",
+      "source": "model/ceres.ts#L589",
       "formula": "landing + the same schedule with the Foundry's doubling time",
       "inputs": [
         "ceres-landing",
@@ -7063,7 +7063,7 @@
       "shown": "1.2 × 10¹⁵ W",
       "label": "Power the Ceres factories draw at full scale while they build",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L599",
+      "source": "model/ceres.ts#L599",
       "formula": "M_final × e ln 2 / T",
       "inputs": [
         "ceres-final-mass",
@@ -7077,7 +7077,7 @@
       "shown": "1.2 × 10¹⁴ W",
       "label": "Sunlight Ceres intercepts",
       "basis": "physics",
-      "source": "calc/src/model/ceres.ts#L612",
+      "source": "model/ceres.ts#L612",
       "formula": "π R_C² S_⊕ (AU / a_C)²",
       "inputs": [
         "ceres-radius",
@@ -7092,7 +7092,7 @@
       "shown": "1.7 × 10¹³ m²",
       "label": "Mirrors that gather the sunlight the Ceres factories need at full scale",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L627",
+      "source": "model/ceres.ts#L627",
       "formula": "P / (S_Ceres η_film)",
       "inputs": [
         "ceres-factory-power",
@@ -7108,7 +7108,7 @@
       "shown": "1.7 × 10¹⁰ kg",
       "label": "Mass of those mirrors, as light as the Lattice's film",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L641",
+      "source": "model/ceres.ts#L641",
       "formula": "A σ_film",
       "inputs": [
         "ceres-mirror-area",
@@ -7121,7 +7121,7 @@
       "shown": "10²² J",
       "label": "Energy to build the Ceres factories, the Railheads and the Crown",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L652",
+      "source": "model/ceres.ts#L652",
       "formula": "(M_final + M_build) × e",
       "inputs": [
         "ceres-final-mass",
@@ -7135,7 +7135,7 @@
       "shown": "2.77 AU",
       "label": "Ceres's new semi-major axis",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L666",
+      "source": "model/ceres.ts#L666",
       "formula": "(perihelion + aphelion) / 2",
       "inputs": [
         "ceres-orbit",
@@ -7148,7 +7148,7 @@
       "shown": "7.9 × 10⁻⁴",
       "label": "Ceres's new eccentricity",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L678",
+      "source": "model/ceres.ts#L678",
       "formula": "(Q − q) / (Q + q)",
       "inputs": [
         "ceres-new-aphelion",
@@ -7161,7 +7161,7 @@
       "shown": "0.36 AU",
       "label": "Jupiter's Hill radius",
       "basis": "physics",
-      "source": "calc/src/model/ceres.ts#L690",
+      "source": "model/ceres.ts#L690",
       "formula": "a_J (G M_J / 3 μ_☉)^⅓",
       "inputs": [
         "jupiter-orbit",
@@ -7176,7 +7176,7 @@
       "shown": "2.18 AU",
       "label": "Closest Ceres's new orbit comes to Jupiter's",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L704",
+      "source": "model/ceres.ts#L704",
       "formula": "Jupiter's perihelion − Ceres's new aphelion",
       "inputs": [
         "jupiter-perihelion",
@@ -7189,7 +7189,7 @@
       "shown": "6.1",
       "label": "That gap in Jupiter's Hill radii",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L716",
+      "source": "model/ceres.ts#L716",
       "formula": "gap / R_Hill,J",
       "inputs": [
         "ceres-jupiter-gap",
@@ -7202,7 +7202,7 @@
       "shown": "3.31",
       "label": "Ceres's Tisserand parameter with respect to Jupiter, today",
       "basis": "physics",
-      "source": "calc/src/model/ceres.ts#L733",
+      "source": "model/ceres.ts#L733",
       "formula": "a_J/a + 2 cos i √((a/a_J)(1 − e²)), e = Q/a − 1",
       "inputs": [
         "ceres-orbit",
@@ -7217,7 +7217,7 @@
       "shown": "3.31",
       "label": "Ceres's Tisserand parameter with respect to Jupiter, on its new orbit",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L744",
+      "source": "model/ceres.ts#L744",
       "formula": "a_J/a + 2 cos i √((a/a_J)(1 − e²))",
       "inputs": [
         "ceres-new-semi-major-axis",
@@ -7232,7 +7232,7 @@
       "shown": "2.58",
       "label": "Ceres's new years in one of Jupiter's",
       "basis": "invented",
-      "source": "calc/src/model/ceres.ts#L756",
+      "source": "model/ceres.ts#L756",
       "formula": "(a_J / a)^1.5",
       "inputs": [
         "jupiter-orbit",
@@ -7245,7 +7245,7 @@
       "shown": "5.8 × 10⁷ kg",
       "label": "Foundry machinery in January 2030",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L307",
+      "source": "model/foundry.ts#L307",
       "formula": "seed × 2^((t − landing) / T)",
       "inputs": [
         "date-2030",
@@ -7263,7 +7263,7 @@
       "shown": "2.7 × 10¹¹ kg",
       "label": "Foundry machinery in January 2032",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L308",
+      "source": "model/foundry.ts#L308",
       "formula": "seed × 2^((t − landing) / T)",
       "inputs": [
         "date-2032",
@@ -7281,7 +7281,7 @@
       "shown": "2 March 2032",
       "label": "Foundry can build the Hesperus Veil in one doubling period",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L327",
+      "source": "model/foundry.ts#L327",
       "formula": "landing + T log₂(M_product / seed)",
       "inputs": [
         "veil-mass",
@@ -7296,7 +7296,7 @@
       "shown": "13 June 2033",
       "label": "Foundry can build the Helios Lattice in one doubling period",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L328",
+      "source": "model/foundry.ts#L328",
       "formula": "landing + T log₂(M_product / seed)",
       "inputs": [
         "helios-mass",
@@ -7311,7 +7311,7 @@
       "shown": "61 d",
       "label": "Days the full Foundry takes to build it",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L343",
+      "source": "model/foundry.ts#L343",
       "formula": "M_hardware T / (M_Foundry ln 2)",
       "inputs": [
         "venus-hardware-mass",
@@ -7325,7 +7325,7 @@
       "shown": "5.8 × 10¹⁴ kg",
       "label": "Everything the Foundry builds: itself, the Veil, the Lattice and the hardware at Venus",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L357",
+      "source": "model/foundry.ts#L357",
       "formula": "M_Foundry + M_Veil + M_Lattice + M_hardware",
       "inputs": [
         "foundry-final-mass",
@@ -7340,7 +7340,7 @@
       "shown": "6 × 10²² J",
       "label": "Energy to build the Foundry and everything it makes",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L368",
+      "source": "model/foundry.ts#L368",
       "formula": "M_built × e",
       "inputs": [
         "foundry-built-mass",
@@ -7353,7 +7353,7 @@
       "shown": "23 February 2034",
       "label": "The soonest that hardware can be working at Venus",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L379",
+      "source": "model/foundry.ts#L379",
       "formula": "Lattice at full power + hardware build + Mercury-to-Venus transfer",
       "inputs": [
         "helios-full-power",
@@ -7367,7 +7367,7 @@
       "shown": "23 February 2034",
       "label": "Active cooling begins: the Exhaust's hardware is at Venus",
       "basis": "invented",
-      "source": "calc/src/model/foundry.ts#L391",
+      "source": "model/foundry.ts#L391",
       "formula": "the later of the Foundry's full scale and the hardware's arrival",
       "inputs": [
         "foundry-full-scale",
@@ -7380,7 +7380,7 @@
       "shown": "2.5 yr",
       "label": "Length of the active-cooling campaign",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L643",
+      "source": "model/exhaust.ts#L643",
       "formula": "end − start",
       "inputs": [
         "cooling-end",
@@ -7393,7 +7393,7 @@
       "shown": "6.6 × 10¹⁸ W",
       "label": "Average heat removed from Venus",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L655",
+      "source": "model/exhaust.ts#L655",
       "formula": "E / campaign",
       "inputs": [
         "atmosphere-heat",
@@ -7406,7 +7406,7 @@
       "shown": "1.4 × 10²⁰ W",
       "label": "Average electrical input",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L656",
+      "source": "model/exhaust.ts#L656",
       "formula": "E / campaign",
       "inputs": [
         "exhaust-work",
@@ -7419,7 +7419,7 @@
       "shown": "1.4 × 10²⁰ W",
       "label": "Average power thrown into space",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L657",
+      "source": "model/exhaust.ts#L657",
       "formula": "E / campaign",
       "inputs": [
         "exhaust-rejected",
@@ -7432,7 +7432,7 @@
       "shown": "1.1 × 10¹⁴ m²",
       "label": "Emitter area working on average",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L666",
+      "source": "model/exhaust.ts#L666",
       "formula": "P_avg / (σ T_h⁴)",
       "inputs": [
         "exhaust-rejected-avg",
@@ -7445,7 +7445,7 @@
       "shown": "1.4 × 10¹⁶ W",
       "label": "Electrical power into one canopy",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L676",
+      "source": "model/exhaust.ts#L676",
       "formula": "W_avg / N",
       "inputs": [
         "exhaust-work-avg",
@@ -7458,7 +7458,7 @@
       "shown": "1.4 × 10¹⁶ W",
       "label": "Power one canopy throws into space",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L686",
+      "source": "model/exhaust.ts#L686",
       "formula": "P_avg / N",
       "inputs": [
         "exhaust-rejected-avg",
@@ -7471,7 +7471,7 @@
       "shown": "91",
       "label": "Exhaust heat removal compared with a shaded Venus radiating alone",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L696",
+      "source": "model/exhaust.ts#L696",
       "formula": "Q_avg / σ (230 K)⁴ A",
       "inputs": [
         "exhaust-heat-avg",
@@ -7484,7 +7484,7 @@
       "shown": "2,000",
       "label": "Exhaust light output compared with a shaded Venus radiating alone",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L707",
+      "source": "model/exhaust.ts#L707",
       "formula": "P_avg / σ (230 K)⁴ A",
       "inputs": [
         "exhaust-rejected-avg",
@@ -7497,7 +7497,7 @@
       "shown": "390%",
       "label": "Tile area as a share of Venus, for tiles as bright as a 1,000 K black body",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L752",
+      "source": "model/exhaust.ts#L752",
       "formula": "(Q + W(T_light)) / campaign / (σ T_e⁴ × lit share × A_V)",
       "inputs": [
         "stefan-boltzmann",
@@ -7528,7 +7528,7 @@
       "shown": "120%",
       "label": "Tile area as a share of Venus, for tiles as bright as a 1,500 K black body",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L752",
+      "source": "model/exhaust.ts#L752",
       "formula": "(Q + W(T_light)) / campaign / (σ T_e⁴ × lit share × A_V)",
       "inputs": [
         "stefan-boltzmann",
@@ -7559,7 +7559,7 @@
       "shown": "36%",
       "label": "Tile area as a share of Venus, for tiles as bright as a 2,500 K black body",
       "basis": "invented",
-      "source": "calc/src/model/exhaust.ts#L752",
+      "source": "model/exhaust.ts#L752",
       "formula": "(Q + W(T_light)) / campaign / (σ T_e⁴ × lit share × A_V)",
       "inputs": [
         "stefan-boltzmann",
@@ -7590,7 +7590,7 @@
       "shown": "1.7 × 10¹⁸ mol",
       "label": "Moles of SO₂",
       "basis": "physics",
-      "source": "calc/src/model/shield.ts#L10",
+      "source": "model/shield.ts#L10",
       "formula": "M_SO₂ / μ_SO₂",
       "inputs": [
         "venus-so2-mass",
@@ -7603,7 +7603,7 @@
       "shown": "1.45",
       "label": "How much SO₂ and liquid CO₂ dislike mixing: the regular-solution parameter at 263 K",
       "basis": "physics",
-      "source": "calc/src/model/shield.ts#L16",
+      "source": "model/shield.ts#L16",
       "formula": "ln(y P / (x p_SO₂)) / (1 − x)²",
       "inputs": [
         "co2-so2-vle-liquid",
@@ -7618,7 +7618,7 @@
       "shown": "5.8",
       "label": "Activity coefficient of a trace of SO₂ in liquid CO₂ at the triple point",
       "basis": "physics",
-      "source": "calc/src/model/shield.ts#L33",
+      "source": "model/shield.ts#L33",
       "formula": "exp(A T_measured / T_t)",
       "inputs": [
         "so2-margules",
@@ -7632,7 +7632,7 @@
       "shown": "0.072 bar",
       "label": "Pure SO₂'s vapour pressure at CO₂'s triple point",
       "basis": "physics",
-      "source": "calc/src/model/shield.ts#L45",
+      "source": "model/shield.ts#L45",
       "formula": "10^(A − B / (T_t + C)) bar",
       "inputs": [
         "so2-antoine-a",
@@ -7647,7 +7647,7 @@
       "shown": "0.058",
       "label": "SO₂'s share of the air over its share of the CO₂ seas, as they start to freeze",
       "basis": "physics",
-      "source": "calc/src/model/shield.ts#L59",
+      "source": "model/shield.ts#L59",
       "formula": "y / x = γ p_SO₂ / (p_t + p_N₂)",
       "inputs": [
         "so2-dilute-activity",
@@ -7662,7 +7662,7 @@
       "shown": "99.4%",
       "label": "Share of the SO₂ dissolved in the CO₂ seas when they start to freeze",
       "basis": "physics",
-      "source": "calc/src/model/shield.ts#L72",
+      "source": "model/shield.ts#L72",
       "formula": "L / (L + K G), in moles of liquid and of gas",
       "inputs": [
         "venus-co2-mass",
@@ -7679,7 +7679,7 @@
       "shown": "1.1 × 10¹⁷ kg",
       "label": "SO₂ frozen into the cryo-continents with the CO₂ seas",
       "basis": "physics",
-      "source": "calc/src/model/shield.ts#L92",
+      "source": "model/shield.ts#L92",
       "formula": "M_SO₂ × sealed share",
       "inputs": [
         "venus-so2-mass",
@@ -7692,7 +7692,7 @@
       "shown": "6.1 × 10¹⁴ kg",
       "label": "SO₂ still in the air when the seas start to freeze",
       "basis": "physics",
-      "source": "calc/src/model/shield.ts#L103",
+      "source": "model/shield.ts#L103",
       "formula": "M_SO₂ − sealed",
       "inputs": [
         "venus-so2-mass",
@@ -7705,7 +7705,7 @@
       "shown": "1.0 × 10¹⁴ kg",
       "label": "Sulfuric acid in Venus's clouds",
       "basis": "physics",
-      "source": "calc/src/model/shield.ts#L115",
+      "source": "model/shield.ts#L115",
       "formula": "column × A",
       "inputs": [
         "venus-cloud-column",
@@ -7718,7 +7718,7 @@
       "shown": "1.0 × 10¹⁶ mol",
       "label": "Sulfur the Acid Sweep must take up: the cloud acid and the SO₂ left in the air",
       "basis": "physics",
-      "source": "calc/src/model/shield.ts#L127",
+      "source": "model/shield.ts#L127",
       "formula": "M_acid / μ_H₂SO₄ + M_airborne / μ_SO₂",
       "inputs": [
         "venus-cloud-acid",
@@ -7733,7 +7733,7 @@
       "shown": "0.63%",
       "label": "That sulfur as a share of the SO₂ in Venus's air",
       "basis": "physics",
-      "source": "calc/src/model/shield.ts#L140",
+      "source": "model/shield.ts#L140",
       "formula": "n_swept / n_SO₂",
       "inputs": [
         "acid-sulfur-swept",
@@ -7746,7 +7746,7 @@
       "shown": "5.9 × 10¹⁴ kg",
       "label": "Lime (CaO equivalent) to neutralize the sulfur that is not sealed",
       "basis": "physics",
-      "source": "calc/src/model/shield.ts#L152",
+      "source": "model/shield.ts#L152",
       "formula": "n_swept μ_CaO",
       "inputs": [
         "acid-sulfur-swept",
@@ -7759,7 +7759,7 @@
       "shown": "6 × 10¹⁵ kg",
       "label": "Crushed basalt carrying that lime",
       "basis": "physics",
-      "source": "calc/src/model/shield.ts#L162",
+      "source": "model/shield.ts#L162",
       "formula": "M_CaO / f_CaO",
       "inputs": [
         "acid-cao",
@@ -7772,7 +7772,7 @@
       "shown": "6.3 mm",
       "label": "Basalt layer if spread over the land outside the basins",
       "basis": "design",
-      "source": "calc/src/model/shield.ts#L173",
+      "source": "model/shield.ts#L173",
       "formula": "M_basalt / (ρ_rock (A − A_basins))",
       "inputs": [
         "acid-basalt",
@@ -7787,7 +7787,7 @@
       "shown": "4 ppm",
       "label": "That basalt as a share of the top kilometre of crust",
       "basis": "physics",
-      "source": "calc/src/model/shield.ts#L185",
+      "source": "model/shield.ts#L185",
       "formula": "M_basalt / (ρ A × 1 km)",
       "inputs": [
         "acid-basalt",
@@ -7801,7 +7801,7 @@
       "shown": "3.6 × 10⁻⁹ Pa",
       "label": "Solar wind pressure at Venus",
       "basis": "physics",
-      "source": "calc/src/model/shield.ts#L201",
+      "source": "model/shield.ts#L201",
       "formula": "n m_p v²",
       "inputs": [
         "solar-wind-density",
@@ -7815,7 +7815,7 @@
       "shown": "95 nT",
       "label": "Field that balances the solar wind at the bubble's edge",
       "basis": "physics",
-      "source": "calc/src/model/shield.ts#L212",
+      "source": "model/shield.ts#L212",
       "formula": "√(2 μ₀ p)",
       "inputs": [
         "vacuum-permeability",
@@ -7828,7 +7828,7 @@
       "shown": "9.5 × 10²⁰ A·m²",
       "label": "Aegis dipole moment",
       "basis": "design",
-      "source": "calc/src/model/shield.ts#L224",
+      "source": "model/shield.ts#L224",
       "formula": "B r³ / (μ₀ / 4π)",
       "inputs": [
         "aegis-field",
@@ -7842,7 +7842,7 @@
       "shown": "1%",
       "label": "Aegis dipole compared with Earth's",
       "basis": "design",
-      "source": "calc/src/model/shield.ts#L237",
+      "source": "model/shield.ts#L237",
       "formula": "m / m_⊕",
       "inputs": [
         "aegis-dipole",
@@ -7855,7 +7855,7 @@
       "shown": "3 × 10⁸ A",
       "label": "Ampere-turns in the coil",
       "basis": "invented",
-      "source": "calc/src/model/shield.ts#L249",
+      "source": "model/shield.ts#L249",
       "formula": "m / (π r_coil²)",
       "inputs": [
         "aegis-dipole",
@@ -7868,7 +7868,7 @@
       "shown": "300 A",
       "label": "Current per turn",
       "basis": "invented",
-      "source": "calc/src/model/shield.ts#L260",
+      "source": "model/shield.ts#L260",
       "formula": "NI / N",
       "inputs": [
         "aegis-ampere-turns",
@@ -7881,7 +7881,7 @@
       "shown": "7.1 × 10¹⁷ J",
       "label": "Magnetic energy stored in the Aegis coil",
       "basis": "invented",
-      "source": "calc/src/model/shield.ts#L268",
+      "source": "model/shield.ts#L268",
       "formula": "½ μ₀ a (ln(8a/b) − 2) (NI)²",
       "inputs": [
         "vacuum-permeability",
@@ -7896,7 +7896,7 @@
       "shown": "1.2 × 10¹¹ N",
       "label": "Tension the coil's own field puts in its winding",
       "basis": "invented",
-      "source": "calc/src/model/shield.ts#L284",
+      "source": "model/shield.ts#L284",
       "formula": "μ₀ (NI)² (ln(8a/b) − 1) / 4π",
       "inputs": [
         "vacuum-permeability",
@@ -7911,7 +7911,7 @@
       "shown": "2.0 × 10¹¹ kg",
       "label": "Least carbon fibre that holds the coil together",
       "basis": "invented",
-      "source": "calc/src/model/shield.ts#L295",
+      "source": "model/shield.ts#L295",
       "formula": "2π a × (T / σ) × ρ",
       "inputs": [
         "aegis-coil-radius",
@@ -7926,7 +7926,7 @@
       "shown": "10⁶ N",
       "label": "Solar wind push on the magnetic bubble",
       "basis": "design",
-      "source": "calc/src/model/shield.ts#L312",
+      "source": "model/shield.ts#L312",
       "formula": "p π R²",
       "inputs": [
         "solar-wind-pressure",
@@ -7939,7 +7939,7 @@
       "shown": "5 × 10⁻⁴",
       "label": "The wind's push on the coil over the Sun's pull on it",
       "basis": "invented",
-      "source": "calc/src/model/shield.ts#L323",
+      "source": "model/shield.ts#L323",
       "formula": "(F / M) / (μ☉ / r²)",
       "inputs": [
         "aegis-wind-force",
@@ -7955,7 +7955,7 @@
       "shown": "0.07%",
       "label": "Basalt to neutralize every molecule of SO₂, as a share of the top kilometre of crust",
       "basis": "physics",
-      "source": "calc/src/model/shield.ts#L354",
+      "source": "model/shield.ts#L354",
       "formula": "n_SO₂ μ_CaO / (f_CaO ρ A × 1 km)",
       "inputs": [
         "so2-moles",
@@ -7971,7 +7971,7 @@
       "shown": "0.01 bar",
       "label": "Water vapour pressure over the new seas",
       "basis": "design",
-      "source": "calc/src/model/outcome.ts#L8",
+      "source": "model/outcome.ts#L8",
       "formula": "RH × 610.94 exp(17.625 T_C / (T_C + 243.04))",
       "inputs": [
         "earth-surface-temp",
@@ -7984,7 +7984,7 @@
       "shown": "2.4 bar",
       "label": "Surface pressure in 2036",
       "basis": "invented",
-      "source": "calc/src/model/outcome.ts#L24",
+      "source": "model/outcome.ts#L24",
       "formula": "P_N₂ + P_O₂ + P_CO₂ + P_H₂O",
       "inputs": [
         "n2-pressure",
@@ -7999,7 +7999,7 @@
       "shown": "230 ppm",
       "label": "CO₂ left in the 2036 air",
       "basis": "invented",
-      "source": "calc/src/model/outcome.ts#L40",
+      "source": "model/outcome.ts#L40",
       "formula": "P_CO₂ / P_total",
       "inputs": [
         "frost-co2-pressure",
@@ -8012,7 +8012,7 @@
       "shown": "0.55",
       "label": "CO₂ share of the 2036 air as a multiple of Earth's today",
       "basis": "invented",
-      "source": "calc/src/model/outcome.ts#L52",
+      "source": "model/outcome.ts#L52",
       "formula": "x_CO₂,2036 / x_CO₂,Earth",
       "inputs": [
         "final-co2-ppm",
@@ -8025,7 +8025,7 @@
       "shown": "11%",
       "label": "Oxygen share of the 2036 air",
       "basis": "invented",
-      "source": "calc/src/model/outcome.ts#L63",
+      "source": "model/outcome.ts#L63",
       "formula": "P_O₂ / P_total",
       "inputs": [
         "o2-target-pressure",
@@ -8038,7 +8038,7 @@
       "shown": "13 m",
       "label": "Sea depth on Earth with the same total pressure",
       "basis": "invented",
-      "source": "calc/src/model/outcome.ts#L75",
+      "source": "model/outcome.ts#L75",
       "formula": "(P − 1 atm) / (ρ_sea g_⊕)",
       "inputs": [
         "final-pressure",
@@ -8053,7 +8053,7 @@
       "shown": "39",
       "label": "Surface pressure falls by a factor of",
       "basis": "invented",
-      "source": "calc/src/model/outcome.ts#L88",
+      "source": "model/outcome.ts#L88",
       "formula": "P_today / P_2036",
       "inputs": [
         "venus-surface-pressure",
@@ -8066,7 +8066,7 @@
       "shown": "2.8 min",
       "label": "Light delay, Mercury to Venus, closest",
       "basis": "physics",
-      "source": "calc/src/model/outcome.ts#L101",
+      "source": "model/outcome.ts#L101",
       "formula": "distance / c",
       "inputs": [
         "venus-orbit",
@@ -8080,7 +8080,7 @@
       "shown": "9.2 min",
       "label": "Light delay, Mercury to Venus, farthest",
       "basis": "physics",
-      "source": "calc/src/model/outcome.ts#L106",
+      "source": "model/outcome.ts#L106",
       "formula": "distance / c",
       "inputs": [
         "venus-orbit",
@@ -8094,7 +8094,7 @@
       "shown": "17 min",
       "label": "Light delay, Venus to Ceres, closest",
       "basis": "physics",
-      "source": "calc/src/model/outcome.ts#L111",
+      "source": "model/outcome.ts#L111",
       "formula": "distance / c",
       "inputs": [
         "ceres-orbit",
@@ -8108,7 +8108,7 @@
       "shown": "29 min",
       "label": "Light delay, Venus to Ceres, farthest",
       "basis": "physics",
-      "source": "calc/src/model/outcome.ts#L116",
+      "source": "model/outcome.ts#L116",
       "formula": "distance / c",
       "inputs": [
         "ceres-orbit",
@@ -8122,7 +8122,7 @@
       "shown": "33 min",
       "label": "Light delay, Earth to Ceres, farthest",
       "basis": "physics",
-      "source": "calc/src/model/outcome.ts#L121",
+      "source": "model/outcome.ts#L121",
       "formula": "distance / c",
       "inputs": [
         "ceres-aphelion",
@@ -8136,7 +8136,7 @@
       "shown": "26 ppm",
       "label": "CO₂ one torn cell could add to the 2036 air, at most",
       "basis": "invented",
-      "source": "calc/src/model/outcome.ts#L134",
+      "source": "model/outcome.ts#L134",
       "formula": "m_cell g / A_V / P_final",
       "inputs": [
         "cryo-cell-co2",
@@ -8151,7 +8151,7 @@
       "shown": "9.8 min",
       "label": "Age of a receiver's handshake when it reaches its emitter, at the longest beam range",
       "basis": "design",
-      "source": "calc/src/model/outcome.ts#L147",
+      "source": "model/outcome.ts#L147",
       "formula": "range / c",
       "inputs": [
         "helios-range",
@@ -8164,7 +8164,7 @@
       "shown": "4.0 × 10⁸",
       "label": "Machines the Choir runs that the model counts",
       "basis": "invented",
-      "source": "calc/src/model/outcome.ts#L168",
+      "source": "model/outcome.ts#L168",
       "formula": "Petals + slats + canopies + chimneys + Forges + Railheads",
       "inputs": [
         "helios-petals",
@@ -8181,7 +8181,7 @@
       "shown": "8 August 2034",
       "label": "The Clear Rain begins: near-surface air below 304 K",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L493",
+      "source": "model/trajectory.ts#L493",
       "formula": "day-by-day simulation (model/trajectory.ts)",
       "inputs": [
         "freeze-target-temp",
@@ -8285,7 +8285,7 @@
       "shown": "7 November 2035",
       "label": "CO₂ seas start to freeze: air at the triple point, 216.6 K",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L493",
+      "source": "model/trajectory.ts#L493",
       "formula": "day-by-day simulation (model/trajectory.ts)",
       "inputs": [
         "freeze-target-temp",
@@ -8389,7 +8389,7 @@
       "shown": "30 April 2036",
       "label": "The CO₂ seas are frozen through",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L670",
+      "source": "model/trajectory.ts#L670",
       "formula": "day-by-day simulation (model/trajectory.ts)",
       "inputs": [
         "freeze-target-temp",
@@ -8493,7 +8493,7 @@
       "shown": "17 June 2036",
       "label": "All the CO₂ is down: air at 195 K",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L493",
+      "source": "model/trajectory.ts#L493",
       "formula": "day-by-day simulation (model/trajectory.ts)",
       "inputs": [
         "freeze-target-temp",
@@ -8597,7 +8597,7 @@
       "shown": "26 June 2036",
       "label": "Frost Towers bring CO₂ down to the target",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L750",
+      "source": "model/trajectory.ts#L750",
       "formula": "day-by-day simulation (model/trajectory.ts)",
       "inputs": [
         "freeze-target-temp",
@@ -8701,7 +8701,7 @@
       "shown": "2 September 2036",
       "label": "Caps sealed; the Veil opens and the air warms",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L741",
+      "source": "model/trajectory.ts#L741",
       "formula": "day-by-day simulation (model/trajectory.ts)",
       "inputs": [
         "freeze-target-temp",
@@ -8805,7 +8805,7 @@
       "shown": "2 September 2036",
       "label": "Air reaches 285 K",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L493",
+      "source": "model/trajectory.ts#L493",
       "formula": "day-by-day simulation (model/trajectory.ts)",
       "inputs": [
         "freeze-target-temp",
@@ -8909,7 +8909,7 @@
       "shown": "30 September 2036",
       "label": "Earth-like: warm, 0.25 bar of oxygen, CO₂ under 600 ppm",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L825",
+      "source": "model/trajectory.ts#L825",
       "formula": "day-by-day simulation (model/trajectory.ts)",
       "inputs": [
         "freeze-target-temp",
@@ -9013,7 +9013,7 @@
       "shown": "26 November 2034",
       "label": "The air cools to its dew point and the water rains out",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L493",
+      "source": "model/trajectory.ts#L493",
       "formula": "day-by-day simulation (model/trajectory.ts)",
       "inputs": [
         "freeze-target-temp",
@@ -9117,7 +9117,7 @@
       "shown": "30 June 2035",
       "label": "The air cools through freezing and the new water freezes",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L493",
+      "source": "model/trajectory.ts#L493",
       "formula": "day-by-day simulation (model/trajectory.ts)",
       "inputs": [
         "freeze-target-temp",
@@ -9221,7 +9221,7 @@
       "shown": "1.5 × 10²⁸ J",
       "label": "Heat-pump work to cool Venus, day by day, Frost Towers included",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L509",
+      "source": "model/trajectory.ts#L509",
       "formula": "Σ pump power × 1 day",
       "inputs": [
         "freeze-target-temp",
@@ -9325,7 +9325,7 @@
       "shown": "2.0 × 10²⁶ J",
       "label": "Heat that enters the air from other sources while the pumps run",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L520",
+      "source": "model/trajectory.ts#L520",
       "formula": "Σ (crust + Forges + receivers + chimney fans + Bricks and their water + residual sunlight) × 1 day, until the caps are sealed",
       "inputs": [
         "freeze-target-temp",
@@ -9429,7 +9429,7 @@
       "shown": "88 K",
       "label": "Most the air warms back while the pumps cool it",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L532",
+      "source": "model/trajectory.ts#L532",
       "formula": "max over the cooling of (T − the coldest T so far)",
       "inputs": [
         "freeze-target-temp",
@@ -9533,7 +9533,7 @@
       "shown": "11 December 2034",
       "label": "The air is warmest again after the Bricks' heat arrives",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L544",
+      "source": "model/trajectory.ts#L544",
       "formula": "day-by-day simulation (model/trajectory.ts)",
       "inputs": [
         "freeze-target-temp",
@@ -9637,7 +9637,7 @@
       "shown": "30 January 2035",
       "label": "The Clear Rain begins for good, after any heat that lifts the air back above 304 K",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L554",
+      "source": "model/trajectory.ts#L554",
       "formula": "day-by-day simulation (model/trajectory.ts)",
       "inputs": [
         "freeze-target-temp",
@@ -9741,7 +9741,7 @@
       "shown": "7.3 × 10²⁶ J",
       "label": "Heat the Exhaust lifts out of the air, day by day, Frost Towers included",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L565",
+      "source": "model/trajectory.ts#L565",
       "formula": "Σ heat leaving the air × 1 day",
       "inputs": [
         "freeze-target-temp",
@@ -9845,7 +9845,7 @@
       "shown": "1.6 × 10²¹ J",
       "label": "Latent heat of the CO₂ left in the air, never frozen out",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L576",
+      "source": "model/trajectory.ts#L576",
       "formula": "M_residual L_deposition",
       "inputs": [
         "frost-residual-target",
@@ -9858,7 +9858,7 @@
       "shown": "1.6 × 10²⁸ J",
       "label": "Light the Exhaust throws into space: the heat it lifts plus the work that lifts it",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L610",
+      "source": "model/trajectory.ts#L610",
       "formula": "Σ (heat out + pump work) × 1 day",
       "inputs": [
         "freeze-target-temp",
@@ -9962,7 +9962,7 @@
       "shown": "2.9 × 10²⁵ J",
       "label": "Light the chimney fans' receivers take while the pumps run",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L620",
+      "source": "model/trajectory.ts#L620",
       "formula": "Σ fan power × 1 day",
       "inputs": [
         "freeze-target-temp",
@@ -10066,7 +10066,7 @@
       "shown": "1.7 × 10²⁴ J",
       "label": "Beamed light spent warming the air and melting the ice after sealing",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L630",
+      "source": "model/trajectory.ts#L630",
       "formula": "Σ warming power × 1 day",
       "inputs": [
         "freeze-target-temp",
@@ -10170,7 +10170,7 @@
       "shown": "51 d",
       "label": "Days the chimneys, not the power, limit how fast the air cools",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L640",
+      "source": "model/trajectory.ts#L640",
       "formula": "days the simulation caps heat removal at the chimneys' capacity",
       "inputs": [
         "freeze-target-temp",
@@ -10274,7 +10274,7 @@
       "shown": "1.8 × 10¹⁹ W",
       "label": "Fastest heat removal in the simulation",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L651",
+      "source": "model/trajectory.ts#L651",
       "formula": "max over days of heat leaving the air",
       "inputs": [
         "freeze-target-temp",
@@ -10378,7 +10378,7 @@
       "shown": "120 d",
       "label": "Time to lay the caps, from the seas frozen through to the last cap sealed",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L661",
+      "source": "model/trajectory.ts#L661",
       "formula": "last caps sealed − seas frozen through",
       "inputs": [
         "sealing-end",
@@ -10391,7 +10391,7 @@
       "shown": "1.2 × 10⁶ km²/d",
       "label": "Area of cap the crawler-rafts must lay each day to finish in the sealing window",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L673",
+      "source": "model/trajectory.ts#L673",
       "formula": "A_cryo / sealing window",
       "inputs": [
         "cryo-footprint",
@@ -10404,7 +10404,7 @@
       "shown": "92 d",
       "label": "Days to spare between Earth-like conditions and the deadline",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L694",
+      "source": "model/trajectory.ts#L694",
       "formula": "deadline − Earth-like date",
       "inputs": [
         "deadline",
@@ -10508,7 +10508,7 @@
       "shown": "1 December 2036",
       "label": "The new seas have held their pH for the release gate",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L734",
+      "source": "model/trajectory.ts#L734",
       "formula": "ice melts (caps sealed, Veil open) + days the pH must hold",
       "inputs": [
         "traj-warming",
@@ -10521,7 +10521,7 @@
       "shown": "1 December 2036",
       "label": "Genesis seeding begins: the later of the oxygen and the ocean pH gate",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L755",
+      "source": "model/trajectory.ts#L755",
       "formula": "max(Forges finish, pH held)",
       "inputs": [
         "forge-end",
@@ -10534,7 +10534,7 @@
       "shown": "11 d",
       "label": "Time for seeded cyanobacteria to grow to bloom density",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L765",
+      "source": "model/trajectory.ts#L765",
       "formula": "t_double log₂(n_bloom / n_seed)",
       "inputs": [
         "genesis-doubling-days",
@@ -10548,7 +10548,7 @@
       "shown": "12 December 2036",
       "label": "The sunlit seas are green with seeded cyanobacteria",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L778",
+      "source": "model/trajectory.ts#L778",
       "formula": "seeding begins + growth to bloom density",
       "inputs": [
         "genesis-start",
@@ -10561,7 +10561,7 @@
       "shown": "288 K",
       "label": "Mean air temperature, in the simulation, on the day seeding begins",
       "basis": "invented",
-      "source": "calc/src/model/trajectory.ts#L788",
+      "source": "model/trajectory.ts#L788",
       "formula": "simulated T on the seeding day (its last day, if it stops sooner)",
       "inputs": [
         "genesis-start"
@@ -10573,7 +10573,7 @@
       "shown": "1",
       "label": "Sunlight under the open Veil, as a multiple of Earth's",
       "basis": "physics",
-      "source": "calc/src/model/ozone.ts#L245",
+      "source": "model/ozone.ts#L245",
       "formula": "T_day × (1 AU / a_Venus)²",
       "inputs": [
         "veil-day-transmission",
@@ -10587,7 +10587,7 @@
       "shown": "280 DU",
       "label": "Earth's ozone column, as this model computes it",
       "basis": "physics",
-      "source": "calc/src/model/ozone.ts#L257",
+      "source": "model/ozone.ts#L257",
       "formula": "steady-state Chapman column, Earth's air, nothing fitted",
       "inputs": [
         "earth-sea-level-pressure",
@@ -10613,7 +10613,7 @@
       "shown": "301 DU",
       "label": "Venus's ozone column once it settles",
       "basis": "invented",
-      "source": "calc/src/model/ozone.ts#L269",
+      "source": "model/ozone.ts#L269",
       "formula": "steady-state Chapman column, the 2036 air, under the open Veil",
       "inputs": [
         "final-pressure",
@@ -10640,7 +10640,7 @@
       "shown": "0.24 bar",
       "label": "Oxygen in the air when the Veil opens",
       "basis": "invented",
-      "source": "calc/src/model/ozone.ts#L282",
+      "source": "model/ozone.ts#L282",
       "formula": "simulated O₂ pressure on the day the air starts to warm",
       "inputs": [
         "traj-warming"
@@ -10652,7 +10652,7 @@
       "shown": "49.9 DU",
       "label": "Ozone column one day after the Veil opens",
       "basis": "invented",
-      "source": "calc/src/model/ozone.ts#L313",
+      "source": "model/ozone.ts#L313",
       "formula": "Chapman column grown from none, one day of sunlight",
       "inputs": [
         "ozone-o2-at-opening",
@@ -10681,7 +10681,7 @@
       "shown": "91 d",
       "label": "Days of sunlight until the ozone shields the land",
       "basis": "invented",
-      "source": "calc/src/model/ozone.ts#L325",
+      "source": "model/ozone.ts#L325",
       "formula": "first day the grown column reaches the shield column",
       "inputs": [
         "ozone-o2-at-opening",
@@ -10695,7 +10695,7 @@
       "shown": "2 December 2036",
       "label": "The ozone shields the land",
       "basis": "invented",
-      "source": "calc/src/model/ozone.ts#L340",
+      "source": "model/ozone.ts#L340",
       "formula": "Veil opens + days to the shield column",
       "inputs": [
         "traj-warming",
@@ -10708,7 +10708,7 @@
       "shown": "185 DU",
       "label": "Ozone column when seeding begins",
       "basis": "invented",
-      "source": "calc/src/model/ozone.ts#L350",
+      "source": "model/ozone.ts#L350",
       "formula": "Chapman column grown from none, from the Veil opening to seeding",
       "inputs": [
         "ozone-o2-at-opening",
@@ -10723,7 +10723,7 @@
       "shown": "2 December 2036",
       "label": "Land seeding begins: the later of the ocean seeding and the ozone shield",
       "basis": "invented",
-      "source": "calc/src/model/ozone.ts#L380",
+      "source": "model/ozone.ts#L380",
       "formula": "max(seeding begins, ozone shields the land)",
       "inputs": [
         "genesis-start",
@@ -10736,7 +10736,7 @@
       "shown": "6.5 × 10²⁵ J",
       "label": "Light the Lattice beams to Ceres for the launches",
       "basis": "invented",
-      "source": "calc/src/model/budget.ts#L7",
+      "source": "model/budget.ts#L7",
       "formula": "E_launch / η_receiver",
       "inputs": [
         "ice-launch-energy",
@@ -10749,7 +10749,7 @@
       "shown": "3.5 × 10²⁵ J",
       "label": "Light the Lattice beams to the Forges' receivers",
       "basis": "invented",
-      "source": "calc/src/model/budget.ts#L11",
+      "source": "model/budget.ts#L11",
       "formula": "E_Forges / η_receiver",
       "inputs": [
         "forge-energy",
@@ -10762,7 +10762,7 @@
       "shown": "1.6 × 10²⁸ J",
       "label": "Light the plan needs from the Lattice",
       "basis": "invented",
-      "source": "calc/src/model/budget.ts#L40",
+      "source": "model/budget.ts#L40",
       "formula": "launches + pump light + fans + warming + forging + hardware",
       "inputs": [
         "ice-launch-light",
@@ -10779,7 +10779,7 @@
       "shown": "30%",
       "label": "Spare light",
       "basis": "invented",
-      "source": "calc/src/model/budget.ts#L51",
+      "source": "model/budget.ts#L51",
       "formula": "1 − demand / supply",
       "inputs": [
         "budget-demand",
@@ -10792,7 +10792,7 @@
       "shown": "69%",
       "label": "Share of the Lattice's output that water and cooling take",
       "basis": "invented",
-      "source": "calc/src/model/budget.ts#L63",
+      "source": "model/budget.ts#L63",
       "formula": "(launches + pump light) / supply",
       "inputs": [
         "ice-launch-light",
@@ -10806,7 +10806,7 @@
       "shown": "7.3 × 10²⁶ J",
       "label": "Heat the pumps lift out of Venus's air and throw into space",
       "basis": "invented",
-      "source": "calc/src/model/budget.ts#L75",
+      "source": "model/budget.ts#L75",
       "formula": "simulated heat lifted",
       "inputs": [
         "traj-heat-lifted"
@@ -10818,7 +10818,7 @@
       "shown": "67 d",
       "label": "Days between the Frost Towers finishing and the last caps being sealed",
       "basis": "invented",
-      "source": "calc/src/model/summary.ts#L8",
+      "source": "model/summary.ts#L8",
       "formula": "last caps sealed − Frost Towers finish",
       "inputs": [
         "sealing-end",
@@ -10831,7 +10831,7 @@
       "shown": "28",
       "label": "Physics checks the model runs",
       "basis": "physics",
-      "source": "calc/src/model/summary.ts#L20",
+      "source": "model/summary.ts#L20",
       "formula": "count",
       "inputs": []
     },
@@ -10841,7 +10841,7 @@
       "shown": "1",
       "label": "Physics checks that fail, each shown with its open problem",
       "basis": "physics",
-      "source": "calc/src/model/summary.ts#L25",
+      "source": "model/summary.ts#L25",
       "formula": "count of failing checks",
       "inputs": []
     },
@@ -10851,7 +10851,7 @@
       "shown": "27",
       "label": "Physics checks that pass",
       "basis": "physics",
-      "source": "calc/src/model/summary.ts#L35",
+      "source": "model/summary.ts#L35",
       "formula": "count",
       "inputs": []
     }

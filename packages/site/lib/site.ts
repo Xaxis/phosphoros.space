@@ -44,8 +44,8 @@ function normal(p: string): string {
  * A path in the plan's folder (every path the plan's data and model name is one) as a path in the
  * repository. `..` climbs out of the plan to the shared code: ../../packages/engine/src/physics.ts.
  */
-function inRepo(file: string): string {
-  return normal(`plans/${PLAN.id}/${file}`);
+export function inRepo(file: string): string {
+  return normal(`plans/${PLAN.id}/${file}`) + (file.endsWith("/") ? "/" : "");
 }
 
 /** The commit this build was made from (tools/deploy.sh passes it), when there is one. */
@@ -60,7 +60,7 @@ const BUILD = process.env.PHOSPHOROS_BUILD ?? process.env.VERCEL_GIT_COMMIT_SHA?
 export function repoUrl(file: string, line?: number, pin = line !== undefined): string {
   const kind = file.endsWith("/") || !/\.[a-z]+$/.test(file) ? "tree" : "blob";
   const ref = pin && BUILD ? BUILD : BRANCH;
-  return `${REPO}/${kind}/${ref}/${inRepo(file)}${line ? `#L${line}` : ""}`;
+  return `${REPO}/${kind}/${ref}/${inRepo(file).replace(/\/$/, "")}${line ? `#L${line}` : ""}`;
 }
 
 export function editUrl(file: string): string {

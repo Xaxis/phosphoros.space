@@ -40,6 +40,18 @@ module is `model/ice.ts`, and the site turns them into links to `plans/<id>/...`
 - Number templates in data prose are `{id}`; numbers in documents are ledger links,
   `[text](numbers.md#id)`, and `pnpm run docs` writes the text.
 
+## Known next steps
+
+- **Shared constants.** Every plan carries its own copy of the universal constants (the Stefan-
+  Boltzmann constant, the Sun's luminosity, the astronomical unit and the rest) in its
+  `data/constants.yaml`, each with its source. One shared file would keep them in step. Moving
+  Venus's copies there changes the file each input is defined in, which regroups its ledger
+  (`numbers.md` groups inputs by file) and its assumptions table, so it waits for a change that can
+  show that move as a correction.
+- **One epoch.** Every plan counts days from 2027-01-01 (`EPOCH_MS` in the engine). A plan that
+  starts later still works, with larger day numbers; a per-plan epoch would have to be threaded
+  through every pure function that dates something.
+
 ## Commands
 
 Every command acts on the plan whose folder it runs in; from the root, `--plan <id>` names one.

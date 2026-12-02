@@ -1,4 +1,4 @@
-import { CALC, editUrl, NAME, PAGES, REPO, repoUrl, TAGLINE } from "../lib/site";
+import { CALC, editUrl, inRepo, NAME, PAGES, REPO, repoUrl, TAGLINE } from "../lib/site";
 import { Mark } from "./Mark";
 
 const build =
@@ -14,10 +14,10 @@ export function Footer({ doc, edit }: { doc?: string; edit?: string }) {
       {doc && (
         <div className="page-source">
           <span>This page is</span>
-          <a href={repoUrl(doc)}>{doc}</a>
+          <a href={repoUrl(doc)}>{inRepo(doc)}</a>
           <span aria-hidden="true">·</span>
           {edit ? (
-            <a href={repoUrl(edit)}>{`Edit it in ${edit} on GitHub`}</a>
+            <a href={repoUrl(edit)}>{`Edit it in ${inRepo(edit)} on GitHub`}</a>
           ) : (
             <a href={editUrl(doc)}>Edit it on GitHub</a>
           )}

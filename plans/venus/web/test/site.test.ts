@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 
 process.env.PHOSPHOROS_BUILD = "abc1234";
-const { repoUrl, routeFor } = await import("@phosphoros/site/lib/site");
+const { inRepo, repoUrl, routeFor } = await import("@phosphoros/site/lib/site");
 const GITHUB = "https://github.com/Xaxis/phosphoros.space";
 
 test("line links pin to the build's commit", () => {
@@ -33,6 +33,12 @@ test("other repository links follow main", () => {
   assert.equal(repoUrl("data/sources.yaml"), `${GITHUB}/blob/main/plans/venus/data/sources.yaml`);
   assert.equal(repoUrl("model/"), `${GITHUB}/tree/main/plans/venus/model`);
   assert.equal(routeFor("../plan.md#the-veil", "docs/technologies/veil.md"), "/plan#the-veil");
+});
+
+test("a path the page prints is the file's path in the repository, a folder keeping its slash", () => {
+  assert.equal(inRepo("model/ice.ts"), "plans/venus/model/ice.ts");
+  assert.equal(inRepo("data/"), "plans/venus/data/");
+  assert.equal(inRepo("../../packages/engine/src/physics.ts"), "packages/engine/src/physics.ts");
 });
 
 test("a link out of the plan's folder reaches the shared code", () => {

@@ -60,6 +60,7 @@ experiments:
     name: Cloud-life survey
     where: Venus
     gate: true
+    anchor: the-cloud-life-gate
     proves: No native life will be harmed
     pass: Balloon and droplet sample return show no biology
     kill: "A credible biosignature: the whole program stops"

@@ -107,7 +107,7 @@ function Glance({ t }: { t: Technology }) {
             <dt>Proved by</dt>
             {experiments.map((e) => (
               <dd key={e.id} className="glance-experiment">
-                <a href={`/research#${e.gate ? "the-cloud-life-gate" : e.id}`}>{e.name}</a>
+                <a href={`/research#${e.anchor ?? e.id}`}>{e.name}</a>
                 <span className="glance-mark">
                   <span className="glance-mark-label">Pass:</span> <Template text={e.pass} />
                 </span>

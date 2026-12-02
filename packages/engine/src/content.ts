@@ -62,6 +62,11 @@ export interface Experiment {
   where: string;
   tech?: string;
   gate?: boolean;
+  /**
+   * The heading on the research page that explains it, when that is not its own id: a gate has a
+   * section of its own (Venus: the-cloud-life-gate).
+   */
+  anchor?: string;
   /** A line with no substitute: if it fails, the plan falls back to the multi-century route. */
   fallback?: boolean;
   proves: string;
