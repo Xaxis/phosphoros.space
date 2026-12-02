@@ -4,6 +4,19 @@ What changed in each version of Phosphoros. Every change to a published number i
 corrections log, [`data/corrections.yaml`](data/corrections.yaml), shown on the site at
 [phosphoros.space/about](https://phosphoros.space/about#corrections) with the reason for each.
 
+## One engine, one folder per world (2026-12-01)
+
+No published number changed.
+
+- The repository is now a shared engine and one folder per world, so another world's plan can be
+  built to the same standard beside this one. Phosphoros lives in `plans/venus/`: its data, model,
+  documents, figures and site. The model's registry, formats and loader are in `packages/engine`,
+  the figure kits in `packages/figures`, and the site's pages and the 3D journey's engine in
+  `packages/site`. [`plans/README.md`](../README.md) says what a plan holds and how to add one.
+- Every number, document and figure is what it was. Links into the model now point at
+  `plans/venus/model/` instead of `calc/src/model/`, and on the numbers page the section anchors
+  follow the new paths: `#group-calc-src-model-*` is now `#group-model-*`.
+
 ## The journey (2026-11-24)
 
 No published number changed.
